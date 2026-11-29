@@ -1,0 +1,67 @@
+{
+  "schema": "synthetic-habitat-spaceship-scope/1",
+  "status": "deferred_concept_boundary",
+  "priority_deployments": [
+    "earth-underground",
+    "moon-subsurface",
+    "mars-subsurface"
+  ],
+  "deferred_variant": {
+    "id": "ship-deep-space",
+    "label": "Silo-inspired closed-loop deep-space habitat concept (deferred)",
+    "simulation_ready": false,
+    "habitability_assessed": false,
+    "sustainability": "not_assessed"
+  },
+  "rationale": "Earth, Moon and Mars subsurface deployments remain the repository priority because they share stationary surface/subsurface boundary ledgers (local water/ice collection, planetary regolith/rock or surface-radiator heat rejection, and terrestrial/planetary gravity and docking assumptions). A spacecraft variant is deferred until explicit spacecraft physical ledgers exist rather than relabeling planetary fixtures.",
+  "missing_physical_ledgers": [
+    {
+      "id": "deep_space_radiator_sink",
+      "category": "thermal",
+      "required_before_simulation": true,
+      "summary": "Radiative heat rejection to deep space without planetary regolith or rock conduction, including view-factor, loop-temperature, radiator-area and sun/planet albedo bounds.",
+      "current_sandbox_gap": "thermal.py models only a lumped cabin heat capacity with a fixed per-step rejection_capacity_kwh and no Stefan-Boltzmann radiator or thermal-vacuum ledger."
+    },
+    {
+      "id": "zero_local_isru_collection",
+      "category": "resource_supply",
+      "required_before_simulation": true,
+      "summary": "Explicit zero-ISRU boundary where local_water_l_per_hour and in-situ propellant/oxygen/regolith extraction are identically zero during transit.",
+      "current_sandbox_gap": "autonomy.py and site_comparison.py compare local groundwater/ice collection against external deliveries; a transit vehicle cannot collect local water."
+    },
+    {
+      "id": "tanked_propellant_and_consumable_resupply_mass",
+      "category": "mass_and_propulsion",
+      "required_before_simulation": true,
+      "summary": "Launch/wet/dry mass accounting tying tanked oxygen, water, food, spares and propellant reserves to delta-v budgets and discrete docking resupply windows.",
+      "current_sandbox_gap": "No propulsion, delta-v, rocket-equation mass penalty, docking manifest, or closed tank-blowdown ledger exists in this repository."
+    },
+    {
+      "id": "microgravity_fluid_and_ventilation_separation",
+      "category": "eclss_fluid_mechanics",
+      "required_before_simulation": true,
+      "summary": "Microgravity two-phase fluid handling, condensate/wastewater phase separation, forced cabin air mixing to prevent CO2 pocketing, and hydroponic root-zone delivery.",
+      "current_sandbox_gap": "air.py, recycling.py and farm_water.py assume well-mixed scalar inventories and gravity-assisted bulk liquid handling."
+    },
+    {
+      "id": "radiation_shielding_and_dose_budget",
+      "category": "radiation_and_structure",
+      "required_before_simulation": true,
+      "summary": "Galactic cosmic ray and solar particle event shielding mass (without planetary overburden), storm-shelter volume, and cumulative crew/electronics dose limits.",
+      "current_sandbox_gap": "Subsurface concepts rely conceptually on rock/regolith overburden (also unmodeled here); no radiation transport, shielding mass or dose ledger exists."
+    }
+  ],
+  "comparison_boundary": {
+    "may_enter_site_comparison": false,
+    "may_enter_shared_bus_dispatch": false,
+    "may_export_support_interface": false,
+    "reusable_existing_contracts": [
+      "synthetic-shared-electricity-bus-profiles/1 (only after spacecraft power/array and radiator ledgers exist)",
+      "synthetic-habitat-support-interface-input/1 (dimensionless bookkeeping only; never a flight-readiness or biological claim)"
+    ]
+  },
+  "scope": {
+    "status": "conceptual_boundary_fixture_only",
+    "note": "Machine-readable deferred-scope declaration for a Silo-inspired spaceship habitat concept. Not a spacecraft design, mission study, safety case or habitability assessment."
+  }
+}

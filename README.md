@@ -33,7 +33,50 @@ The cost of 2 kWh/L is an invented sensitivity input. The
 [collection study](docs/subsurface-autonomy.md#power-limited-local-water-collection)
 explains how the water and electricity balances interact.
 
+To follow the shared bus allocation through the autonomy water tank and pantry,
+run the four-day replay for Earth, the Moon and Mars.
+
+```sh
+python3 -B site_comparison.py --days 4 --shared-bus examples/shared-bus-profiles.json \
+  --power-coupled-autonomy --power-coupled-treatment
+```
+
+The autonomy replay collects local water with the electricity served to
+collection. The original base load includes part of farm lighting. The
+replay credits the overlapping lighting demand first when calculating base
+service. Full base service enables water recovery for the following interval.
+Full base service and a met water demand also credit the next interval's
+harvest. Each interval records both opening and pending flows. The autonomy
+replay also reports uncollected water, withheld recovery and withheld harvest.
+Withheld harvest is grouped by unmet base power, water demand, or both in the
+same interval, so simultaneous blockers are counted once. These amounts use
+the replay's frozen input potentials and do not estimate additional production.
+The farm withdrawal comparison has a separate tank. Air and heat retain independent
+ledgers. With the example bus and spare deliveries enabled, the synthetic
+autonomy water deficits over four days are 112.5 L on Earth, 111 L on the
+Moon and 132 L on Mars.
+
 ## Wastewater recovery and hydroponics
+
+The site comparison can recompute treatment output and downstream farm receipts
+from each interval's allocated treatment electricity.
+
+```sh
+python3 -B site_comparison.py --days 4 \
+  --shared-bus examples/treatment-power-shortfall.json --power-coupled-treatment
+```
+
+The invented 30 W stress profile produces 0, 0 and 15.12 L of reclaimed water
+for Earth, Moon and Mars with spare deliveries enabled. Their independent
+treatment ledgers each produce 42 L. Mars transfers 12.96 L within the farm
+horizon and retains 2.16 L for the next opening. These are agent-run software
+results from synthetic inputs.
+
+Treatment retains unprocessed feed and recomputes reservoir stock, spill and
+farm shortfalls. Each run reports allocated, consumed and unused treatment
+energy. Dispatch requests stay frozen. Unused allocation stays reserved and
+other subsystem states retain their independent calculations. The default
+reports keep their existing behavior.
 
 Compare treating captured wastewater with bypassing treatment in the Earth,
 Moon and Mars fixtures. The treatment ledger tracks reclaimed water,
@@ -195,6 +238,26 @@ remains byte-identical. No reliability, power-system, occupancy or
 sustainability conclusion is drawn; the report keeps
 `sustainability: not_assessed`.
 
+Add `--power-coupled-occupancy` (requiring `--shared-bus`) to replay cabin
+atmosphere scrubbing and active heat rejection interval-by-interval against the
+shared bus's delivered electricity (`served_kwh / requested_kwh` whenever
+`requested_kwh > 0`, while preserving stuck/zero-request failure states such as
+the Mars hour-60 CO2 ceiling crossing). Each run records CO2/O2 and temperature
+crossings, peak values, `unscrubbed_co2_kg_from_power` and
+`unrejected_heat_kwh_from_power` without altering the independent ledgers or
+default output.
+
+`examples/site-boundary-shared-bus.json` is an opt-in synthetic sensitivity
+profile (`synthetic-shared-electricity-bus-profiles/1`) with site-differentiated
+illustrative power regimes—diurnal solar plus backup microgrid with spill
+windows on Earth, prolonged lunar-night battery drawdown after high-solar peaks
+on the Moon, and multi-day dust-storm attenuation on Mars (not measured site
+telemetry):
+
+```sh
+python3 -B site_comparison.py --days 30   --shared-bus examples/site-boundary-shared-bus.json   --power-coupled-autonomy --power-coupled-treatment --power-coupled-occupancy
+```
+
 ## Single-day disruptions
 
 ```bash
@@ -327,7 +390,10 @@ three-level concept inspired by *Silo* fiction. The level labels
 (farm/lighting, life-support/machinery, reserves/storage) are invented
 bookkeeping, not architecture. Earth, Moon and Mars remain the priority sites;
 a spaceship variant is deferred because the repository has no spacecraft,
-propulsion, radiation, microgravity or thermal-vacuum model.
+propulsion, radiation, microgravity or thermal-vacuum model. See
+[the spaceship deferred-scope boundary](docs/spaceship-scope.md) and its
+machine-readable fixture `examples/spaceship-concept-boundary.json`
+(`synthetic-habitat-spaceship-scope/1`).
 
 ```bash
 python3 site_comparison.py --days 30 \
@@ -364,6 +430,12 @@ derived support fields use the conservative cases:
 python3 site_comparison.py --support-interface-out /tmp/support-input.json
 ```
 
+Pass `--support-interface-source shared_bus_coupled` (default `independent`,
+requiring `--shared-bus --power-coupled-autonomy --power-coupled-occupancy`) to
+derive the six `synthetic-habitat-support-interface-input/1` fields from the
+no-spares shared-bus coupled stock and occupancy replay while preserving the
+exact consumer schema.
+
 The export is a dimensionless bookkeeping handoff, not life-support,
 culture-chamber, occupancy or sustainability evidence. The file is written
 with an exclusive create and is never overwritten. The consumer accepts it;
@@ -393,7 +465,7 @@ python3 habitat.py scenarios.json --scenario desert-underground --interrupt 6 18
 
 In the interrupted desert fixture, retaining 12 kWh requires 60 kWh of starting energy and 96 kWh of capacity. Retaining 20 L requires 165.20 L of starting water and the same capacity. These values describe the one modeled day. Use the original `--reserve` option to calculate reserves with zero required end stock.
 
-The included 123 standard-library checks cover selective and joint interruption boundaries, maintenance-aware atmosphere, heat-rejection and wastewater ledgers, farm-water replay, offline aggregate import/provenance and validation, multi-level construction arithmetic and unknown-energy rejection, revision-label pinning, support-interface derivation and exclusive writing, CLI output, deterministic reporting, delayed recovery, resource balance, and forward simulation at the calculated reserves. Sibling-optional checks (the real OCE multi-level export, its combined replay and the artificial-womb round trip) skip when those repositories are absent. Run them with `python3 -B -m unittest -v` from this directory. See [the model reference](docs/model.md) for exact interval equations, units, reserve assumptions, and input validation, and [the life-support scope statement](docs/life-support-scope.md) for explicit exclusions. Input validation is implemented directly in `habitat.py`; no JSON Schema package is required.
+The included 142 standard-library checks cover selective and joint interruption boundaries, maintenance-aware atmosphere, heat-rejection and wastewater ledgers, farm-water replay, offline aggregate import/provenance and validation, multi-level construction arithmetic and unknown-energy rejection, revision-label pinning, support-interface derivation and exclusive writing, CLI output, deterministic reporting, delayed recovery, resource balance, and forward simulation at the calculated reserves. Sibling-optional checks (the real OCE multi-level export, its combined replay and the artificial-womb round trip) skip when those repositories are absent. Run them with `python3 -B -m unittest -v` from this directory. See [the model reference](docs/model.md) for exact interval equations, units, reserve assumptions, and input validation, and [the life-support scope statement](docs/life-support-scope.md) for explicit exclusions. Input validation is implemented directly in `habitat.py`; no JSON Schema package is required.
 
 The model borrows the interval-ledger approach from the Open Construction Equipment microgrid study. Its qualitative disruptions are motivated by documented lunar illumination, Martian dust, an underwater habitat’s dependence on surface utilities, and desert water constraints. All fixture quantities and outage lengths were selected for illustration. This conceptual model has ideal storage, anonymous resource loads and one simplified water loop. Real occupancy requires separate atmospheric, water-quality, thermal, structural, egress and safety analysis. [Source microgrid model](https://github.com/dylanstechmann/open-construction-equipment/blob/42783cadb5fcb72f2dbd9dd56986a3050d8e8595/docs/powertrain-microgrid.md)
 

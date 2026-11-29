@@ -13,6 +13,22 @@ FIXTURE = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
 
 
 class RecyclingTests(unittest.TestCase):
+    def test_external_treatment_budget_preserves_backlog_and_mass(self):
+        settings = FIXTURE["settings"]
+        earth = FIXTURE["profiles"][0]
+        rows = audit(settings, earth, 2, treatment_energy_budget=[0, 0.5, 0, 1],
+                     trace=True)["intervals"]
+        self.assertEqual([row["reclaimed_water_l"] for row in rows], [0, 3, 0, 6])
+        self.assertEqual(rows[2]["raw_water_end_l"], 20)
+        for row in rows:
+            self.assertAlmostEqual(
+                row["raw_water_start_l"] + row["captured_wastewater_l"],
+                row["processed_wastewater_l"] + row["raw_water_end_l"] + row["raw_water_overflow_l"],
+            )
+        for invalid in ([0], [False, 0], [float("nan"), 0], [-1, 0]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                audit(settings, earth, 1, treatment_energy_budget=invalid)
+
     def test_feed_waits_for_the_next_interval(self):
         earth = FIXTURE["profiles"][0]
         first, second = audit(FIXTURE["settings"], earth, 1, trace=True)["intervals"]

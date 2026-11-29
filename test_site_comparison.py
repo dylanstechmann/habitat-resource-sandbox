@@ -23,6 +23,112 @@ def study(profiles_dir=EXAMPLES, **options):
 
 
 class SiteComparisonTests(unittest.TestCase):
+    def test_coupled_autonomy_conserves_stocks_and_delays_recovery_and_harvest(self):
+        with self.assertRaisesRegex(ValueError, "requires a shared-bus"):
+            study(power_coupled_autonomy=True)
+        comparison = study(shared_bus=SHARED_BUS, power_coupled_autonomy=True)
+        for site in comparison["sites"]:
+            for run in site["shared_bus"]["runs"]:
+                result = run["power_coupled_autonomy"]
+                recovery = harvest = 0.0
+                for row, bus in zip(result["intervals"], run["dispatch"]["intervals"], strict=True):
+                    self.assertEqual(row["recovered_from_previous_l"], recovery)
+                    self.assertEqual(row["harvest_from_previous_kg"], harvest)
+                    self.assertAlmostEqual(row["collected_l"] * run["collection_kwh_per_l"],
+                                           bus["categories"]["collection"]["served_kwh"])
+                    water, food = row["water_l"], row["food_kg"]
+                    self.assertAlmostEqual(water["supply"], recovery + row["collected_l"])
+                    self.assertAlmostEqual(food["supply"], harvest)
+                    for flow in (water, food):
+                        self.assertAlmostEqual(flow["start"] + flow["supply"],
+                                               flow["delivered"] + flow["end"] + flow["overflow"])
+                    recovery, harvest = row["recovered_for_next_l"], row["harvest_for_next_kg"]
+                    if not row["base_power_met"]:
+                        self.assertEqual((recovery, harvest), (0, 0))
+                self.assertEqual((result["final_pending_recovery_l"], result["final_pending_harvest_kg"]),
+                                 (recovery, harvest))
+                self.assertGreater(result["water_l"]["unmet"], 0)
+                self.assertGreater(result["food_kg"]["unmet"], 0)
+
+    def test_free_collection_and_base_overlap_with_larger_farm_request(self):
+        from site_comparison import _replay_autonomy_stocks
+        profile = dict(initial_water_l=0, water_capacity_l=5, initial_food_kg=0, food_capacity_kg=8,
+                       recovery_fraction=0.5, step_hours=1, steps=[{"load_kw": 2}])
+        original = dict(start_hour=0, local_water_collection={"potential_l": 4}, import_water_l=0,
+                        import_food_kg=0, water_l={"demand": 2}, food_demand_kg=1, potential_harvest_kg=1)
+        def result(lighting):
+            bus = {"start_hour": 0, "categories": {
+                "base_autonomy": {"served_kwh": 0}, "farm_lighting": {"requested_kwh": 5, "served_kwh": lighting},
+                "collection": {"served_kwh": 0}}}
+            return _replay_autonomy_stocks(profile, [original], [bus], 0)
+        served = result(2)
+        self.assertEqual(4, served["total_collected_l"])
+        self.assertEqual((1, 1), (served["final_pending_recovery_l"], served["final_pending_harvest_kg"]))
+        partial = result(1)
+        self.assertEqual((0, 0), (partial["final_pending_recovery_l"], partial["final_pending_harvest_kg"]))
+
+    def test_coupled_autonomy_reports_distinct_and_simultaneous_blockers(self):
+        from site_comparison import _replay_autonomy_stocks
+        original = dict(start_hour=0, local_water_collection={"potential_l": 2}, import_water_l=0,
+                        import_food_kg=0, water_l={"demand": 2}, food_demand_kg=0,
+                        potential_harvest_kg=3)
+        for initial_water, base_served, bucket in (
+                (1, 1, None), (1, 0, "base_power_only"),
+                (0, 1, "water_shortfall_only"), (0, 0, "both")):
+            with self.subTest(initial_water=initial_water, base_served=base_served):
+                profile = dict(initial_water_l=initial_water, water_capacity_l=5,
+                               initial_food_kg=0, food_capacity_kg=8, recovery_fraction=0.5,
+                               step_hours=1, steps=[{"load_kw": 1}])
+                bus = {"start_hour": 0, "categories": {
+                    "base_autonomy": {"served_kwh": base_served},
+                    "farm_lighting": {"requested_kwh": 0, "served_kwh": 0},
+                    "collection": {"served_kwh": 1}}}
+                result = _replay_autonomy_stocks(profile, [original], [bus], 1)
+                row = result["intervals"][0]
+                self.assertEqual(result["uncollected_l"], 1)
+                self.assertEqual(row["base_power_covered_kwh"], base_served)
+                self.assertEqual(result["withheld_recovery_l"],
+                                 0 if base_served else row["water_l"]["delivered"] * 0.5)
+                expected = {key: (3 if key == bucket else 0) for key in
+                            ("base_power_only", "water_shortfall_only", "both")}
+                self.assertEqual(result["withheld_harvest_kg"], expected)
+                self.assertEqual(sum(expected.values()) + row["harvest_for_next_kg"], 3)
+
+    def test_treatment_coupling_requires_bus_and_keeps_default_output(self):
+        with self.assertRaisesRegex(ValueError, "requires a shared-bus"):
+            study(power_coupled_treatment=True)
+        base = study(shared_bus=SHARED_BUS)
+        coupled = study(shared_bus=SHARED_BUS, power_coupled_treatment=True)
+        for original, site in zip(base["sites"], coupled["sites"]):
+            self.assertEqual(original["occupancy"], site["occupancy"])
+            for before, after in zip(original["shared_bus"]["runs"], site["shared_bus"]["runs"]):
+                self.assertEqual(before["dispatch"], after["dispatch"])
+                water = after["power_coupled_treatment"]
+                allocation = after["dispatch"]["categories"]["water_treatment"]["served_kwh"]
+                self.assertAlmostEqual(water["treatment_energy_budget"]["allocated_kwh"], allocation)
+                self.assertLessEqual(water["treatment_kwh"], allocation + 1e-9)
+
+    def test_treatment_shortfall_reaches_farm_receipts_on_cli(self):
+        import subprocess
+        import sys
+        output = subprocess.check_output([
+            sys.executable, "-B", str(Path(__file__).parent / "site_comparison.py"),
+            "--days", "4", "--shared-bus", str(EXAMPLES / "treatment-power-shortfall.json"),
+            "--power-coupled-treatment",
+        ])
+        result = json.loads(output)
+        earth, moon, mars = result["sites"]
+        for site in (earth, moon):
+            water = site["shared_bus"]["runs"][0]["power_coupled_treatment"]
+            self.assertEqual(water["reclaimed_produced_l"], 0)
+            self.assertEqual(water["cases"]["habitat_reclaimed_only"]["makeup_l"], 0)
+            self.assertEqual(site["occupancy"][0]["reclaimed_water_l"], 42)
+        water = mars["shared_bus"]["runs"][0]["power_coupled_treatment"]
+        self.assertAlmostEqual(water["reclaimed_produced_l"], 15.12)
+        self.assertAlmostEqual(water["cases"]["habitat_reclaimed_only"]["makeup_l"], 12.96)
+        self.assertAlmostEqual(water["pending_transfer_l"], 2.16)
+        self.assertEqual(result["scope"]["sustainability"], "not_assessed")
+
     def test_power_limited_collection_reaches_all_sites_without_changing_occupancy(self):
         original = study()
         result = study(collection_kwh_per_l=2)

@@ -32,7 +32,8 @@ def quantities(record, fields):
     )) for key in fields}
 
 
-def audit(settings, profile, cycles, *, treatment=True, exercise=True, availability=None, trace=False):
+def audit(settings, profile, cycles, *, treatment=True, exercise=True, availability=None,
+          treatment_energy_budget=None, trace=False):
     config = quantities(settings, SETTINGS)
     hours = config["step_hours"]
     cost = config["treatment_kwh_per_l"]
@@ -47,6 +48,12 @@ def audit(settings, profile, cycles, *, treatment=True, exercise=True, availabil
             or cycles < 1 or len(raw_steps) * cycles > 1000):
         raise ValueError("choose a positive cycle count covering 1 to 1000 intervals")
     steps = [quantities(step, STEP_FIELDS) for step in raw_steps]
+    budget = None
+    if treatment_energy_budget is not None:
+        if (not isinstance(treatment_energy_budget, (list, tuple))
+                or len(treatment_energy_budget) != len(steps) * cycles):
+            raise ValueError("treatment_energy_budget must contain one kWh value per interval")
+        budget = [amount(value, "treatment_energy_budget") for value in treatment_energy_budget]
     for step in steps:
         if step["captured_wastewater_l"] == 0 and step["captured_nutrient_equivalent_g"] > 0:
             raise ValueError("captured nutrient equivalents require a wastewater volume")
@@ -67,6 +74,8 @@ def audit(settings, profile, cycles, *, treatment=True, exercise=True, availabil
         supply = step["solar_kwh"] + step["other_energy_kwh"] + exercise_kwh
         base_demand = step["base_load_kwh"]
         spare_kwh = max(0.0, battery + supply - base_demand)
+        if budget is not None:
+            spare_kwh = min(spare_kwh, budget[i])
         process_l = (
             min(raw_water, config["treatment_capacity_l"], spare_kwh / cost)
             if treatment and service[i] else 0.0
@@ -131,6 +140,13 @@ def audit(settings, profile, cycles, *, treatment=True, exercise=True, availabil
     }
     if trace:
         report["intervals"] = rows
+    if budget is not None:
+        report["treatment_energy_budget"] = {
+            "allocated_kwh": sum(budget),
+            "consumed_kwh": report["totals"]["treatment_kwh"],
+            "unused_kwh": sum(budget) - report["totals"]["treatment_kwh"],
+            "scope": "External cap on treatment within the existing recycling ledger.",
+        }
     return report
 
 

@@ -61,7 +61,8 @@ def replay(rows, capacity, initial, reserve, makeup, *, minimum_stocks=None):
 
 
 def compare(report_path, handoff_path, profiles_path, scenario, days, *,
-            makeup_budget=False, maintenance_path=None, spare_deliveries=True):
+            makeup_budget=False, maintenance_path=None, spare_deliveries=True,
+            treatment_energy_budget=None):
     if maintenance_path is None and not spare_deliveries:
         raise ValueError("disabling spare deliveries requires maintenance profiles")
     handoff, _, handoff_hash = _load_json(handoff_path)
@@ -132,7 +133,8 @@ def compare(report_path, handoff_path, profiles_path, scenario, days, *,
             "first_treatment_service_loss_hour":
                 spares["subsystems"]["treatment"]["first_service_loss_hour"],
         }
-    run = audit(settings, profile, days, availability=service, trace=True)
+    run = audit(settings, profile, days, availability=service, trace=True,
+                treatment_energy_budget=treatment_energy_budget)
     step_minutes = round(60 * settings["step_hours"])
     if step_minutes * len(matches[0]["steps"]) != 1440 or not math.isclose(
             settings["step_hours"] * 60, step_minutes, rel_tol=0, abs_tol=1e-9):
@@ -173,6 +175,10 @@ def compare(report_path, handoff_path, profiles_path, scenario, days, *,
         }
     if maintenance_info is not None:
         result["maintenance"] = maintenance_info
+    if treatment_energy_budget is not None:
+        result["treatment_energy_budget"] = run["treatment_energy_budget"]
+        result["final_raw_water_l"] = run["final_raw_water_l"]
+        result["raw_water_overflow_l"] = run["totals"]["raw_water_overflow_l"]
     if makeup_budget:
         floors = {"meet_withdrawals": (0.0, 0.0),
                   "maintain_reserve_and_restore_opening_stock": (reserve, max(reserve, initial))}
