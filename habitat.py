@@ -25,6 +25,16 @@ def storage(start, capacity, field):
     return amount(start, f"initial {field}", limit=capacity), capacity
 
 
+def service_schedule(availability, intervals):
+    """Validate an optional boolean service state for every replayed interval."""
+    if availability is None:
+        return (True,) * intervals
+    if (not isinstance(availability, (list, tuple)) or len(availability) != intervals
+            or any(type(value) is not bool for value in availability)):
+        raise ValueError("availability must contain one boolean per interval")
+    return availability
+
+
 def ledger(stored, supply, demand, capacity):
     available = stored + supply
     delivered = min(available, demand)
@@ -75,7 +85,9 @@ def _reserve_report(scenario, intervals, recovery_fraction, reserve_end):
         power = row["energy_kwh"]
         energy_deficits.append(power["demand"] - power["supply"])
         water_demand_l = row["water_l"]["demand"]
-        water_deficits.append(water_demand_l - (row["import_l"] + recovered_l))
+        # Full-service reserves also power the entire scheduled collection.
+        curtailed_l = row.get("local_water_collection", {}).get("uncollected_l", 0.0)
+        water_deficits.append(water_demand_l - (row["import_l"] + curtailed_l + recovered_l))
         # Jointly meeting every load powers recovery of the full water demand.
         recovered_l = water_demand_l * recovery_fraction
     return {
@@ -86,7 +98,30 @@ def _reserve_report(scenario, intervals, recovery_fraction, reserve_end):
     }
 
 
-def simulate(scenario, *, reserve=False, reserve_end=None):
+def _collect_local_water(base_power, battery_capacity, potential_l, cost):
+    requested_kwh = potential_l * cost
+    surplus = base_power["end"] + base_power["overflow"]
+    collection_power = ledger(0.0, surplus, requested_kwh, battery_capacity)
+    served_kwh = collection_power["delivered"]
+    collected_l = potential_l if collection_power["unmet"] == 0 else min(potential_l, served_kwh / cost)
+    # Reconcile each load on its own scale before combining the electrical flows.
+    power = {
+        **base_power,
+        "demand": base_power["demand"] + requested_kwh,
+        "delivered": base_power["delivered"] + served_kwh,
+        "unmet": base_power["unmet"] + collection_power["unmet"],
+        "end": collection_power["end"],
+        "overflow": collection_power["overflow"],
+    }
+    return power, {
+        "potential_l": potential_l, "collected_l": collected_l,
+        "uncollected_l": potential_l - collected_l,
+        "requested_kwh": requested_kwh, "served_kwh": served_kwh,
+        "base_power_met": base_power["unmet"] == 0,
+    }
+
+
+def simulate(scenario, *, reserve=False, reserve_end=None, collection_kwh_per_l=None):
     battery, battery_capacity = storage(
         scenario["initial_energy_kwh"], scenario["energy_capacity_kwh"], "energy"
     )
@@ -98,19 +133,23 @@ def simulate(scenario, *, reserve=False, reserve_end=None):
     steps = scenario["steps"]
     if duration == 0 or not isinstance(steps, list) or not 1 <= len(steps) <= 1000:
         raise ValueError("use a positive step duration and between 1 and 1000 steps")
+    if collection_kwh_per_l is not None:
+        collection_kwh_per_l = amount(collection_kwh_per_l, "collection_kwh_per_l")
     recovery_l = 0.0
     trace = []
     for index, step in enumerate(steps):
         event = step["event"]
         if not isinstance(event, str) or not 1 <= len(event.strip()) <= 96 or not event.isprintable():
             raise ValueError("event must be a short, printable description")
-        power = ledger(
-            battery,
-            amount(step["supply_kw"], "supply_kw") * duration,
-            amount(step["load_kw"], "load_kw") * duration,
-            battery_capacity,
-        )
+        supply_kwh = amount(step["supply_kw"], "supply_kw") * duration
+        base_kwh = amount(step["load_kw"], "load_kw") * duration
+        power = ledger(battery, supply_kwh, base_kwh, battery_capacity)
         imported_l = amount(step["import_l_per_hour"], "import_l_per_hour") * duration
+        collection = None
+        if collection_kwh_per_l is not None:
+            potential_l = amount(step["local_water_l_per_hour"], "local_water_l_per_hour") * duration
+            power, collection = _collect_local_water(power, battery_capacity, potential_l, collection_kwh_per_l)
+            imported_l += collection["collected_l"]
         water_use = ledger(
             water,
             imported_l + recovery_l,
@@ -119,7 +158,8 @@ def simulate(scenario, *, reserve=False, reserve_end=None):
         )
         # The listed power demand already includes recovery when it is scheduled.
         # Recovered water becomes available at the start of the following interval.
-        next_recovery_l = water_use["delivered"] * recovery_fraction if power["unmet"] == 0 else 0.0
+        base_met = power["unmet"] == 0 if collection is None else collection["base_power_met"]
+        next_recovery_l = water_use["delivered"] * recovery_fraction if base_met else 0.0
         trace.append({
             "start_hour": index * duration,
             "event": event,
@@ -129,6 +169,8 @@ def simulate(scenario, *, reserve=False, reserve_end=None):
             "recovered_from_previous_l": recovery_l,
             "recovered_for_next_l": next_recovery_l,
         })
+        if collection is not None:
+            trace[-1]["local_water_collection"] = collection
         battery, water, recovery_l = power["end"], water_use["end"], next_recovery_l
     result = {
         "scenario": scenario["id"],

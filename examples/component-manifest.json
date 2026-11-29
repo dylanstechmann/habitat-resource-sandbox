@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "exportId": "BUNKER-01-COMPONENT-MANIFEST",
+  "exportType": "SYNTHETIC_COMPONENT_MANIFEST_EXPORT",
+  "projectId": "BUNKER-01",
+  "status": "SYNTHETIC_UNREVIEWED",
+  "sourceId": "BUNKER-01-SYNTHETIC-PLAN",
+  "constructionAuthorized": false,
+  "physicalValidationPerformed": false,
+  "habitatDailyOperatingDemandIncluded": false,
+  "sparesStudyInput": true,
+  "provenance": {
+    "aiAuthored": true,
+    "ownerSupplied": false,
+    "physicalValidationPerformed": false,
+    "siteSupplied": false,
+    "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+    "statement": "Miniature synthetic manifest invented for the habitat importer; values were newly invented rather than copied from any register."
+  },
+  "sourceRevisionMethod": "SHA-256 over UTF-8 canonical JSON (sorted keys, compact separators) of parsed source content; an integrity fingerprint, not a release or review status",
+  "sources": [
+    {"sourceId": "BUNKER-01-SYNTHETIC-PLAN", "canonicalPath": "examples/bunker/synthetic-bunker01.json", "role": "ENERGY_ASSUMPTIONS", "revision": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"},
+    {"sourceId": "BUNKER-01-WORK-BREAKDOWN", "canonicalPath": "projects/bunker01/construction/work-breakdown.csv", "role": "WORK_PACKAGE_REGISTER", "revision": "sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"},
+    {"sourceId": "BUNKER-01-FLEET-REGISTER", "canonicalPath": "projects/bunker01/construction/fleet-register.csv", "role": "FLEET_REGISTER", "revision": "sha256:abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"}
+  ],
+  "components": [
+    {"componentId": "BW-001", "kind": "work_package", "name": "Site preparation", "revision": "r0", "electricEnergy_kWh": 30.0, "energyUnknown": false, "provenance": {"aiAuthored": true, "ownerSupplied": false, "physicalValidationPerformed": false, "siteSupplied": false, "sourceType": "SYNTHETIC_AGENT_AUTHORED", "statement": "Invented miniature work package with a modeled energy value."}},
+    {"componentId": "BW-002", "kind": "work_package", "name": "Enclosure shell", "revision": "r0", "electricEnergy_kWh": null, "energyUnknown": true, "provenance": {"aiAuthored": true, "ownerSupplied": false, "physicalValidationPerformed": false, "siteSupplied": false, "sourceType": "SYNTHETIC_AGENT_AUTHORED", "statement": "Invented miniature work package with an explicitly unknown energy value."}},
+    {"componentId": "BF-001", "kind": "fleet_entry", "name": "Electric loader", "revision": "r0", "electricEnergy_kWh": 12.0, "energyUnknown": false, "provenance": {"aiAuthored": true, "ownerSupplied": false, "physicalValidationPerformed": false, "siteSupplied": false, "sourceType": "SYNTHETIC_AGENT_AUTHORED", "statement": "Invented miniature fleet entry with a modeled energy value."}},
+    {"componentId": "BF-002", "kind": "fleet_entry", "name": "Concrete pump", "revision": "r0", "electricEnergy_kWh": null, "energyUnknown": true, "provenance": {"aiAuthored": true, "ownerSupplied": false, "physicalValidationPerformed": false, "siteSupplied": false, "sourceType": "SYNTHETIC_AGENT_AUTHORED", "statement": "Invented miniature fleet entry with an explicitly unknown energy value."}}
+  ],
+  "unknownEnergyIds": ["BF-002", "BW-002"],
+  "counts": {"components": 4, "workPackages": 2, "fleetEntries": 2, "unknownEnergy": 2},
+  "notice": "Synthetic component identity for a future spares study. electricEnergy_kWh is the one-time construction value and null means unknown, not zero. The register supplies no failure rates, repair times or spares quantities, and this manifest authorizes no physical work."
+}

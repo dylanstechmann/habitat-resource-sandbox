@@ -1,0 +1,100 @@
+{
+  "schema": "synthetic-habitat-atmosphere/1",
+  "settings": {
+    "step_hours": 12,
+    "initial_energy_kwh": 4,
+    "energy_capacity_kwh": 8,
+    "initial_o2_kg": 5,
+    "o2_capacity_kg": 10,
+    "o2_floor_kg": 2,
+    "initial_co2_kg": 0.5,
+    "co2_ceiling_kg": 3,
+    "scrubber_co2_kg_per_hour": 0.2,
+    "scrubber_kwh_per_kg_co2": 0.5,
+    "crew_o2_kg_per_person_hour": 0.035,
+    "crew_co2_kg_per_person_hour": 0.04
+  },
+  "profiles": [
+    {
+      "id": "earth-underground",
+      "steps": [
+        {
+          "solar_kwh": 11,
+          "other_energy_kwh": 0,
+          "base_load_kwh": 4,
+          "crew_person_hours": 24,
+          "plant_o2_release_kg": 0.9,
+          "plant_co2_uptake_kg": 1.0,
+          "makeup_o2_kg": 0.7,
+          "co2_dump_kg": 0,
+          "scrubber_available": true
+        },
+        {
+          "solar_kwh": 0,
+          "other_energy_kwh": 0,
+          "base_load_kwh": 4,
+          "crew_person_hours": 24,
+          "plant_o2_release_kg": 0,
+          "plant_co2_uptake_kg": 0,
+          "makeup_o2_kg": 0.7,
+          "co2_dump_kg": 0,
+          "scrubber_available": true
+        }
+      ]
+    },
+    {
+      "id": "moon-subsurface",
+      "steps": [
+        {
+          "solar_kwh": 10,
+          "other_energy_kwh": 0.5,
+          "base_load_kwh": 4,
+          "crew_person_hours": 30,
+          "plant_o2_release_kg": 0.7,
+          "plant_co2_uptake_kg": 0.9,
+          "makeup_o2_kg": 0.8,
+          "co2_dump_kg": 0,
+          "scrubber_available": true
+        },
+        {
+          "solar_kwh": 0,
+          "other_energy_kwh": 0.5,
+          "base_load_kwh": 4,
+          "crew_person_hours": 30,
+          "plant_o2_release_kg": 0,
+          "plant_co2_uptake_kg": 0,
+          "makeup_o2_kg": 0.8,
+          "co2_dump_kg": 0,
+          "scrubber_available": true
+        }
+      ]
+    },
+    {
+      "id": "mars-subsurface",
+      "steps": [
+        {
+          "solar_kwh": 7.5,
+          "other_energy_kwh": 0.5,
+          "base_load_kwh": 4,
+          "crew_person_hours": 24,
+          "plant_o2_release_kg": 0.75,
+          "plant_co2_uptake_kg": 0.9,
+          "makeup_o2_kg": 0.45,
+          "co2_dump_kg": 0,
+          "scrubber_available": false
+        },
+        {
+          "solar_kwh": 1,
+          "other_energy_kwh": 0.5,
+          "base_load_kwh": 4,
+          "crew_person_hours": 24,
+          "plant_o2_release_kg": 0,
+          "plant_co2_uptake_kg": 0,
+          "makeup_o2_kg": 0.45,
+          "co2_dump_kg": 0,
+          "scrubber_available": false
+        }
+      ]
+    }
+  ]
+}

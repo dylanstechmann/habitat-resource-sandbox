@@ -24,6 +24,15 @@ power cost for collecting more lunar water can shift the bottleneck to
 electricity. The study identifies what still needs to be modeled to assess
 full sustainability.
 
+To test how a limited power supply changes local water collection, run
+`python3 -B site_comparison.py --days 30 --collection-kwh-per-l 2`.
+The autonomy model serves the existing electrical load first and uses the
+remaining electricity to collect water. In this agent-run example, Earth
+collects 360 of 360 L, the Moon 99 of 180 L, and Mars 186 of 360 L.
+The cost of 2 kWh/L is an invented sensitivity input. The
+[collection study](docs/subsurface-autonomy.md#power-limited-local-water-collection)
+explains how the water and electricity balances interact.
+
 ## Wastewater recovery and hydroponics
 
 Compare treating captured wastewater with bypassing treatment in the Earth,
@@ -40,6 +49,151 @@ Solar generation and exercise generation are separate electricity inputs.
 Grow lighting is part of the base electrical load. The
 [wastewater model](docs/wastewater-recycling.md) describes the assumptions
 and the boundary between these resource budgets and water or fertilizer quality.
+
+## Occupancy subsystems: atmosphere, heat and maintenance
+
+Three additive studies extend the subsurface comparison to distinct
+occupancy subsystems, in the same fixture style as the recycling study.
+
+```sh
+python3 -B air.py examples/atmosphere-profiles.json --cycles 30
+python3 -B thermal.py examples/thermal-profiles.json --cycles 30
+python3 -B thermal.py examples/thermal-profiles.json --scenario earth-underground --interrupt 0 24
+python3 -B maintenance.py examples/maintenance-profiles.json --cycles 30
+```
+
+The [atmosphere study](docs/atmosphere.md) tracks oxygen and carbon
+dioxide with an energy-limited scrubber. Without makeup-oxygen
+shipments the Earth fixture first breaches its oxygen floor at hour 84
+and the Moon fixture at hour 48; the Mars fixture's stuck scrubber
+crosses its carbon-dioxide ceiling at hour 60 in both shipment modes.
+
+The [heat-rejection study](docs/thermal-rejection.md) holds the Earth
+fixture at 21 °C, warms the lunar fixture past its 26 °C ceiling at
+hour 144 on undersized radiators, and cools the Martian fixture to its
+18 °C floor, where the band-floor rule throttles rejection. A one-day
+rejection outage on Earth peaks at 26.3 °C and, because the sink only
+matches generation, never drains.
+
+The [maintenance study](docs/maintenance-spares.md) books scheduled
+failures against spares and labor. With spare-part deliveries every
+failure is repaired and no subsystem loses service; without them the
+scrubber, treatment and rejection loops first lose service at hours 60,
+72 and 36 in the Earth, Moon and Mars fixtures. The comparison below
+applies outages at their simulated start times.
+
+The [site-conditions page](docs/site-conditions.md) records each
+fixture's boundary assumptions and provenance. A spacecraft variant is
+documented there and deferred; Earth, Moon and Mars are the priority.
+
+## Maintenance-aware occupancy comparison
+
+Replay Earth, Moon and Mars with scheduled spare deliveries enabled and
+disabled. During each interval that starts with unrepaired units, the
+associated scrubber, heat rejection or wastewater treatment loses service.
+Gas production, heat generation and wastewater capture continue through
+their existing ledgers. A repair restores availability in the next
+interval if it clears the down pool.
+
+```sh
+python3 -B occupancy_study.py examples/maintenance-profiles.json examples/atmosphere-profiles.json \
+  examples/thermal-profiles.json examples/wastewater-recycling.json --cycles 30
+```
+
+Add `--trace` for individual intervals or `--no-oxygen-makeup` to
+disable oxygen deliveries in both spare shipment cases. Each report pins
+the four input files. The simulations share the maintenance schedule and
+retain separate power, water and inventory budgets.
+
+The 30-day agent run emitted six runs with 60 twelve-hour intervals (720
+hours) in every subsystem ledger. With deliveries enabled, no subsystem
+lost service and all three resource ledgers matched their standalone runs.
+Without deliveries, Earth's scrubber lost service at hour 60 and first
+crossed its synthetic CO2 ceiling at hour 132; lunar treatment lost
+service for 54 intervals from hour 72 and reclaimed 30 L rather than
+354 L; and Mars first crossed its synthetic temperature ceiling at hour
+60 after rejection service began failing at hour 36. These are coupled
+bookkeeping results, not an occupancy or full-sustainability assessment.
+
+The farm-water comparison also accepts `--maintenance-profiles
+examples/maintenance-profiles.json` and `--without-spare-deliveries`.
+It estimates how treatment outages change reclaimed-water receipts using
+the pinned indoor-grow report. This alternative sends that recovered water
+to the farm, so its water deliveries must be assessed separately from the
+internal hydroponic ledger in the occupancy comparison.
+
+```sh
+python3 -B farm_water.py examples/indoor-grow-aggregate.json examples/farm-water-handoff.json \
+  examples/wastewater-recycling.json --scenario moon-subsurface --days 30 \
+  --maintenance-profiles examples/maintenance-profiles.json --without-spare-deliveries
+```
+
+In this 30-day miniature-farm replay, treatment outages reduced reclaimed
+production from 354 L to 30 L and eligible farm receipts from 348 L to
+30 L. The farm and internal hydroponics are alternative recipients of the
+same reclaimed stream; their deliveries must never be added as two credits.
+Atmosphere, thermal, treatment and farm electricity budgets remain separate
+by default. The opt-in shared-site electricity bus can replay their modeled
+demand traces under one invented generation and storage budget.
+
+## Earth, Moon and Mars comparison
+
+```sh
+python3 -B site_comparison.py --days 30 > /tmp/habitat-site-comparison.json
+```
+
+Each site report shows the first bulk-resource shortfall under the two
+autonomy shipment modes and the first modeled limits under the two
+occupancy spare-delivery modes. The farm replay uses the same treatment
+schedule. Its receipts and pending transfers account for the treated
+stream in that alternative. The internal hydroponic case uses the same
+stream as its supply.
+
+Supply a Florida agriculture export with `--farm-report` and
+`--farm-handoff`. Both explicit schema-v1 and schema-v2 report/handoff pairs
+are supported without mixing versions. Schema v2 additionally binds the named
+recovery load, same-interval service-fraction model and exact report digest.
+Include an Open Construction Equipment export with
+`--equipment-manifest` and optionally verify its bytes with
+`--expect-equipment-sha256`. Optionally add a construction-resource export
+with `--construction-resources` and `--expect-construction-sha256`; those two
+options are required together. Its independently recomputed one-time quantities,
+modeled-only energy subtotal and unknown coverage appear once at top level and
+never enter recurring site demand. See
+[construction resources](docs/construction-resources.md). The bundled examples
+are miniature synthetic files. Construction coverage and unknown energy IDs
+appear once for the manifest. The report retains input hashes, uses `null` for a threshold
+unreached during the modeled horizon, and records the sustainability
+assessment as `not_assessed`.
+
+## Shared-site electricity bus (opt-in)
+
+The independent ledgers keep separate electricity budgets by default. Add
+`--shared-bus examples/shared-bus-profiles.json` to dispatch the per-interval
+demands they already compute under one invented generation and storage budget.
+A declared priority order serves air scrubbing, water treatment, thermal
+rejection, base autonomy, farm lighting, collection and a maintenance/lift
+reserve in turn. Each interval and subsystem records requested, served and
+unserved kWh, storage carryover and overflow, and the report compares the
+shared result with the independent-budget service. The comparison reports
+both raw standalone values and a deduplicated set that removes the farm
+lighting share already contained in the autonomy base, so the carved demand
+is not counted twice.
+
+```sh
+python3 -B site_comparison.py --days 30 --shared-bus examples/shared-bus-profiles.json
+```
+
+In the agent-run 30-day example, air scrubbing, water treatment and thermal
+rejection are fully served, base autonomy is partly served, and farm lighting,
+collection and the maintenance/lift reserve are fully shed once the base has
+used the remaining interval budget. The
+[shared-electricity study](docs/shared-electricity.md) gives the mapping that
+avoids counting the same base load twice, the invented generation/storage
+assumptions and the explicit exclusions. The default command without the flag
+remains byte-identical. No reliability, power-system, occupancy or
+sustainability conclusion is drawn; the report keeps
+`sustainability: not_assessed`.
 
 ## Single-day disruptions
 
@@ -92,11 +246,129 @@ python3 indoor_import.py examples/indoor-grow-aggregate.json
 python3 indoor_import.py /explicit/path/to/indoor-simulation.json --expect-sha256 SHA256_HEX
 ```
 
-The input must be producer `schema_version` 1, UTF-8 JSON no larger than 4 MiB, with 1–96 complete day intervals and fixed kWh/L/minute units. The adapter rejects duplicate or unknown fields in the objects it interprets, non-finite or incorrectly typed numbers, invalid/contiguousness-breaking intervals, inconsistent load identities, and summary/load/interval arithmetic mismatches. Output schema `synthetic-habitat-indoor-aggregate-comparison/1` records the supplied path, byte count, source SHA-256 and scenario source labels. `--expect-sha256` rejects changed bytes before import; this is change pinning, not a signature or proof of authenticity. Identical invocations produce identical JSON without timestamps.
+The input must be producer `schema_version` 1 or explicitly supported 2, UTF-8 JSON no larger than 4 MiB, with 1–96 complete day intervals and fixed kWh/L/minute units. The adapter rejects duplicate or unknown fields in the objects it interprets, non-finite or incorrectly typed numbers, invalid/contiguousness-breaking intervals, inconsistent load identities, and summary/load/interval arithmetic mismatches. Output schema `synthetic-habitat-indoor-aggregate-comparison/1` records the supplied path, byte count, source SHA-256 and scenario source labels. `--expect-sha256` rejects changed bytes before import; this is change pinning, not a signature or proof of authenticity. Identical invocations produce identical JSON without timestamps.
 
-Producer schema v1 is deliberately **aggregate-only**: the adapter does not emit a Habitat scenario. Its post-dispatch critical/noncritical and lossy-battery flows do not supply the exogenous aggregate inputs and storage capacities required by Habitat's ideal-storage model. Its explicit agricultural water recovery/makeup ledger is independent of energy shortfalls, unlike Habitat's delayed, power-coupled recovery. The report names these differences and lists observed intervals where agricultural recovery follows shed energy. It never relabels agricultural withdrawal or recovery as potable/human water.
+Producer schemas v1 and v2 are deliberately **aggregate-only**: the adapter does not emit a Habitat scenario. Its post-dispatch critical/noncritical and lossy-battery flows do not supply the exogenous aggregate inputs and storage capacities required by Habitat's ideal-storage model. Its explicit agricultural water recovery/makeup ledger is independent of energy shortfalls, unlike Habitat's delayed, power-coupled recovery. The report names these differences and lists observed intervals where agricultural recovery follows shed energy. It never relabels agricultural withdrawal or recovery as potable/human water.
+Explicit v2 reports instead require top-level coupling metadata and one coupling
+record per interval. The adapter reconciles model/load identity, named-load
+requested/served electricity, service fraction and actual recovered litres;
+zero-request positive recovery, schema mixing and every arithmetic mismatch fail
+closed. The v2 farm handoff must carry the same model/load metadata and exact
+report SHA-256. Existing v1 bytes, handoffs and comparison behavior are unchanged.
 
 `examples/indoor-grow-aggregate.json` is a new two-interval synthetic fixture derived by explicit reference to the producer schema; its source label says that its values were newly invented rather than silently copied from measurements or third-party data. An agent-run offline check of the current producer output (source SHA-256 `82981f9df5227450aa41d4b4620494564cc56c90f05fe6198d4ba0d3ffc78ba5`) validated 24 intervals and compared 643.2 kWh requested, 592.2 kWh served and 51.0 kWh shed, plus 480 L requested/served agricultural withdrawal, 315 L recovered and 210 L makeup. It reported one coupling-conflict interval. These are synthetic bookkeeping results only: no crop biology, yield, food closure, potability, occupancy-safety or life-support validation is claimed. See [the exact import contract](docs/model.md#offline-indoor-grow-aggregate-import).
+
+## Offline construction component-manifest import
+
+`equipment_import.py` is a standard-library-only **offline comparison
+adapter** for the `open-construction-equipment` BUNKER-01 component
+manifest. It requires an explicit input path and supports
+`--expect-sha256` change pinning, mirroring `indoor_import.py`.
+
+```bash
+python3 equipment_import.py examples/component-manifest.json
+python3 equipment_import.py /explicit/path/to/component-manifest.json --expect-sha256 SHA256_HEX
+```
+
+The adapter verifies identity, provenance, source records, component
+IDs, unknown-energy coverage and counts against the manifest's export
+contract. It does **not** emit a maintenance scenario: the register
+supplies no failure rates, repair times or spares quantities, so the
+maintenance fixtures keep declaring their own invented schedules.
+`examples/component-manifest.json` is a newly invented miniature whose
+values were not copied from the equipment register; an agent-run check
+also accepted the real BUNKER-01 export through an explicit path with a
+verified SHA-256 pin.
+
+## Offline construction-resource import
+
+`construction_import.py` strictly validates one-time synthetic quantities and
+construction-energy coverage from an explicit regular local file. It recomputes
+geometry, earthworks, concrete, waterproofing, work-package/fleet energy
+subtotals and the modeled-only subtotal with documented floating-point
+tolerances. Unknown energy remains `null`, never zero. The output is a
+comparison report, not a habitat scenario. See the
+[uniStem stocks-versus-flows exercise](docs/construction-resources.md).
+
+## Offline multi-level construction import
+
+`multilevel_import.py` extends that discipline to the producer's
+`SYNTHETIC_MULTILEVEL_CONSTRUCTION_RESOURCE_EXPORT`. It recomputes the stacked
+external envelope, excavation, concrete, lift-shaft and egress-stair volumes,
+every per-level concrete row, level totals, the construction-energy subtotals
+and the separate vertical-transport allowance. It rejects `habitable: true`,
+`nonHabitable: false`, `constructionBlocked: false`, mismatched level counts,
+tampered per-level rows or totals, unknown energy serialized as zero and a
+vertical-transport total that does not match the declared per-level value
+times the served-level count. Unresolved human gates are listed, never
+resolved. `planRevision` and source revisions are producer labels, not
+recomputed hashes: a matching full-file SHA-256 pin reports them as
+`label_only`, while an unpinned run marks revision verification
+`not_performed`.
+
+```bash
+python3 multilevel_import.py examples/multilevel-construction-resources.json
+python3 multilevel_import.py /workspace/open-construction-equipment/builds/bunker01/construction-resources-multilevel.json \
+  --expect-sha256 22771174f8ef9579cba1342fef72c12320a517ddf0de2d28fc430d0bf0eaacfc
+python3 site_comparison.py --multilevel-construction examples/multilevel-construction-resources.json \
+  --expect-multilevel-sha256 SHA256_HEX
+```
+
+`examples/multilevel-construction-resources.json` is a newly invented
+miniature consumer fixture, not a copy of the full OCE export. The optional
+site-comparison input appears once at top level beside the ordinary
+construction-resource report. Its per-level quantities and vertical-transport
+allowance never enter recurring site demand and do not authorize occupancy.
+
+## Silo-style multi-level concept (synthetic)
+
+`examples/multilevel-bunker-profiles.json` is a shared-bus profile for a
+three-level concept inspired by *Silo* fiction. The level labels
+(farm/lighting, life-support/machinery, reserves/storage) are invented
+bookkeeping, not architecture. Earth, Moon and Mars remain the priority sites;
+a spaceship variant is deferred because the repository has no spacecraft,
+propulsion, radiation, microgravity or thermal-vacuum model.
+
+```bash
+python3 site_comparison.py --days 30 \
+  --shared-bus examples/multilevel-bunker-profiles.json \
+  --multilevel-construction examples/multilevel-construction-resources.json \
+  --expect-multilevel-sha256 SHA256_HEX
+```
+
+The shared bus couples only the modeled electricity demand traces under one
+invented generation/storage budget. It has no thermal bus, no reliability or
+protection physics, and no construction-to-operation link. The lift reserve is
+the existing `maintenance_lift` category, not a value derived from the
+construction export. The [multi-level concept study](docs/multi-level-bunker.md)
+records the zoning, the combined-run results and the explicit exclusions.
+
+## Synthetic support-interface export
+
+`--support-interface-out PATH` writes one bounded, exclusive synthetic input
+document for the artificial-womb support-interface consumer. The document
+matches the consumer's `synthetic-habitat-support-interface-input/1` shape and
+copies the per-site autonomy and occupancy ledgers as shape context. The
+derived support fields use the conservative cases:
+
+- `service_fraction`: one minus the fraction of atmosphere, thermal and
+  maintenance channels crossed in the no-spare-deliveries occupancy run;
+- `shortfall_ratio`: the fraction of energy, water and food ledgers with
+  positive unmet in the no-deliveries autonomy run;
+- `reserve_crossing`: whether that autonomy run has a first shortfall or any
+  positive unmet;
+- `atmosphere_crossing`, `thermal_crossing`, `maintenance_crossing`: the
+  corresponding service-loss and threshold crossings.
+
+```bash
+python3 site_comparison.py --support-interface-out /tmp/support-input.json
+```
+
+The export is a dimensionless bookkeeping handoff, not life-support,
+culture-chamber, occupancy or sustainability evidence. The file is written
+with an exclusive create and is never overwritten. The consumer accepts it;
+an agent-run round trip produced receipt SHA-256
+`1bf3aeedf60c09baefd55236e9af0408f53555e815ec64978ca8dab47a1f09fe`.
 
 ## Minimum stocks and storage
 
@@ -121,7 +393,7 @@ python3 habitat.py scenarios.json --scenario desert-underground --interrupt 6 18
 
 In the interrupted desert fixture, retaining 12 kWh requires 60 kWh of starting energy and 96 kWh of capacity. Retaining 20 L requires 165.20 L of starting water and the same capacity. These values describe the one modeled day. Use the original `--reserve` option to calculate reserves with zero required end stock.
 
-The included standard-library checks cover selective and joint interruption boundaries, offline indoor aggregate import/provenance and validation, CLI output, deterministic reporting, delayed recovery, resource balance, and forward simulation at the calculated reserves. Run them with `python3 -B -m unittest -v` from this directory. See [the model reference](docs/model.md) for exact interval equations, units, reserve assumptions, and input validation, and [the life-support scope statement](docs/life-support-scope.md) for explicit exclusions. Input validation is implemented directly in `habitat.py`; no JSON Schema package is required.
+The included 123 standard-library checks cover selective and joint interruption boundaries, maintenance-aware atmosphere, heat-rejection and wastewater ledgers, farm-water replay, offline aggregate import/provenance and validation, multi-level construction arithmetic and unknown-energy rejection, revision-label pinning, support-interface derivation and exclusive writing, CLI output, deterministic reporting, delayed recovery, resource balance, and forward simulation at the calculated reserves. Sibling-optional checks (the real OCE multi-level export, its combined replay and the artificial-womb round trip) skip when those repositories are absent. Run them with `python3 -B -m unittest -v` from this directory. See [the model reference](docs/model.md) for exact interval equations, units, reserve assumptions, and input validation, and [the life-support scope statement](docs/life-support-scope.md) for explicit exclusions. Input validation is implemented directly in `habitat.py`; no JSON Schema package is required.
 
 The model borrows the interval-ledger approach from the Open Construction Equipment microgrid study. Its qualitative disruptions are motivated by documented lunar illumination, Martian dust, an underwater habitat’s dependence on surface utilities, and desert water constraints. All fixture quantities and outage lengths were selected for illustration. This conceptual model has ideal storage, anonymous resource loads and one simplified water loop. Real occupancy requires separate atmospheric, water-quality, thermal, structural, egress and safety analysis. [Source microgrid model](https://github.com/dylanstechmann/open-construction-equipment/blob/42783cadb5fcb72f2dbd9dd56986a3050d8e8595/docs/powertrain-microgrid.md)
 

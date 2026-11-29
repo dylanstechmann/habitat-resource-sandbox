@@ -20,7 +20,7 @@ def resource_summary(rows, key):
     }
 
 
-def audit(profile, cycles, *, deliveries, trace=False):
+def audit(profile, cycles, *, deliveries, trace=False, collection_kwh_per_l=None):
     """Run all repeated steps in order, starting with empty recovery/harvest buffers."""
     steps = profile["steps"]
     if not isinstance(steps, list) or not steps:
@@ -45,6 +45,8 @@ def audit(profile, cycles, *, deliveries, trace=False):
             "import_l_per_hour": local_water + imported_water,
             "demand_l_per_hour": step["demand_l_per_hour"],
         })
+        if collection_kwh_per_l is not None:
+            utility_steps[-1].update(import_l_per_hour=imported_water, local_water_l_per_hour=local_water)
         supplies.append({
             "onsite_energy_kwh": onsite_kw * hours, "import_energy_kwh": grid_kw * hours,
             "local_water_l": local_water * hours, "import_water_l": imported_water * hours,
@@ -53,7 +55,8 @@ def audit(profile, cycles, *, deliveries, trace=False):
             "food_demand_kg": amount(step["food_demand_kg"], "food_demand_kg"),
         })
 
-    utility_run = simulate({**profile, "steps": utility_steps * cycles})
+    utility_run = simulate({**profile, "steps": utility_steps * cycles},
+                           collection_kwh_per_l=collection_kwh_per_l)
     rows = utility_run["intervals"]
     pending_food = 0.0
     for index, row in enumerate(rows):
@@ -62,7 +65,9 @@ def audit(profile, cycles, *, deliveries, trace=False):
                       supply["food_demand_kg"], pantry_capacity)
         row["food_kg"] = food
         row["harvest_from_previous_kg"] = pending_food
-        utilities_met = row["energy_kwh"]["unmet"] == 0 and row["water_l"]["unmet"] == 0
+        collection = row.get("local_water_collection")
+        base_met = row["energy_kwh"]["unmet"] == 0 if collection is None else collection["base_power_met"]
+        utilities_met = base_met and row["water_l"]["unmet"] == 0
         pending_food = supply["potential_harvest_kg"] if utilities_met else 0.0
         row["harvest_for_next_kg"] = pending_food
         pantry = food["end"]
@@ -70,6 +75,8 @@ def audit(profile, cycles, *, deliveries, trace=False):
         # In this audit the external and local components are reported separately.
         del row["import_l"]
         row.update(supply)
+        if collection is not None:
+            row["local_water_l"] = collection["collected_l"]
 
     resources = {key: resource_summary(rows, key) for key in ("energy_kwh", "water_l", "food_kg")}
     shortfalls = [item["first_shortfall_hour"] for item in resources.values()
@@ -89,6 +96,14 @@ def audit(profile, cycles, *, deliveries, trace=False):
         "final_pending_recovery_l": utility_run["water_pending_recovery_l"],
         "final_pending_harvest_kg": pending_food,
     }
+    if collection_kwh_per_l is not None:
+        report["local_water_collection"] = {
+            "cost_kwh_per_l": collection_kwh_per_l,
+            **{key: sum(row["local_water_collection"][key] for row in rows)
+               for key in ("potential_l", "collected_l", "uncollected_l", "requested_kwh", "served_kwh")},
+            "first_limited_hour": next((row["start_hour"] for row in rows
+                                        if row["local_water_collection"]["uncollected_l"] > 0), None),
+        }
     if trace:
         report["intervals"] = rows
     return report
@@ -100,6 +115,8 @@ def main():
     parser.add_argument("--cycles", type=int, default=30, help="Repeat each profile (default 30)")
     parser.add_argument("--scenario", help="Select a profile by ID")
     parser.add_argument("--trace", action="store_true", help="Include each interval ledger")
+    parser.add_argument("--collection-kwh-per-l", type=float,
+                        help="Charge incremental electricity for each liter of local water after base demand")
     args = parser.parse_args()
     try:
         document = json.loads(args.profiles.read_text(encoding="utf-8"))
@@ -114,7 +131,8 @@ def main():
         selected = [p for p in profiles if args.scenario is None or p["id"] == args.scenario]
         if not selected:
             raise ValueError("no matching scenario")
-        results = [audit(p, args.cycles, deliveries=enabled, trace=args.trace)
+        results = [audit(p, args.cycles, deliveries=enabled, trace=args.trace,
+                         collection_kwh_per_l=args.collection_kwh_per_l)
                    for p in selected for enabled in (True, False)]
     except (OSError, KeyError, TypeError, ValueError) as exc:
         parser.error(str(exc))

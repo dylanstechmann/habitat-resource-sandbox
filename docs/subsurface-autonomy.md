@@ -49,6 +49,43 @@ shortfall starts at hour 96. The experiment charges demand for the extra
 water once. It still assumes the extra fresh inflow arrives and does not
 dispatch a collection subsystem separately when electricity falls short.
 
+## Power-limited local water collection
+
+How much of the assumed local water can the site actually collect from its
+interval electricity budget? Choose an incremental cost for each liter of
+scheduled **local fresh water**. Imported water and delayed recovery have their
+own entries. The base electrical load already covers the modeled recovery and
+agricultural utilities.
+
+```sh
+python3 -B autonomy.py examples/subsurface-profiles.json --cycles 30 --collection-kwh-per-l 2 --trace
+python3 -B site_comparison.py --days 30 --collection-kwh-per-l 2
+```
+
+The opening battery and incoming electricity serve the base load first. The
+collector may use the surplus up to its scheduled volume times the chosen
+kWh/L. At positive cost the collected liters equal the electricity allocated
+to collection divided by that cost. A zero cost admits the scheduled local
+volume. Curtailed collection can coexist with full base service, in which case
+water recovery still operates and a fully supplied water demand still permits
+the next harvest. Energy shortfalls include both base and collection demand.
+The collector runs on its schedule even if the water tank subsequently spills.
+
+The agent-run 30-day comparison below uses no shipments and an illustrative
+2 kWh/L in all three fixtures. The hours mark the start of a 12-hour interval.
+
+| Fixture | Scheduled local water | Collected | Energy used by collector | First collection shortfall | First water-demand shortfall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Earth | 360 L | 360 L | 720 kWh | None in 720 h | None in 720 h |
+| Moon | 180 L | 99 L | 198 kWh | 84 h | 96 h |
+| Mars | 360 L | 186 L | 372 kWh | 36 h | 72 h |
+
+The Moon fixture can cover its water demand for one more interval after
+collection first falls short. The autonomy trace lets you distinguish water
+in storage, imported water, current collection and recovery from the previous
+interval. In the site comparison this option applies to the bulk autonomy
+budget. Farm, atmosphere and maintenance runs keep their own assumptions.
+
 ## Reproduce or change the experiment
 
 ```sh
@@ -96,8 +133,8 @@ and harvest. A full accounting would also need the following evidence.
 | System | Evidence needed to extend this model |
 | --- | --- |
 | Food and growing inputs | Measured dry harvest, nutrient replenishment, losses, growing space, power and water per crop cycle. The agriculture repository already exports synthetic indoor utility loads for comparison through the existing adapter. [Agriculture repository](https://github.com/dylanstechmann/rural-florida-agriculture) · [Aggregate comparison](../README.md#offline-indoor-grow-aggregate-import) |
-| Air, water quality and heat | Independent gas inventories, contaminant and water-quality observations, and thermal loads. NASA describes an operating system with separate water recovery, air revitalization and oxygen generation functions. [NASA ECLSS](https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/) |
-| Waste, maintenance and spares | Inputs, recoverable fractions, consumable lifetimes, inventory of replacement parts and equipment downtime. |
+| Air, water quality and heat | Independent gas inventories, contaminant and water-quality observations, and thermal loads. NASA describes an operating system with separate water recovery, air revitalization and oxygen generation functions. [NASA ECLSS](https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/) Aggregate synthetic versions of the gas and heat ledgers now exist in the [atmosphere](atmosphere.md) and [heat-rejection](thermal-rejection.md) studies; measured inventories remain open. |
+| Waste, maintenance and spares | Inputs, recoverable fractions, consumable lifetimes, inventory of replacement parts and equipment downtime. The [maintenance study](maintenance-spares.md) books scheduled failures against spares and labor with invented inputs; measured failure data remains open. |
 | Site and structure | Site-specific requirements for Earth, Moon and Mars, including pressure, heat rejection, egress and ground conditions. The equipment repository's microgrid study is a related source of synthetic power scenarios. [Equipment study](https://github.com/dylanstechmann/open-construction-equipment/blob/42783cadb5fcb72f2dbd9dd56986a3050d8e8595/docs/powertrain-microgrid.md) |
 
 The reported shortages are software results. Long-term resource closure and

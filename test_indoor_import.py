@@ -7,7 +7,9 @@ import sys
 import tempfile
 import unittest
 
-from indoor_import import MAX_INPUT_BYTES, REPORT_SCHEMA, compare_indoor
+from indoor_import import (
+    MAX_INPUT_BYTES, RECOVERY_COUPLING_MODEL, REPORT_SCHEMA, compare_indoor,
+)
 
 
 class IndoorImportTests(unittest.TestCase):
@@ -97,8 +99,8 @@ class IndoorImportTests(unittest.TestCase):
         self.assert_rejected(missing, "missing fields: schema_version")
 
         incompatible = copy.deepcopy(self.document)
-        incompatible["schema_version"] = 2
-        self.assert_rejected(incompatible, "schema_version must be exactly 1")
+        incompatible["schema_version"] = 3
+        self.assert_rejected(incompatible, "schema_version must be exactly 1 or 2")
 
         nonfinite = copy.deepcopy(self.document)
         nonfinite["intervals"][0]["requested_critical_kwh"] = float("nan")
@@ -188,6 +190,82 @@ class IndoorImportTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 2)
             self.assertIn("byte limit", result.stderr)
+
+    def coupled_v2(self):
+        document = copy.deepcopy(self.document)
+        document["schema_version"] = 2
+        load_name = "critical pump (synthetic)"
+        document["water_power_coupling"] = {
+            "model": RECOVERY_COUPLING_MODEL,
+            "recovery_power_load": load_name,
+            "energy_accounting": "existing electrical load only; no additional recovery energy",
+        }
+        for row in document["intervals"]:
+            load = next(item for item in row["loads"] if item["name"] == load_name)
+            requested = load["requested_kwh"]
+            row["water_recovery_coupling"] = {
+                "model": RECOVERY_COUPLING_MODEL,
+                "recovery_power_load": load_name,
+                "scheduled_recovery_l": row["water_recovered_l"],
+                "requested_kwh": requested,
+                "served_kwh": load["served_kwh"],
+                "service_fraction": load["served_kwh"] / requested if requested else 0,
+            }
+        return document
+
+    def test_explicit_v2_coupling_reconciles_load_service_and_actual_recovery(self):
+        document = self.coupled_v2()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "v2.json"
+            path.write_text(json.dumps(document), encoding="utf-8")
+            report = compare_indoor(path)
+        self.assertEqual(report["source"]["producer_schema_version"], 2)
+        self.assertEqual(report["water_recovery_coupling"], document["water_power_coupling"])
+        self.assertEqual(report["comparison"]["scenario_conversion"], "not_emitted_for_producer_schema_v2")
+        self.assertEqual(report["comparison"]["power_water_coupling"]["observed_conflicts"], [])
+        self.assertEqual(report["intervals"][1]["water_recovery_coupling"]["service_fraction"], 1)
+
+    def test_v2_coupling_does_not_replace_whole_interval_energy_totals(self):
+        document = self.coupled_v2()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "v2.json"
+            path.write_text(json.dumps(document), encoding="utf-8")
+            report = compare_indoor(path)
+        baseline = compare_indoor(self.example)
+        normalized = copy.deepcopy(report["intervals"])
+        for interval in normalized:
+            self.assertEqual(interval["energy_kwh"]["requested"], 10)
+            coupling = interval.pop("water_recovery_coupling")
+            self.assertEqual(coupling["requested_kwh"], 6)
+        self.assertEqual(normalized, baseline["intervals"])
+
+    def test_v2_coupling_mismatches_and_schema_mixing_fail_closed(self):
+        cases = []
+        changed = self.coupled_v2()
+        changed["intervals"][1]["water_recovery_coupling"]["served_kwh"] = 5
+        cases.append((changed, "service_fraction"))
+        changed = self.coupled_v2()
+        changed["intervals"][1]["water_recovery_coupling"]["service_fraction"] = 0.5
+        cases.append((changed, "service_fraction"))
+        changed = self.coupled_v2()
+        changed["intervals"][1]["water_recovered_l"] = 2
+        cases.append((changed, "water_recovered_l coupling|water balance"))
+        changed = self.coupled_v2()
+        coupling = changed["intervals"][0]["water_recovery_coupling"]
+        coupling.update(scheduled_recovery_l=1, requested_kwh=0, served_kwh=0, service_fraction=0)
+        cases.append((changed, "positive recovery with zero requested energy"))
+        changed = self.coupled_v2()
+        changed["water_power_coupling"]["recovery_power_load"] = "noncritical lighting (synthetic)"
+        cases.append((changed, "model/load metadata"))
+        changed = self.coupled_v2()
+        del changed["water_power_coupling"]
+        cases.append((changed, "missing fields: water_power_coupling"))
+        changed = copy.deepcopy(self.document)
+        changed["water_power_coupling"] = {}
+        cases.append((changed, "unknown fields: water_power_coupling"))
+        for document, pattern in cases:
+            with self.subTest(pattern=pattern):
+                self.assert_rejected(document, pattern)
 
 
 if __name__ == "__main__":

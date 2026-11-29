@@ -1,0 +1,42 @@
+{
+  "schema": "synthetic-shared-electricity-bus-profiles/1",
+  "settings": {
+    "step_hours": 12,
+    "priority": [
+      "air_scrubbing",
+      "water_treatment",
+      "thermal_rejection",
+      "base_autonomy",
+      "farm_lighting",
+      "collection",
+      "maintenance_lift"
+    ],
+    "thermal_kwh_per_rejected_kwh": 0.08
+  },
+  "sites": [
+    {
+      "id": "earth-underground",
+      "generation_kw_by_interval": [8, 0],
+      "initial_storage_kwh": 48,
+      "storage_capacity_kwh": 96,
+      "collection_kwh_per_l": 2,
+      "maintenance_lift_kw": 0.3
+    },
+    {
+      "id": "moon-subsurface",
+      "generation_kw_by_interval": [5, 1],
+      "initial_storage_kwh": 48,
+      "storage_capacity_kwh": 96,
+      "collection_kwh_per_l": 2,
+      "maintenance_lift_kw": 0.3
+    },
+    {
+      "id": "mars-subsurface",
+      "generation_kw_by_interval": [4, 2],
+      "initial_storage_kwh": 48,
+      "storage_capacity_kwh": 96,
+      "collection_kwh_per_l": 2,
+      "maintenance_lift_kw": 0.3
+    }
+  ]
+}

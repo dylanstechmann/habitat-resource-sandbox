@@ -1,0 +1,39 @@
+{
+  "schema": "synthetic-habitat-maintenance/1",
+  "settings": {
+    "step_hours": 12,
+    "maintenance_hours_per_interval": 4,
+    "scrubber_repair_hours_per_unit": 2,
+    "treatment_repair_hours_per_unit": 3,
+    "rejection_repair_hours_per_unit": 2.5,
+    "initial_scrubber_spares": 2,
+    "scrubber_spares_capacity": 5,
+    "initial_treatment_spares": 2,
+    "treatment_spares_capacity": 5,
+    "initial_rejection_spares": 1,
+    "rejection_spares_capacity": 3
+  },
+  "profiles": [
+    {
+      "id": "earth-underground",
+      "steps": [
+        {"scrubber_failures": 1, "treatment_failures": 0, "rejection_failures": 0, "scrubber_spares_delivered": 1, "treatment_spares_delivered": 0, "rejection_spares_delivered": 0},
+        {"scrubber_failures": 0, "treatment_failures": 0, "rejection_failures": 0, "scrubber_spares_delivered": 0, "treatment_spares_delivered": 1, "rejection_spares_delivered": 1}
+      ]
+    },
+    {
+      "id": "moon-subsurface",
+      "steps": [
+        {"scrubber_failures": 0, "treatment_failures": 0, "rejection_failures": 0, "scrubber_spares_delivered": 1, "treatment_spares_delivered": 1, "rejection_spares_delivered": 0},
+        {"scrubber_failures": 0, "treatment_failures": 1, "rejection_failures": 0, "scrubber_spares_delivered": 0, "treatment_spares_delivered": 0, "rejection_spares_delivered": 1}
+      ]
+    },
+    {
+      "id": "mars-subsurface",
+      "steps": [
+        {"scrubber_failures": 0, "treatment_failures": 0, "rejection_failures": 1, "scrubber_spares_delivered": 0, "treatment_spares_delivered": 1, "rejection_spares_delivered": 0},
+        {"scrubber_failures": 0, "treatment_failures": 0, "rejection_failures": 0, "scrubber_spares_delivered": 1, "treatment_spares_delivered": 0, "rejection_spares_delivered": 1}
+      ]
+    }
+  ]
+}

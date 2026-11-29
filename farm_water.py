@@ -6,7 +6,11 @@ import math
 from pathlib import Path
 
 from habitat import amount, ledger
-from indoor_import import TOLERANCE, _load_json, compare_indoor
+from indoor_import import (
+    RECOVERY_COUPLING_MODEL, TOLERANCE, _load_json, _object, _text, compare_indoor,
+)
+import maintenance
+from occupancy_study import SCHEMAS, _profiles
 from recycling import audit
 
 
@@ -56,12 +60,36 @@ def replay(rows, capacity, initial, reserve, makeup, *, minimum_stocks=None):
             "first_shortfall_minute": first_shortfall, "below_reserve_intervals": below_reserve}
 
 
-def compare(report_path, handoff_path, profiles_path, scenario, days, *, makeup_budget=False):
+def compare(report_path, handoff_path, profiles_path, scenario, days, *,
+            makeup_budget=False, maintenance_path=None, spare_deliveries=True):
+    if maintenance_path is None and not spare_deliveries:
+        raise ValueError("disabling spare deliveries requires maintenance profiles")
     handoff, _, handoff_hash = _load_json(handoff_path)
-    if (not isinstance(handoff, dict) or handoff.get("schema") != "synthetic-farm-water-handoff/1"
-            or not isinstance(handoff.get("report_sha256"), str)):
-        raise ValueError("expected a farm water handoff with a report SHA-256")
+    if not isinstance(handoff, dict):
+        raise ValueError("farm water handoff must be an object")
+    handoff_schema = handoff.get("schema")
+    if handoff_schema not in {"synthetic-farm-water-handoff/1", "synthetic-farm-water-handoff/2"}:
+        raise ValueError("expected synthetic-farm-water-handoff/1 or /2 with a report SHA-256")
+    fields = {"schema", "report_sha256", "reservoir_capacity_l"}
+    if handoff_schema.endswith("/2"):
+        fields |= {"recovery_power_load", "coupling_model"}
+    _object(handoff, fields, "handoff")
+    if not isinstance(handoff["report_sha256"], str):
+        raise ValueError("handoff.report_sha256 must be a string")
     farm = compare_indoor(report_path, expected_sha256=handoff["report_sha256"])
+    producer_version = farm["source"]["producer_schema_version"]
+    expected_version = 2 if handoff_schema.endswith("/2") else 1
+    if producer_version != expected_version:
+        raise ValueError("farm report and handoff schemas must not be mixed")
+    coupling = None
+    if expected_version == 2:
+        coupling = farm["water_recovery_coupling"]
+        _text(handoff["recovery_power_load"], "handoff.recovery_power_load", 256)
+        _text(handoff["coupling_model"], "handoff.coupling_model", 128)
+        if (handoff["coupling_model"] != RECOVERY_COUPLING_MODEL
+                or handoff["coupling_model"] != coupling["model"]
+                or handoff["recovery_power_load"] != coupling["recovery_power_load"]):
+            raise ValueError("handoff v2 coupling metadata does not match the pinned farm report")
     capacity = amount(handoff["reservoir_capacity_l"], "reservoir_capacity_l")
     water = farm["aggregates"]["agricultural_water_l"]
     initial, reserve = water["initial_stock_l"], water["reserve_l"]
@@ -83,7 +111,28 @@ def compare(report_path, handoff_path, profiles_path, scenario, days, *, makeup_
     if len(matches) != 1:
         raise ValueError("expected exactly one matching recycling scenario")
     settings = doc["settings"]
-    run = audit(settings, matches[0], days, trace=True)
+    profile = matches[0]
+    service = maintenance_info = None
+    if maintenance_path is not None:
+        maintenance_doc, _, digest = _load_json(maintenance_path)
+        maintenance_profiles = _profiles(maintenance_doc, SCHEMAS["maintenance"])
+        maintenance_profile = maintenance_profiles.get(scenario)
+        if maintenance_profile is None:
+            raise ValueError("expected a maintenance profile with the same scenario ID")
+        maintenance_settings = maintenance_doc["settings"]
+        if (maintenance_settings["step_hours"] != settings["step_hours"]
+                or len(maintenance_profile["steps"]) != len(profile["steps"])):
+            raise ValueError("maintenance and recycling interval grids must match")
+        spares = maintenance.audit(maintenance_settings, maintenance_profile, days,
+                                   deliveries=spare_deliveries, trace=True)
+        service = [not row["treatment"]["service_loss"] for row in spares["intervals"]]
+        maintenance_info = {
+            "profiles_sha256": digest, "spare_deliveries_enabled": spare_deliveries,
+            "treatment_service_loss_intervals": sum(not available for available in service),
+            "first_treatment_service_loss_hour":
+                spares["subsystems"]["treatment"]["first_service_loss_hour"],
+        }
+    run = audit(settings, profile, days, availability=service, trace=True)
     step_minutes = round(60 * settings["step_hours"])
     if step_minutes * len(matches[0]["steps"]) != 1440 or not math.isclose(
             settings["step_hours"] * 60, step_minutes, rel_tol=0, abs_tol=1e-9):
@@ -116,6 +165,14 @@ def compare(report_path, handoff_path, profiles_path, scenario, days, *, makeup_
         "cases": {name: replay(rows, capacity, initial, reserve, supply)
                   for name, supply in alternatives.items()},
     }
+    if coupling is not None:
+        result["farm_water_coupling"] = {
+            "handoff_schema": handoff_schema, "model": coupling["model"],
+            "recovery_power_load": coupling["recovery_power_load"],
+            "energy_accounting": coupling["energy_accounting"],
+        }
+    if maintenance_info is not None:
+        result["maintenance"] = maintenance_info
     if makeup_budget:
         floors = {"meet_withdrawals": (0.0, 0.0),
                   "maintain_reserve_and_restore_opening_stock": (reserve, max(reserve, initial))}
@@ -135,10 +192,16 @@ def main():
     parser.add_argument("--days", type=int, default=30)
     parser.add_argument("--makeup-budget", action="store_true",
                         help="Calculate minimum additional farm water after reclaimed transfers")
+    parser.add_argument("--maintenance-profiles", type=Path,
+                        help="Apply interval-start treatment outages from the matching maintenance profile")
+    parser.add_argument("--without-spare-deliveries", action="store_true",
+                        help="Disable spares shipments in the optional maintenance profile")
     args = parser.parse_args()
     try:
         result = compare(args.farm_report, args.water_handoff, args.recycling_profiles,
-                         args.scenario, args.days, makeup_budget=args.makeup_budget)
+                         args.scenario, args.days, makeup_budget=args.makeup_budget,
+                         maintenance_path=args.maintenance_profiles,
+                         spare_deliveries=not args.without_spare_deliveries)
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, allow_nan=False))

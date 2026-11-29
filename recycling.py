@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from autonomy import resource_summary
-from habitat import amount, ledger, storage
+from habitat import amount, ledger, service_schedule, storage
 
 
 SETTINGS = (
@@ -32,7 +32,7 @@ def quantities(record, fields):
     )) for key in fields}
 
 
-def audit(settings, profile, cycles, *, treatment=True, exercise=True, trace=False):
+def audit(settings, profile, cycles, *, treatment=True, exercise=True, availability=None, trace=False):
     config = quantities(settings, SETTINGS)
     hours = config["step_hours"]
     cost = config["treatment_kwh_per_l"]
@@ -58,6 +58,7 @@ def audit(settings, profile, cycles, *, treatment=True, exercise=True, trace=Fal
     )
     raw_water = raw_nutrients = 0.0
     rows = []
+    service = service_schedule(availability, len(steps) * cycles)
     for i, step in enumerate(steps * cycles):
         exercise_kwh = (
             step["exercise_person_hours"] * config["exercise_mechanical_w_per_person"]
@@ -66,7 +67,10 @@ def audit(settings, profile, cycles, *, treatment=True, exercise=True, trace=Fal
         supply = step["solar_kwh"] + step["other_energy_kwh"] + exercise_kwh
         base_demand = step["base_load_kwh"]
         spare_kwh = max(0.0, battery + supply - base_demand)
-        process_l = min(raw_water, config["treatment_capacity_l"], spare_kwh / cost) if treatment else 0.0
+        process_l = (
+            min(raw_water, config["treatment_capacity_l"], spare_kwh / cost)
+            if treatment and service[i] else 0.0
+        )
         treatment_kwh = min(spare_kwh, process_l * cost)
         energy = ledger(battery, supply, base_demand + treatment_kwh, energy_capacity)
         process_g = raw_nutrients * (process_l / raw_water) if raw_water else 0.0

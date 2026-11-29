@@ -8,6 +8,7 @@ import sys
 import unittest
 
 from autonomy import audit
+from habitat import simulate
 
 
 ROOT = Path(__file__).resolve().parent
@@ -90,3 +91,77 @@ class AutonomyTests(unittest.TestCase):
         self.assertIsNone(baseline["first_shortfall_hour"])
         self.assertEqual(cut["resources"]["food_kg"]["unmet"], 25)
         self.assertNotIn("intervals", cut)
+
+    def test_collection_uses_only_energy_left_after_base_and_charges_only_local_water(self):
+        self.earth.update(step_hours=1, initial_energy_kwh=1, energy_capacity_kwh=1,
+                          initial_water_l=0, recovery_fraction=0.5)
+        self.earth["steps"] = [dict(self.earth["steps"][0], onsite_kw=4, import_kw=0, load_kw=3,
+                                    local_water_l_per_hour=4, import_water_l_per_hour=2,
+                                    demand_l_per_hour=3)]
+        run = audit(self.earth, 2, deliveries=True, collection_kwh_per_l=2, trace=True)
+        first, second = run["intervals"]
+        self.assertEqual(first["local_water_collection"], {
+            "potential_l": 4, "collected_l": 1, "uncollected_l": 3,
+            "requested_kwh": 8, "served_kwh": 2, "base_power_met": True,
+        })
+        self.assertEqual(first["energy_kwh"]["unmet"], 6)
+        self.assertEqual(first["water_l"]["delivered"], 3)
+        self.assertEqual(first["recovered_for_next_l"], 1.5)
+        self.assertEqual(first["harvest_for_next_kg"], 1)
+        self.assertEqual(second["local_water_l"], 0.5)
+        self.assertEqual(second["water_l"]["supply"], 4)
+        self.assertEqual(run["local_inputs"]["local_water_l"], 1.5)
+        self.assertEqual(run["external_receipts"]["import_water_l"], 4)
+        self.assertEqual(run["local_water_collection"]["first_limited_hour"], 0)
+
+    def test_collection_stops_during_power_cut_and_pending_credits_follow_base_service(self):
+        self.earth.update(initial_energy_kwh=0, initial_water_l=0)
+        self.earth["steps"][0].update(onsite_kw=0, import_kw=0, import_water_l_per_hour=2)
+        run = audit(self.earth, 1, deliveries=True, collection_kwh_per_l=1, trace=True)
+        row = run["intervals"][0]
+        self.assertFalse(row["local_water_collection"]["base_power_met"])
+        self.assertEqual(row["local_water_l"], 0)
+        self.assertEqual(row["water_l"]["delivered"], 24)
+        self.assertEqual(row["recovered_for_next_l"], 0)
+        self.assertEqual(row["harvest_for_next_kg"], 0)
+
+    def test_zero_cost_replays_fixture_resources_and_invalid_costs_fail(self):
+        for profile in (self.earth, self.moon, self.mars):
+            for enabled in (True, False):
+                original = audit(profile, 30, deliveries=enabled)
+                free = audit(profile, 30, deliveries=enabled, collection_kwh_per_l=0)
+                collection = free.pop("local_water_collection")
+                self.assertEqual(free, original)
+                self.assertEqual(collection["collected_l"], original["local_inputs"]["local_water_l"])
+                self.assertIsNone(collection["first_limited_hour"])
+        for invalid in (-1, True, float("nan"), float("inf")):
+            with self.subTest(cost=invalid), self.assertRaisesRegex(ValueError, "collection_kwh_per_l"):
+                audit(self.earth, 1, deliveries=False, collection_kwh_per_l=invalid)
+
+    def test_full_service_reserves_cover_potential_collection(self):
+        settings = dict(self.earth, initial_energy_kwh=0, initial_water_l=0, step_hours=1, steps=[{
+            "event": "collection", "load_kw": 3, "supply_kw": 4,
+            "import_l_per_hour": 0, "local_water_l_per_hour": 2, "demand_l_per_hour": 3,
+        }])
+        first = simulate(settings, reserve=True, collection_kwh_per_l=2)
+        self.assertEqual(first["intervals"][0]["local_water_collection"]["collected_l"], 0.5)
+        reserve = first["reserve"]
+        self.assertEqual(reserve["energy_kwh"]["minimum_initial_stock"], 3)
+        self.assertEqual(reserve["water_l"]["minimum_initial_stock"], 1)
+        settings.update(initial_energy_kwh=3, initial_water_l=1)
+        loaded = simulate(settings, collection_kwh_per_l=2)
+        self.assertEqual((loaded["unmet_energy_kwh"], loaded["unmet_water_l"]), (0, 0))
+
+    def test_collection_roundoff_is_scaled_to_the_collection_load(self):
+        self.earth.update(step_hours=1, initial_energy_kwh=0, energy_capacity_kwh=0)
+        step = dict(self.earth["steps"][0], onsite_kw=0.3, load_kw=0.1, local_water_l_per_hour=2)
+        self.earth["steps"] = [step]
+        full = audit(self.earth, 1, deliveries=False, collection_kwh_per_l=0.1)
+        self.assertEqual(full["local_inputs"]["local_water_l"], 2)
+        self.assertIsNone(full["local_water_collection"]["first_limited_hour"])
+        # A genuinely unserved small load still registers alongside a very large base.
+        step.update(onsite_kw=1e9, load_kw=1e9)
+        limited = audit(self.earth, 1, deliveries=False, collection_kwh_per_l=1e-6)
+        self.assertEqual(limited["local_water_collection"]["uncollected_l"], 2)
+        self.assertEqual(limited["local_water_collection"]["first_limited_hour"], 0)
+        self.assertEqual(limited["resources"]["energy_kwh"]["unmet"], 2e-6)

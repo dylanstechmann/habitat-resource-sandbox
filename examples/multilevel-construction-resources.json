@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "1.0.0",
+  "exportId": "BUNKER-01-CONSTRUCTION-RESOURCES-MULTILEVEL",
+  "exportType": "SYNTHETIC_MULTILEVEL_CONSTRUCTION_RESOURCE_EXPORT",
+  "projectId": "BUNKER-01",
+  "status": "SYNTHETIC_UNREVIEWED",
+  "resourceScope": "ONE_TIME_CONSTRUCTION_ONLY",
+  "unitSystem": "SI",
+  "constructionAuthorized": false,
+  "physicalValidationPerformed": false,
+  "habitatDailyOperatingDemandIncluded": false,
+  "habitable": false,
+  "nonHabitable": true,
+  "constructionBlocked": true,
+  "readinessStatus": "BLOCKED_UNRESOLVED_HUMAN_GATES",
+  "levelCount": 3,
+  "unresolvedGateIds": [
+    "BG-001",
+    "BG-002"
+  ],
+  "provenance": {
+    "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+    "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+    "aiAuthored": true,
+    "ownerSupplied": false,
+    "siteSupplied": false,
+    "physicalValidationPerformed": false
+  },
+  "sourceRevisionMethod": "SHA-256 over UTF-8 canonical JSON (sorted keys, compact separators) of parsed source content; an integrity fingerprint, not a release or review status",
+  "planRevision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sources": [
+    {
+      "sourceId": "BUNKER-01-SYNTHETIC-PLAN",
+      "canonicalPath": "examples/bunker/synthetic-bunker01-multilevel.json",
+      "role": "ENERGY_ASSUMPTIONS",
+      "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "sourceId": "BUNKER-01-WORK-BREAKDOWN",
+      "canonicalPath": "projects/bunker01/construction/work-breakdown.csv",
+      "role": "WORK_PACKAGE_REGISTER",
+      "revision": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "sourceId": "BUNKER-01-FLEET-REGISTER",
+      "canonicalPath": "projects/bunker01/construction/fleet-register.csv",
+      "role": "FLEET_REGISTER",
+      "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "sourceId": "BUNKER-01-MULTILEVEL-DECLARATION",
+      "canonicalPath": "examples/bunker/synthetic-bunker01-multilevel.json",
+      "role": "MULTILEVEL_DECLARATION",
+      "revision": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ],
+  "quantityInputs": {
+    "geometry": {
+      "internalLength_m": 2.0,
+      "internalWidth_m": 1.5,
+      "internalHeight_m": 1.8,
+      "wallThickness_m": 0.1,
+      "floorThickness_m": 0.1,
+      "roofThickness_m": 0.15,
+      "workingSpace_m": 0.2,
+      "drainageLayer_m": 0.1,
+      "roofCover_m": 0.2,
+      "provenance": {
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "siteSupplied": false,
+        "physicalValidationPerformed": false
+      }
+    },
+    "soilModel": {
+      "looseBulkingFactor": 1.2,
+      "compactedToInSituRatio": 0.8,
+      "provenance": {
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "siteSupplied": false,
+        "physicalValidationPerformed": false
+      }
+    },
+    "wasteModel": {
+      "concreteWasteFraction": 0.05,
+      "waterproofingWasteFraction": 0.1,
+      "provenance": {
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "siteSupplied": false,
+        "physicalValidationPerformed": false
+      }
+    },
+    "multilevel": {
+      "levelCount": 3,
+      "liftShaft": {
+        "internalLength_m": 1.0,
+        "internalWidth_m": 0.8,
+        "wallThickness_m": 0.1,
+        "provenance": {
+          "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+          "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+          "aiAuthored": true,
+          "ownerSupplied": false,
+          "siteSupplied": false,
+          "physicalValidationPerformed": false
+        }
+      },
+      "egressStair": {
+        "clearWidth_m": 0.6,
+        "horizontalRunPerFlight_m": 1.5,
+        "waistThickness_m": 0.1,
+        "landingArea_m2": 0.6,
+        "landingThickness_m": 0.1,
+        "provenance": {
+          "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+          "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+          "aiAuthored": true,
+          "ownerSupplied": false,
+          "siteSupplied": false,
+          "physicalValidationPerformed": false
+        }
+      },
+      "verticalTransport": {
+        "electricEnergyPerLevel_kWh": 4.0,
+        "basis": "Invented miniature lift-cycle allowance per served level.",
+        "provenance": {
+          "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+          "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+          "aiAuthored": true,
+          "ownerSupplied": false,
+          "siteSupplied": false,
+          "physicalValidationPerformed": false
+        }
+      },
+      "provenance": {
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "siteSupplied": false,
+        "physicalValidationPerformed": false
+      }
+    }
+  },
+  "quantities": {
+    "geometry": {
+      "externalLength_m": 2.2,
+      "externalWidth_m": 1.7,
+      "totalStructureHeight_m": 5.8500000000000005,
+      "externalFootprint_m2": 3.74,
+      "excavationLength_m": 2.6,
+      "excavationWidth_m": 2.1,
+      "excavationDepth_m": 6.15,
+      "excavationFootprint_m2": 5.460000000000001,
+      "excavationVolume_m3": 33.57900000000001,
+      "enclosureDisplacement_m3": 21.879000000000005
+    },
+    "concrete": {
+      "floorVolume_m3": 1.122,
+      "roofVolume_m3": 0.561,
+      "wallShellVolume_m3": 3.9959999999999996,
+      "liftShaftWallVolume_m3": 2.28,
+      "egressStairFlightVolume_m3": 0.27,
+      "egressStairLandingVolume_m3": 0.18,
+      "circulationConcreteVolume_m3": 2.73,
+      "grossVolume_m3": 8.409,
+      "theoreticalAdjustedVolume_m3": 8.829450000000001,
+      "orderQuantity": false,
+      "convention": "Miniature stacked slabs, shells and circulation arithmetic only; not an order quantity."
+    },
+    "earthworks": {
+      "drainageLayerGrossVolume_m3": 0.5460000000000002,
+      "nominalCompactedBackfillVolume_m3": 11.154000000000003,
+      "looseExcavatedSpoilVolume_m3": 40.29480000000001,
+      "inSituEquivalentRequiredForBackfill_m3": 13.942500000000004,
+      "excessInSituVolume_m3": 19.636500000000005,
+      "excessLooseHaulOffVolume_m3": 23.563800000000004,
+      "mathematicalInSituDeficitVolume_m3": 0,
+      "borrowOrHaulDecisionMade": false,
+      "convention": "Miniature nominal arithmetic only; no borrow or haul decision."
+    },
+    "waterproofing": {
+      "netArea_m2": 49.37000000000001,
+      "wasteAdjustedArea_m2": 54.307000000000016,
+      "convention": "Miniature roof and vertical-side arithmetic only."
+    },
+    "multilevel": {
+      "levelCount": 3,
+      "levelModuleHeight_m": 1.9000000000000001,
+      "totalStructureHeight_m": 5.8500000000000005,
+      "levels": [
+        {
+          "levelIndex": 1,
+          "floorSlabVolume_m3": 0.37400000000000005,
+          "wallShellVolume_m3": 1.3319999999999999,
+          "liftShaftWallVolume_m3": 0.7599999999999999,
+          "egressStairFlightVolume_m3": 0.09,
+          "egressStairLandingVolume_m3": 0.06,
+          "roofVolume_m3": 0.0,
+          "levelConcreteVolume_m3": 2.6159999999999997
+        },
+        {
+          "levelIndex": 2,
+          "floorSlabVolume_m3": 0.37400000000000005,
+          "wallShellVolume_m3": 1.3319999999999999,
+          "liftShaftWallVolume_m3": 0.7599999999999999,
+          "egressStairFlightVolume_m3": 0.09,
+          "egressStairLandingVolume_m3": 0.06,
+          "roofVolume_m3": 0.0,
+          "levelConcreteVolume_m3": 2.6159999999999997
+        },
+        {
+          "levelIndex": 3,
+          "floorSlabVolume_m3": 0.37400000000000005,
+          "wallShellVolume_m3": 1.3319999999999999,
+          "liftShaftWallVolume_m3": 0.7599999999999999,
+          "egressStairFlightVolume_m3": 0.09,
+          "egressStairLandingVolume_m3": 0.06,
+          "roofVolume_m3": 0.561,
+          "levelConcreteVolume_m3": 3.1769999999999996
+        }
+      ],
+      "liftShaft": {
+        "internalLength_m": 1.0,
+        "internalWidth_m": 0.8,
+        "wallThickness_m": 0.1,
+        "externalLength_m": 1.2,
+        "externalWidth_m": 1.0,
+        "wallCrossSectionArea_m2": 0.3999999999999999,
+        "servedLevelCount": 3,
+        "wallVolume_m3": 2.28
+      },
+      "egressStair": {
+        "flightCount": 3,
+        "clearWidth_m": 0.6,
+        "horizontalRunPerFlight_m": 1.5,
+        "waistThickness_m": 0.1,
+        "flightPlanArea_m2": 0.8999999999999999,
+        "flightVolume_m3": 0.27,
+        "landingCount": 3,
+        "landingArea_m2": 0.6,
+        "landingThickness_m": 0.1,
+        "landingVolume_m3": 0.18
+      },
+      "totals": {
+        "floorSlabVolume_m3": 1.122,
+        "wallShellVolume_m3": 3.9959999999999996,
+        "roofVolume_m3": 0.561,
+        "liftShaftWallVolume_m3": 2.28,
+        "egressStairFlightVolume_m3": 0.27,
+        "egressStairLandingVolume_m3": 0.18,
+        "circulationConcreteVolume_m3": 2.73,
+        "grossConcreteVolume_m3": 8.409
+      }
+    }
+  },
+  "constructionEnergy": {
+    "schemaVersion": "1.0.0",
+    "exportId": "BUNKER-01-CONSTRUCTION-ENERGY",
+    "exportType": "SYNTHETIC_CONSTRUCTION_ENERGY_EXPORT",
+    "projectId": "BUNKER-01",
+    "status": "SYNTHETIC_UNREVIEWED",
+    "unitSystem": "SI",
+    "energyUnit": "kWh",
+    "energyScope": "ONE_TIME_CONSTRUCTION_ONLY",
+    "constructionAuthorized": false,
+    "physicalValidationPerformed": false,
+    "habitatDailyOperatingDemandIncluded": false,
+    "provenance": {
+      "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+      "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+      "aiAuthored": true,
+      "ownerSupplied": false,
+      "siteSupplied": false,
+      "physicalValidationPerformed": false
+    },
+    "sourceRevisionMethod": "SHA-256 over UTF-8 canonical JSON (sorted keys, compact separators) of parsed source content; an integrity fingerprint, not a release or review status",
+    "sources": [
+      {
+        "sourceId": "BUNKER-01-SYNTHETIC-PLAN",
+        "canonicalPath": "examples/bunker/synthetic-bunker01-multilevel.json",
+        "role": "ENERGY_ASSUMPTIONS",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "sourceId": "BUNKER-01-WORK-BREAKDOWN",
+        "canonicalPath": "projects/bunker01/construction/work-breakdown.csv",
+        "role": "WORK_PACKAGE_REGISTER",
+        "revision": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "sourceId": "BUNKER-01-FLEET-REGISTER",
+        "canonicalPath": "projects/bunker01/construction/fleet-register.csv",
+        "role": "FLEET_REGISTER",
+        "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    ],
+    "assumptions": [
+      {
+        "sourceId": "BUNKER-01-SYNTHETIC-PLAN",
+        "packageId": "BW-001",
+        "fleetId": "BF-001",
+        "electricEnergy_kWh": 2.5,
+        "basis": "Invented miniature arithmetic assumption only.",
+        "provenance": {
+          "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+          "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+          "aiAuthored": true,
+          "ownerSupplied": false,
+          "siteSupplied": false,
+          "physicalValidationPerformed": false
+        }
+      }
+    ],
+    "modeledOnlySubtotal_kWh": 2.5,
+    "modeledAssumptionCount": 1,
+    "workPackages": [
+      {
+        "sourceId": "BUNKER-01-WORK-BREAKDOWN",
+        "packageId": "BW-001",
+        "estimateStatus": "MODELED_SYNTHETIC",
+        "electricEnergy_kWh": 2.5
+      },
+      {
+        "sourceId": "BUNKER-01-WORK-BREAKDOWN",
+        "packageId": "BW-002",
+        "estimateStatus": "UNKNOWN",
+        "electricEnergy_kWh": null
+      }
+    ],
+    "fleet": [
+      {
+        "sourceId": "BUNKER-01-FLEET-REGISTER",
+        "fleetId": "BF-001",
+        "estimateStatus": "MODELED_SYNTHETIC",
+        "electricEnergy_kWh": 2.5
+      },
+      {
+        "sourceId": "BUNKER-01-FLEET-REGISTER",
+        "fleetId": "BF-002",
+        "estimateStatus": "UNKNOWN",
+        "electricEnergy_kWh": null
+      }
+    ],
+    "modeledWorkPackageIds": [
+      "BW-001"
+    ],
+    "unknownWorkPackageIds": [
+      "BW-002"
+    ],
+    "unknownWorkPackageCount": 1,
+    "modeledFleetIds": [
+      "BF-001"
+    ],
+    "unknownFleetIds": [
+      "BF-002"
+    ],
+    "unknownFleetCount": 1,
+    "projectEnergyEstimateAvailable": false,
+    "notice": "One-time synthetic construction energy only. Unknown energy is null, not zero. No habitat daily operating demand is included."
+  },
+  "verticalTransportEnergy": {
+    "energyScope": "VERTICAL_TRANSPORT_ONLY",
+    "energyUnit": "kWh",
+    "liftServedLevels": 3,
+    "modeledElectricEnergyPerLevel_kWh": 4.0,
+    "modeledOnlyTotal_kWh": 12.0,
+    "estimateStatus": "MODELED_SYNTHETIC",
+    "includedInConstructionEnergySubtotal": false,
+    "basis": "Invented miniature lift-cycle allowance per served level.",
+    "provenance": {
+      "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+      "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+      "aiAuthored": true,
+      "ownerSupplied": false,
+      "siteSupplied": false,
+      "physicalValidationPerformed": false
+    },
+    "notice": "Separate synthetic vertical-transport allowance only. Null means unknown, not zero; this value is excluded from the constructionEnergy package/fleet subtotal and is not total project energy."
+  },
+  "notice": "Synthetic multi-level construction quantities and a separate vertical-transport allowance only. Unknown energy remains null, not zero. The concept is non-habitable. Construction remains blocked; habitat daily operating demand is excluded and no physical work is authorized."
+}

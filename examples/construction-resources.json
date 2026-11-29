@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "exportId": "BUNKER-01-CONSTRUCTION-RESOURCES",
+  "exportType": "SYNTHETIC_CONSTRUCTION_RESOURCE_EXPORT",
+  "projectId": "BUNKER-01",
+  "status": "SYNTHETIC_UNREVIEWED",
+  "resourceScope": "ONE_TIME_CONSTRUCTION_ONLY",
+  "unitSystem": "SI",
+  "constructionAuthorized": false,
+  "physicalValidationPerformed": false,
+  "habitatDailyOperatingDemandIncluded": false,
+  "readinessStatus": "BLOCKED_UNRESOLVED_HUMAN_GATES",
+  "unresolvedGateIds": [
+    "BG-001"
+  ],
+  "provenance": {
+    "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+    "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+    "aiAuthored": true,
+    "ownerSupplied": false,
+    "siteSupplied": false,
+    "physicalValidationPerformed": false
+  },
+  "sourceRevisionMethod": "SHA-256 over UTF-8 canonical JSON (sorted keys, compact separators) of parsed source content; an integrity fingerprint, not a release or review status",
+  "planRevision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sources": [
+    {
+      "sourceId": "BUNKER-01-SYNTHETIC-PLAN",
+      "canonicalPath": "examples/bunker/synthetic-bunker01.json",
+      "role": "ENERGY_ASSUMPTIONS",
+      "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "sourceId": "BUNKER-01-WORK-BREAKDOWN",
+      "canonicalPath": "projects/bunker01/construction/work-breakdown.csv",
+      "role": "WORK_PACKAGE_REGISTER",
+      "revision": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "sourceId": "BUNKER-01-FLEET-REGISTER",
+      "canonicalPath": "projects/bunker01/construction/fleet-register.csv",
+      "role": "FLEET_REGISTER",
+      "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "quantityInputs": {
+    "geometry": {
+      "internalLength_m": 2.0,
+      "internalWidth_m": 1.5,
+      "internalHeight_m": 1.8,
+      "wallThickness_m": 0.1,
+      "floorThickness_m": 0.1,
+      "roofThickness_m": 0.15,
+      "workingSpace_m": 0.2,
+      "drainageLayer_m": 0.1,
+      "roofCover_m": 0.2,
+      "provenance": {
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "siteSupplied": false,
+        "physicalValidationPerformed": false
+      }
+    },
+    "soilModel": {
+      "looseBulkingFactor": 1.2,
+      "compactedToInSituRatio": 0.8,
+      "provenance": {
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "siteSupplied": false,
+        "physicalValidationPerformed": false
+      }
+    },
+    "wasteModel": {
+      "concreteWasteFraction": 0.05,
+      "waterproofingWasteFraction": 0.1,
+      "provenance": {
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "siteSupplied": false,
+        "physicalValidationPerformed": false
+      }
+    }
+  },
+  "quantities": {
+    "geometry": {
+      "externalLength_m": 2.2,
+      "externalWidth_m": 1.7,
+      "totalStructureHeight_m": 2.05,
+      "externalFootprint_m2": 3.74,
+      "excavationLength_m": 2.6,
+      "excavationWidth_m": 2.1,
+      "excavationDepth_m": 2.35,
+      "excavationFootprint_m2": 5.46,
+      "excavationVolume_m3": 12.831,
+      "enclosureDisplacement_m3": 7.667
+    },
+    "concrete": {
+      "floorVolume_m3": 0.374,
+      "roofVolume_m3": 0.561,
+      "wallShellVolume_m3": 1.332,
+      "grossVolume_m3": 2.267,
+      "theoreticalAdjustedVolume_m3": 2.38035,
+      "orderQuantity": false,
+      "convention": "Miniature gross geometric arithmetic only; not an order quantity."
+    },
+    "earthworks": {
+      "drainageLayerGrossVolume_m3": 0.546,
+      "nominalCompactedBackfillVolume_m3": 4.618,
+      "looseExcavatedSpoilVolume_m3": 15.3972,
+      "inSituEquivalentRequiredForBackfill_m3": 5.7725,
+      "excessInSituVolume_m3": 7.0585,
+      "excessLooseHaulOffVolume_m3": 8.4702,
+      "mathematicalInSituDeficitVolume_m3": 0.0,
+      "borrowOrHaulDecisionMade": false,
+      "convention": "Miniature nominal arithmetic only; no borrow or haul decision."
+    },
+    "waterproofing": {
+      "netArea_m2": 19.73,
+      "wasteAdjustedArea_m2": 21.703,
+      "convention": "Miniature roof and vertical-side arithmetic only."
+    }
+  },
+  "constructionEnergy": {
+    "schemaVersion": "1.0.0",
+    "exportId": "BUNKER-01-CONSTRUCTION-ENERGY",
+    "exportType": "SYNTHETIC_CONSTRUCTION_ENERGY_EXPORT",
+    "projectId": "BUNKER-01",
+    "status": "SYNTHETIC_UNREVIEWED",
+    "unitSystem": "SI",
+    "energyUnit": "kWh",
+    "energyScope": "ONE_TIME_CONSTRUCTION_ONLY",
+    "constructionAuthorized": false,
+    "physicalValidationPerformed": false,
+    "habitatDailyOperatingDemandIncluded": false,
+    "provenance": {
+      "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+      "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+      "aiAuthored": true,
+      "ownerSupplied": false,
+      "siteSupplied": false,
+      "physicalValidationPerformed": false
+    },
+    "sourceRevisionMethod": "SHA-256 over UTF-8 canonical JSON (sorted keys, compact separators) of parsed source content; an integrity fingerprint, not a release or review status",
+    "sources": [
+      {
+        "sourceId": "BUNKER-01-SYNTHETIC-PLAN",
+        "canonicalPath": "examples/bunker/synthetic-bunker01.json",
+        "role": "ENERGY_ASSUMPTIONS",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "sourceId": "BUNKER-01-WORK-BREAKDOWN",
+        "canonicalPath": "projects/bunker01/construction/work-breakdown.csv",
+        "role": "WORK_PACKAGE_REGISTER",
+        "revision": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "sourceId": "BUNKER-01-FLEET-REGISTER",
+        "canonicalPath": "projects/bunker01/construction/fleet-register.csv",
+        "role": "FLEET_REGISTER",
+        "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    ],
+    "assumptions": [
+      {
+        "sourceId": "BUNKER-01-SYNTHETIC-PLAN",
+        "packageId": "BW-001",
+        "fleetId": "BF-001",
+        "electricEnergy_kWh": 2.5,
+        "basis": "Invented miniature arithmetic assumption only.",
+        "provenance": {
+          "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+          "statement": "Newly invented miniature consumer fixture; no site evidence, engineering review or physical validation.",
+          "aiAuthored": true,
+          "ownerSupplied": false,
+          "siteSupplied": false,
+          "physicalValidationPerformed": false
+        }
+      }
+    ],
+    "modeledOnlySubtotal_kWh": 2.5,
+    "modeledAssumptionCount": 1,
+    "workPackages": [
+      {
+        "sourceId": "BUNKER-01-WORK-BREAKDOWN",
+        "packageId": "BW-001",
+        "estimateStatus": "MODELED_SYNTHETIC",
+        "electricEnergy_kWh": 2.5
+      },
+      {
+        "sourceId": "BUNKER-01-WORK-BREAKDOWN",
+        "packageId": "BW-002",
+        "estimateStatus": "UNKNOWN",
+        "electricEnergy_kWh": null
+      }
+    ],
+    "fleet": [
+      {
+        "sourceId": "BUNKER-01-FLEET-REGISTER",
+        "fleetId": "BF-001",
+        "estimateStatus": "MODELED_SYNTHETIC",
+        "electricEnergy_kWh": 2.5
+      },
+      {
+        "sourceId": "BUNKER-01-FLEET-REGISTER",
+        "fleetId": "BF-002",
+        "estimateStatus": "UNKNOWN",
+        "electricEnergy_kWh": null
+      }
+    ],
+    "modeledWorkPackageIds": [
+      "BW-001"
+    ],
+    "unknownWorkPackageIds": [
+      "BW-002"
+    ],
+    "unknownWorkPackageCount": 1,
+    "modeledFleetIds": [
+      "BF-001"
+    ],
+    "unknownFleetIds": [
+      "BF-002"
+    ],
+    "unknownFleetCount": 1,
+    "projectEnergyEstimateAvailable": false,
+    "notice": "One-time synthetic construction energy only. Unknown energy is null, not zero. No habitat daily operating demand is included."
+  },
+  "notice": "Synthetic one-time construction quantities and energy only. Unknown energy is null, not zero. Habitat daily operating demand is excluded. Construction remains blocked; this nonhabitable concept is unapproved and physically unvalidated."
+}

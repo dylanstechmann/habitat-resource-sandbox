@@ -18,7 +18,10 @@ python3 -B recycling.py examples/wastewater-recycling.json --scenario moon-subsu
 2. Use electricity left after base load to treat wastewater already in the
    raw tank, up to the treatment capacity in liters per interval. Untreated
    feed stays in the tank. The processed share of the mixed liquid carries
-   the same share of its fertilizer-equivalent nutrient mass.
+   the same share of its fertilizer-equivalent nutrient mass. An optional
+   Python `availability` sequence contains one boolean per replayed
+   interval; `False` stops treatment without stopping wastewater capture.
+   Omitting it preserves the original standalone behavior.
 3. Split the processed liquid and its nutrients into recovered quantities
    and residuals. Reclaimed water and fertilizer-equivalent nutrients go
    to separately metered growing-system reservoirs with fresh makeup
@@ -82,6 +85,37 @@ remains a scheduled input even if withdrawals run short. The habitat model
 supplies treatment electricity. The comparison assumes ideal transfer and
 does not calculate pumping energy, nutrient compatibility or water quality.
 
+### Maintenance-aware farm replay
+
+The bundled miniature farm report can also be replayed against treatment
+outages from the matching maintenance scenario. The report retains the
+farm-report, handoff and recycling SHA-256 pins and adds the maintenance
+profile digest, service-loss count and first loss hour.
+
+```sh
+python3 -B farm_water.py examples/indoor-grow-aggregate.json examples/farm-water-handoff.json \
+  examples/wastewater-recycling.json --scenario moon-subsurface --days 30 \
+  --maintenance-profiles examples/maintenance-profiles.json --without-spare-deliveries
+```
+
+With deliveries enabled, the 30-day agent run had no treatment outage and
+matched the standalone comparison apart from the added maintenance
+metadata. Without deliveries, treatment lost service for 54 intervals from
+hour 72. Reclaimed production fell from 354 L to 30 L, eligible farm
+receipts fell from 348 L to 30 L, pending transfer fell from 6 L to zero,
+and unmet farm withdrawals in the reclaimed-only case rose from 112 L to
+430 L. Treatment electricity fell from 59 kWh to 5 kWh in that independent
+recycling ledger.
+
+This farm delivery and the occupancy study's internal hydroponic receipt
+are alternative allocations of the same reclaimed water, never two
+credits. Their electrical budgets also remain separate by default; this
+command does not itself establish a shared-site energy ledger. The opt-in
+shared-electricity bus is a separate synthetic sensitivity that replays the
+modeled demand traces under one invented generation/storage budget; see
+[shared-electricity.md](shared-electricity.md). Neither the farm replay nor
+the bus establishes water quality, occupancy or full sustainability.
+
 ## Minimum additional water after treatment
 
 Add `--makeup-budget` to the farm comparison to calculate the smallest
@@ -117,3 +151,7 @@ adequacy.
 NASA's ISS water recovery work informs the water-reuse context. ESA's MELiSSA
 work identifies nutrient recovery as a separate part of a closed water and
 food loop. The fixture coefficients are illustrative. [NASA water recovery demonstration](https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/) · [ESA closed water loop](https://www.esa.int/ESA_Multimedia/Images/2019/10/Closed_water_loop)
+
+## Versioned farm imports
+
+The farm consumer accepts matching schema-v1 or schema-v2 report/handoff pairs only. V2 verifies the exact report digest plus matching coupling model/load metadata and recomputes every interval's recovery from scheduled litres and the named load's electrical service fraction. V1 bytes and replay behavior remain unchanged. Both preserve reservoir mass balance and alternative-recipient accounting.

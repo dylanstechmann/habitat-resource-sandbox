@@ -11,6 +11,9 @@ import re
 
 REPORT_SCHEMA = "synthetic-habitat-indoor-aggregate-comparison/1"
 PRODUCER_SCHEMA_VERSION = 1
+SUPPORTED_PRODUCER_SCHEMA_VERSIONS = {1, 2}
+RECOVERY_COUPLING_MODEL = "same-interval-recovery-service-fraction/1"
+RECOVERY_ENERGY_ACCOUNTING = "existing electrical load only; no additional recovery energy"
 MAX_INPUT_BYTES = 4 * 1024 * 1024
 MAX_INTERVALS = 96
 MAX_LOADS = 128
@@ -25,6 +28,12 @@ TOP_FIELDS = {
     "schema_version", "scenario", "interval_count", "interval_minutes",
     "dispatch_policy", "lighting_profiles", "timer_audits", "energy_summary",
     "load_totals", "water_summary", "chemical_inventory", "intervals", "limitations",
+}
+TOP_FIELDS_V2 = TOP_FIELDS | {"water_power_coupling"}
+WATER_POWER_COUPLING_FIELDS = {"model", "recovery_power_load", "energy_accounting"}
+WATER_RECOVERY_COUPLING_FIELDS = {
+    "model", "recovery_power_load", "scheduled_recovery_l", "requested_kwh", "served_kwh",
+    "service_fraction",
 }
 SCENARIO_FIELDS = {"name", "version", "status", "location_placeholder", "source_label"}
 ENERGY_SUMMARY_FIELDS = {
@@ -60,6 +69,7 @@ INTERVAL_FIELDS = (
     {"index", "start_minute", "end_minute", "duration_hours", "grid_available",
      "conservation_mode", "water_below_reserve", "loads"}
 )
+INTERVAL_FIELDS_V2 = INTERVAL_FIELDS | {"water_recovery_coupling"}
 LOAD_FIELDS = {
     "name", "kind", "criticality", "source_label", "active_minutes",
     "requested_kwh", "served_kwh", "shed_kwh",
@@ -191,9 +201,22 @@ def _load_identity(load, path, *, total):
 
 
 def _validate(document, source):
-    _object(document, TOP_FIELDS, "input")
-    if type(document["schema_version"]) is not int or document["schema_version"] != PRODUCER_SCHEMA_VERSION:
-        raise ValueError(f"schema_version must be exactly {PRODUCER_SCHEMA_VERSION}")
+    if "schema_version" not in document:
+        _object(document, TOP_FIELDS, "input")
+    version = document.get("schema_version")
+    if type(version) is not int or version not in SUPPORTED_PRODUCER_SCHEMA_VERSIONS:
+        raise ValueError("schema_version must be exactly 1 or 2; implicit conversion is not supported")
+    _object(document, TOP_FIELDS_V2 if version == 2 else TOP_FIELDS, "input")
+    coupling_metadata = None
+    if version == 2:
+        coupling_metadata = _object(
+            document["water_power_coupling"], WATER_POWER_COUPLING_FIELDS, "water_power_coupling",
+        )
+        if coupling_metadata["model"] != RECOVERY_COUPLING_MODEL:
+            raise ValueError("water_power_coupling.model is unsupported")
+        _text(coupling_metadata["recovery_power_load"], "water_power_coupling.recovery_power_load", 256)
+        if coupling_metadata["energy_accounting"] != RECOVERY_ENERGY_ACCOUNTING:
+            raise ValueError("water_power_coupling.energy_accounting is unsupported")
 
     scenario = _object(document["scenario"], SCENARIO_FIELDS, "scenario")
     for field in SCENARIO_FIELDS:
@@ -203,7 +226,7 @@ def _validate(document, source):
     if 1440 % count or minutes != 1440 // count:
         raise ValueError("interval_count must divide 1440 and interval_minutes must equal 1440 / interval_count")
     if document["dispatch_policy"] != DISPATCH_POLICY:
-        raise ValueError("dispatch_policy is not the supported schema-v1 policy")
+        raise ValueError("dispatch_policy is not the supported producer policy")
     for field, limit in (("lighting_profiles", MAX_LOADS), ("timer_audits", MAX_LOADS),
                          ("chemical_inventory", MAX_LOADS), ("limitations", 64)):
         _list(document[field], field, limit)
@@ -261,7 +284,7 @@ def _validate(document, source):
 
     for position, row in enumerate(intervals):
         path = f"intervals[{position}]"
-        _object(row, INTERVAL_FIELDS, path)
+        _object(row, INTERVAL_FIELDS_V2 if version == 2 else INTERVAL_FIELDS, path)
         index = _integer(row["index"], f"{path}.index", 0, count - 1)
         start = _integer(row["start_minute"], f"{path}.start_minute", 0, 1439)
         end = _integer(row["end_minute"], f"{path}.end_minute", 1, 1440)
@@ -323,7 +346,7 @@ def _validate(document, source):
         )
         if below != (water["water_stock_end_l"] < water_summary["reserve_l"]):
             raise ValueError(f"{path}.water_below_reserve does not match water_stock_end_l and reserve_l")
-        if previous_energy is not None:
+        if version == 1 and previous_energy is not None:
             previous_shed = previous_energy["shed_critical_kwh"] + previous_energy["shed_noncritical_kwh"]
             if previous_shed > TOLERANCE and water["water_recovered_l"] > TOLERANCE:
                 conflicts.append({
@@ -335,6 +358,7 @@ def _validate(document, source):
 
         loads = _list(row["loads"], f"{path}.loads", MAX_LOADS)
         interval_identities = {}
+        interval_load_values = {}
         class_values = {name: {field: [] for field in ("requested_kwh", "served_kwh", "shed_kwh")}
                         for name in ("critical", "noncritical")}
         for load_index, load in enumerate(loads):
@@ -345,6 +369,7 @@ def _validate(document, source):
             if name not in total_identities or total_identities[name] != identity:
                 raise ValueError(f"{path} has a load absent from or inconsistent with load_totals: {name}")
             interval_identities[name] = identity
+            interval_load_values[name] = values
             _integer(load["active_minutes"], f"{path}.loads[{load_index}].active_minutes", 0, minutes)
             for field, value in values.items():
                 class_values[identity[2]][field].append(value)
@@ -356,6 +381,36 @@ def _validate(document, source):
                 summary_field = f"{field[:-4]}_{criticality}_kwh"
                 _close(energy[summary_field], _sum(items, f"{path} {summary_field}"),
                        f"{path}.{summary_field} load sum")
+
+        normalized_coupling = None
+        if version == 2:
+            coupling_path = f"{path}.water_recovery_coupling"
+            coupling = _object(row["water_recovery_coupling"], WATER_RECOVERY_COUPLING_FIELDS, coupling_path)
+            if (coupling["model"], coupling["recovery_power_load"]) != (
+                    coupling_metadata["model"], coupling_metadata["recovery_power_load"]):
+                raise ValueError(f"{coupling_path} does not match top-level model/load metadata")
+            values = _numbers(
+                coupling, {"scheduled_recovery_l", "requested_kwh", "served_kwh"}, coupling_path,
+            )
+            service = _number(coupling["service_fraction"], f"{coupling_path}.service_fraction")
+            if service > 1:
+                raise ValueError(f"{coupling_path}.service_fraction must not exceed 1")
+            recovery_requested_kwh = values["requested_kwh"]
+            recovery_served_kwh = values["served_kwh"]
+            if values["scheduled_recovery_l"] > 0 and recovery_requested_kwh == 0:
+                raise ValueError(f"{coupling_path} has positive recovery with zero requested energy")
+            expected_service = (
+                recovery_served_kwh / recovery_requested_kwh if recovery_requested_kwh else 0.0
+            )
+            _close(service, expected_service, f"{coupling_path}.service_fraction")
+            load_name = coupling_metadata["recovery_power_load"]
+            if load_name not in interval_load_values:
+                raise ValueError(f"{coupling_path} names a load absent from this interval")
+            for field in ("requested_kwh", "served_kwh"):
+                _close(values[field], interval_load_values[load_name][field], f"{coupling_path}.{field}")
+            expected_recovery = values["scheduled_recovery_l"] * service
+            _close(water["water_recovered_l"], expected_recovery, f"{path}.water_recovered_l coupling")
+            normalized_coupling = {key: coupling[key] for key in sorted(coupling)}
 
         normalized.append({
             "index": index,
@@ -373,6 +428,8 @@ def _validate(document, source):
                 "overflow": water["water_overflow_l"],
             },
         })
+        if normalized_coupling is not None:
+            normalized[-1]["water_recovery_coupling"] = normalized_coupling
         previous_energy = energy
         previous_water = water
 
@@ -415,7 +472,7 @@ def _validate(document, source):
             _close(expected, _sum(load_sums[name][field], f"load_totals.{name}.{field}"),
                    f"load_totals.{name}.{field}")
 
-    return {
+    result = {
         "schema": REPORT_SCHEMA,
         "data_kind": "synthetic",
         "report_type": "offline_indoor_aggregate_comparison",
@@ -439,14 +496,18 @@ def _validate(document, source):
         "comparison": {
             "declared_summaries_match_interval_sums": True,
             "load_totals_match_interval_loads": True,
-            "scenario_conversion": "not_emitted_for_producer_schema_v1",
+            "scenario_conversion": f"not_emitted_for_producer_schema_v{version}",
             "reason": (
-                "Producer schema v1 reports post-dispatch flows without the storage capacities and exogenous "
+                f"Producer schema v{version} reports post-dispatch flows without the storage capacities and exogenous "
                 "aggregate supply inputs needed by Habitat; its priority/lossy battery dispatch and independent "
                 "agricultural water ledger are not Habitat's ideal-storage, power-coupled recovery model."
             ),
             "power_water_coupling": {
-                "producer": "explicit agricultural recovery and makeup inputs, independent of energy shortfalls",
+                "producer": (
+                    "explicit agricultural recovery and makeup inputs, independent of energy shortfalls"
+                    if version == 1 else
+                    "same-interval scheduled recovery scaled by the named load's served/requested service fraction"
+                ),
                 "habitat": "recovery is derived from delivered water, delayed one interval, and stopped by energy shortfall",
                 "observed_conflicts": conflicts,
             },
@@ -463,6 +524,9 @@ def _validate(document, source):
             *source_limitations,
         ],
     }
+    if coupling_metadata is not None:
+        result["water_recovery_coupling"] = dict(sorted(coupling_metadata.items()))
+    return result
 
 
 def compare_indoor(path, *, expected_sha256=None):
