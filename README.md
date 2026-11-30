@@ -442,6 +442,52 @@ with an exclusive create and is never overwritten. The consumer accepts it;
 an agent-run round trip produced receipt SHA-256
 `1bf3aeedf60c09baefd55236e9af0408f53555e815ec64978ca8dab47a1f09fe`.
 
+## Compound-stress profile set and reserve-margin export
+
+`examples/compound-stress/` is a complete, self-contained synthetic profile set
+(`maintenance-profiles.json`, `atmosphere-profiles.json`, `thermal-profiles.json`,
+`wastewater-recycling.json`, `subsurface-profiles.json` and
+`shared-bus-profiles.json`) for three compound regimes. Everything is invented
+and unmeasured:
+
+- `earth-humid-heatwave`: elevated thermal rejection demand against a managed
+  rejection plant;
+- `mars-dust-storm-sequel`: multi-day global dust storm whose modeled
+  shared-bus generation decays across six consecutive days, with a stuck
+  scrubber;
+- `moon-extended-night`: an extended lunar night spanning 11 consecutive dark
+  intervals before a first weak solar margin.
+
+```sh
+python3 -B site_comparison.py --profiles-dir examples/compound-stress --days 6 \
+  --shared-bus examples/compound-stress/shared-bus-profiles.json \
+  --power-coupled-autonomy --power-coupled-occupancy
+```
+
+All profile files cover the same three scenario IDs with two 12-hour steps per
+cycle, so the occupancy, autonomy and shared-bus ledgers stay aligned. Existing
+`examples/*.json` files are not touched; their pinned digests and the default
+report stay byte-identical. See [model](docs/model.md) for the internal
+consistency rules.
+
+`--reserve-margin-out PATH` (requiring `--shared-bus`) writes one bounded,
+exclusive `synthetic-habitat-reserve-margin/1` document describing per-site
+reserve margins: storage headroom at the fullest interval, the minimum storage
+drawdown, first thermal/CO2/O2 crossing hours from the no-spares occupancy case
+and the power-coupled replays, no-deliveries autonomy unmet amounts, shortfall
+ratios and unserved shared-bus kWh. The document keeps
+`sustainability: not_assessed`, `habitability_assessed: false` and
+`physical_operation_authorized: false`; it is descriptive bookkeeping, not a
+habitat, reliability, life-support or occupancy analysis, and it is never
+overwritten.
+
+```sh
+python3 -B site_comparison.py --profiles-dir examples/compound-stress --days 6 \
+  --shared-bus examples/compound-stress/shared-bus-profiles.json \
+  --power-coupled-autonomy --power-coupled-occupancy \
+  --reserve-margin-out /tmp/reserve-margin.json
+```
+
 ## Minimum stocks and storage
 
 `--reserve` adds the minimum starting stock and storage capacity that would meet both loads in every modeled interval, with zero stock required after the final interval. It adds a reserve report to each ledger, including both ledgers when paired with `--interrupt`. For each resource, the calculation works backward, allowing the next interval's stock to be charged from incoming supply. The largest required stock at any interval boundary sets the minimum storage capacity. The water calculation assumes the power load is met throughout, so the full served water demand contributes to recovery in the following interval.

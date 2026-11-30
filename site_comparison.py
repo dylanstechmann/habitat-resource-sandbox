@@ -24,6 +24,8 @@ SUPPORT_INTERFACE_SCHEMA = "synthetic-habitat-support-interface-input/1"
 SUPPORT_INTERFACE_SOURCES = ("independent", "shared_bus_coupled")
 SUPPORT_RESOURCES = RESOURCE_KEYS
 MAX_SUPPORT_INTERFACE_BYTES = 4 * 1024 * 1024
+RESERVE_MARGIN_SCHEMA = "synthetic-habitat-reserve-margin/1"
+MAX_RESERVE_MARGIN_BYTES = 4 * 1024 * 1024
 
 
 def _load_autonomy_profiles(path):
@@ -600,12 +602,167 @@ def export_support_interface(report, path, *, source="independent"):
     }
 
 
+def _reserve_margin_site(site):
+    """Describe one site's synthetic reserve margins from its frozen replay cases."""
+    no_spares = next((run for run in site["occupancy"]
+                      if not run["spare_deliveries_enabled"]), None)
+    if no_spares is None:
+        raise ValueError(f"{site['scenario']} has no no-spares occupancy case")
+    closed = next((case for case in site["autonomy"]
+                   if case["mode"] == "no_deliveries"), None)
+    if closed is None:
+        raise ValueError(f"{site['scenario']} has no no-deliveries autonomy case")
+    bus_run = next((run for run in site["shared_bus"]["runs"]
+                    if not run["spare_deliveries_enabled"]), None)
+    if bus_run is None:
+        raise ValueError(f"{site['scenario']} has no no-spares shared-bus run")
+    dispatch = bus_run["dispatch"]
+    intervals = dispatch["intervals"]
+    totals = dispatch["totals"]
+    capacity = totals["storage_capacity_kwh"]
+    fullest = max(intervals, key=lambda row: row["storage_end_kwh"])
+    lowest = min(intervals, key=lambda row: row["storage_end_kwh"])
+    requested = totals["requested_kwh"]
+    unmet = [key for key in SUPPORT_RESOURCES if closed["unmet"][key] > 0]
+    entry = {
+        "scenario": site["scenario"],
+        "shared_bus": {
+            "spare_deliveries_enabled": bus_run["spare_deliveries_enabled"],
+            "storage_capacity_kwh": capacity,
+            "storage_headroom_at_worst_interval_kwh":
+                capacity - fullest["storage_end_kwh"],
+            "worst_interval_start_hour": fullest["start_hour"],
+            "minimum_storage_end_kwh": lowest["storage_end_kwh"],
+            "minimum_storage_start_hour": lowest["start_hour"],
+            "storage_overflow_kwh": totals["storage_overflow_kwh"],
+            "first_unserved_hour": totals["first_unserved_hour"],
+            "unserved_kwh": totals["unserved_kwh"],
+            "served_fraction": (totals["served_kwh"] / requested) if requested > 0 else 1.0,
+        },
+        "occupancy": {
+            "first_service_loss_hour": no_spares["first_service_loss_hour"],
+            "first_thermal_ceiling_crossing_hour": no_spares["first_over_temperature_hour"],
+            "first_thermal_floor_crossing_hour": no_spares["first_under_temperature_hour"],
+            "first_co2_ceiling_crossing_hour":
+                no_spares["first_carbon_dioxide_ceiling_hour"],
+            "first_o2_floor_crossing_hour": no_spares["first_oxygen_floor_hour"],
+        },
+        "autonomy": {
+            "unmet": {key: closed["unmet"][key] for key in SUPPORT_RESOURCES},
+            "first_shortfall_hour": closed["first_shortfall_hour"],
+        },
+        "shortfall_ratio": len(unmet) / len(SUPPORT_RESOURCES),
+    }
+    coupled = {}
+    coupled_occupancy = bus_run.get("power_coupled_occupancy")
+    if coupled_occupancy is not None:
+        thermal = coupled_occupancy["thermal"]
+        air = coupled_occupancy["air"]
+        coupled["thermal"] = {
+            "first_temp_crossing_hour": thermal["first_temp_crossing_hour"],
+            "max_temp_c": thermal["max_temp_c"],
+            "min_temp_c": thermal["min_temp_c"],
+            "unrejected_heat_kwh_from_power": thermal["unrejected_heat_kwh_from_power"],
+        }
+        coupled["air"] = {
+            "first_co2_crossing_hour": air["first_co2_crossing_hour"],
+            "first_o2_crossing_hour": air["first_o2_crossing_hour"],
+            "max_co2_kg": air["max_co2_kg"],
+            "unscrubbed_co2_kg_from_power": air["unscrubbed_co2_kg_from_power"],
+        }
+    coupled_autonomy = bus_run.get("power_coupled_autonomy")
+    if coupled_autonomy is not None:
+        coupled["water"] = {
+            "unmet_l": coupled_autonomy["water_l"]["unmet"],
+            "first_shortfall_hour": coupled_autonomy["water_l"]["first_shortfall_hour"],
+            "final_stock_l": coupled_autonomy["water_l"]["final"],
+        }
+        coupled["food"] = {
+            "unmet_kg": coupled_autonomy["food_kg"]["unmet"],
+            "first_shortfall_hour": coupled_autonomy["food_kg"]["first_shortfall_hour"],
+            "final_stock_kg": coupled_autonomy["food_kg"]["final"],
+        }
+    if coupled:
+        entry["power_coupled"] = coupled
+    return entry
+
+
+def _reserve_margin_document(report):
+    shared_bus = report.get("shared_bus")
+    if shared_bus is None:
+        raise ValueError("reserve-margin export requires a shared-bus replay")
+    return {
+        "schema": RESERVE_MARGIN_SCHEMA,
+        "source_schema": report["schema"],
+        "days": report["days"],
+        "duration_hours": report["duration_hours"],
+        "shared_bus_profile_sha256": shared_bus["profile_sha256"],
+        "sustainability": "not_assessed",
+        "habitability_assessed": False,
+        "physical_operation_authorized": False,
+        "sites": [_reserve_margin_site(site) for site in report["sites"]],
+        "scope": {
+            "status": "synthetic_reserve_margin_export",
+            "note": (
+                "Descriptive reserve-margin bookkeeping derived from the synthetic site "
+                "comparison and its opt-in shared-bus replays; not a habitat, life-support, "
+                "reliability or occupancy analysis, and no physical operation is authorized."
+            ),
+        },
+    }
+
+
+def export_reserve_margin(report, path):
+    """Write one bounded exclusive synthetic reserve-margin export document."""
+    document = _reserve_margin_document(report)
+    raw = (json.dumps(document, indent=2, sort_keys=True, ensure_ascii=False,
+                      allow_nan=False) + "\n").encode("utf-8")
+    if len(raw) > MAX_RESERVE_MARGIN_BYTES:
+        raise ValueError(f"reserve-margin output exceeds {MAX_RESERVE_MARGIN_BYTES} bytes")
+    target = Path(path)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        descriptor = os.open(target, flags, 0o644)
+    except FileExistsError as exc:
+        raise ValueError(f"reserve-margin output already exists: {target}") from exc
+    try:
+        with os.fdopen(descriptor, "wb") as stream:
+            descriptor = -1
+            stream.write(raw)
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+    return {
+        "schema": RESERVE_MARGIN_SCHEMA,
+        "source_schema": report["schema"],
+        "path": str(target),
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "sites": [site["scenario"] for site in document["sites"]],
+        "derivation": {
+            "storage_headroom": (
+                "capacity minus the fullest interval's end storage in the no-spares "
+                "shared-bus run"
+            ),
+            "crossings": (
+                "first crossing hours from the no-spares occupancy case and, when present, "
+                "the power-coupled replays"
+            ),
+            "shortfall_ratio": (
+                "count of energy_kwh, water_l and food_kg with positive unmet in the "
+                "no-deliveries autonomy case, divided by 3"
+            ),
+            "unserved_kwh": "no-spares shared-bus dispatch unserved energy",
+        },
+    }
+
+
 def compare_sites(profiles_dir, days, *, farm_report, farm_handoff, equipment_manifest,
                   equipment_sha256=None, construction_resources=None, construction_sha256=None,
                   multilevel_construction=None, multilevel_sha256=None,
                   scenario=None, oxygen_makeup=True, collection_kwh_per_l=None,
                   shared_bus=None, shared_bus_profile=None, support_interface_out=None,
-                  support_interface_source="independent",
+                  support_interface_source="independent", reserve_margin_out=None,
                   power_coupled_treatment=False, power_coupled_autonomy=False,
                   power_coupled_occupancy=False):
     """Place comparable metrics together while maintaining each ledger's scope."""
@@ -863,6 +1020,8 @@ def compare_sites(profiles_dir, days, *, farm_report, farm_handoff, equipment_ma
     if support_interface_out is not None:
         report["support_interface_export"] = export_support_interface(
             report, support_interface_out, source=support_interface_source)
+    if reserve_margin_out is not None:
+        report["reserve_margin_export"] = export_reserve_margin(report, reserve_margin_out)
     return report
 
 
@@ -896,6 +1055,8 @@ def main():
     parser.add_argument("--support-interface-source", choices=SUPPORT_INTERFACE_SOURCES,
                         default="independent",
                         help="Select independent (default) or shared_bus_coupled support-interface derivation")
+    parser.add_argument("--reserve-margin-out", type=Path,
+                        help="Write one bounded synthetic reserve-margin export file")
     args = parser.parse_args()
     if (args.farm_report is None) != (args.farm_handoff is None):
         parser.error("--farm-report and --farm-handoff must be supplied together")
@@ -922,6 +1083,7 @@ def main():
             power_coupled_occupancy=args.power_coupled_occupancy,
             support_interface_out=args.support_interface_out,
             support_interface_source=args.support_interface_source,
+            reserve_margin_out=args.reserve_margin_out,
         )
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.error(str(error))

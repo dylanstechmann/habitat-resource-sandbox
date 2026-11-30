@@ -312,3 +312,55 @@ the output path, byte count, SHA-256 and the derivation text. It does not
 change the default report. The handoff remains synthetic bookkeeping: it is
 not life-support validation, a culture-chamber specification, occupancy
 evidence or a sustainability assessment.
+
+## Compound-stress profile set (opt-in)
+
+`examples/compound-stress/` is a complete profile directory for
+`site_comparison.py --profiles-dir` with three invented scenario IDs
+(`earth-humid-heatwave`, `mars-dust-storm-sequel`, `moon-extended-night`).
+It is internally consistent by construction:
+
+- all four occupancy files (maintenance, atmosphere, thermal, wastewater
+  recycling) and the autonomy file cover the same scenario IDs, and
+  `occupancy_study._profiles` additionally requires that every scenario's
+  profile steps exist in every file;
+- every scenario uses two 12-hour steps per cycle, so the recycling grid spans
+  `2 * 720 = 1440` whole minutes and the autonomy duration check
+  (`step_hours * steps == 24`) holds;
+- the shared-bus profile uses the exact `settings` and `sites` key sets with 12
+  generation values per site (six modeled days at two intervals per day), so the
+  documented `--days 6` run does not wrap the generation list;
+- `mars-dust-storm-sequel` day totals decay strictly across consecutive days
+  (7.0, 5.5, 4.0, 2.5, 1.0, 0.5 kW), `moon-extended-night` begins with 11
+  consecutive dark intervals, and `earth-humid-heatwave` carries the largest
+  modeled rejection demand.
+
+Existing `examples/*.json` files, the pinned shared-bus digest and the default
+30-day report are not modified; the compound set only feeds opt-in
+`--profiles-dir` and `--shared-bus` runs.
+
+## Reserve-margin export (opt-in)
+
+`site_comparison.py --reserve-margin-out PATH` writes one bounded, exclusive
+JSON document with schema `synthetic-habitat-reserve-margin/1` and source
+schema `synthetic-habitat-site-comparison/1`. It requires a shared-bus replay
+and derives descriptive per-site margins from the no-spares replay cases:
+
+| Field | Derivation |
+| --- | --- |
+| `shared_bus.storage_headroom_at_worst_interval_kwh` | Capacity minus the fullest interval's end storage in the no-spares shared-bus run. |
+| `shared_bus.minimum_storage_end_kwh` | Lowest end storage over the same run (drawdown margin). |
+| `shared_bus.unserved_kwh` / `first_unserved_hour` | No-spares dispatch totals. |
+| `occupancy.first_thermal_ceiling_crossing_hour` and sibling fields | First crossing hours from the `spare_deliveries_enabled: false` occupancy case. |
+| `power_coupled.*` | The same crossings and unmet amounts from the power-coupled replays when those opt-in flags are active. |
+| `autonomy.unmet` / `first_shortfall_hour` | No-deliveries autonomy case. |
+| `shortfall_ratio` | Count of `energy_kwh`, `water_l` and `food_kg` with positive unmet in the no-deliveries autonomy case, divided by 3. |
+
+The document carries `sustainability: not_assessed`,
+`habitability_assessed: false` and `physical_operation_authorized: false`.
+Output uses sorted keys, two-space indentation, a final newline and the 4 MiB
+bound; the path is created exclusively with `O_NOFOLLOW` and is never
+overwritten. The export adds a `reserve_margin_export` metadata block to the
+opt-in site report and does not change the default report. It is descriptive
+bookkeeping, not a habitat, reliability, life-support, occupancy or
+sustainability analysis.

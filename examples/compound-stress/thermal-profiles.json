@@ -1,0 +1,64 @@
+{
+  "schema": "synthetic-habitat-thermal/1",
+  "settings": {
+    "step_hours": 12,
+    "heat_capacity_kwh_per_c": 2,
+    "initial_temperature_c": 21,
+    "temperature_min_c": 18,
+    "temperature_max_c": 26,
+    "crew_heat_kw_per_person": 0.1
+  },
+  "profiles": [
+    {
+      "id": "earth-humid-heatwave",
+      "steps": [
+        {
+          "crew_person_hours": 24,
+          "equipment_heat_kwh": 4.0,
+          "grow_light_heat_kwh": 1.2,
+          "rejection_capacity_kwh": 8.5
+        },
+        {
+          "crew_person_hours": 24,
+          "equipment_heat_kwh": 4.0,
+          "grow_light_heat_kwh": 0,
+          "rejection_capacity_kwh": 6.5
+        }
+      ]
+    },
+    {
+      "id": "mars-dust-storm-sequel",
+      "steps": [
+        {
+          "crew_person_hours": 24,
+          "equipment_heat_kwh": 1.6,
+          "grow_light_heat_kwh": 1.0,
+          "rejection_capacity_kwh": 3.5
+        },
+        {
+          "crew_person_hours": 24,
+          "equipment_heat_kwh": 1.6,
+          "grow_light_heat_kwh": 0,
+          "rejection_capacity_kwh": 3.0
+        }
+      ]
+    },
+    {
+      "id": "moon-extended-night",
+      "steps": [
+        {
+          "crew_person_hours": 24,
+          "equipment_heat_kwh": 2.4,
+          "grow_light_heat_kwh": 0,
+          "rejection_capacity_kwh": 3.2
+        },
+        {
+          "crew_person_hours": 24,
+          "equipment_heat_kwh": 2.4,
+          "grow_light_heat_kwh": 0,
+          "rejection_capacity_kwh": 3.2
+        }
+      ]
+    }
+  ]
+}
