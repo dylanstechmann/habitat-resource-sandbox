@@ -383,9 +383,14 @@ construction allowance are never added to habitat supply. The reserve-margin
 export keeps `sustainability: not_assessed`, `habitability_assessed: false`
 and `physical_operation_authorized: false`, and it is descriptive bookkeeping,
 not a reliability, life-support or occupancy analysis. Because the export
-carries the stress profile's own SHA-256, it is not the pinned
-`examples/compound-stress/shared-bus-profiles.json` artifact and the sibling
-consumer's profile-pin check refuses it until a human re-pins.
+carries the stress profile's own SHA-256, the sibling `humanoid-robotics`
+`audit-reserve-margin` consumer stays blocked by default against the canonical
+`examples/compound-stress/shared-bus-profiles.json` pin
+(`reserve_margin:shared_bus_profile_digest_mismatch`) and verifies the
+equipment-support export only when `--shared-bus-profile
+examples/compound-stress/equipment-support-stress.json` is explicitly supplied
+(opt-in scenario selection, not a global re-pin or operational authorization;
+agent-run pending owner review).
 
 ## Reserve-margin export (opt-in)
 

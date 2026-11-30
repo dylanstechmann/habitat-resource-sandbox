@@ -497,7 +497,12 @@ unchanged. In the agent-run 6-day replay the load is unserved from hour 0
 rises from 240.315 to 787.515 kWh, `served_fraction` falls to 0.458 and the
 load consumes the surplus that previously carried into storage. Moon and Mars
 outputs stay identical to the pinned run. The 4.0 kW value is an invented
-sensitivity input. See [model](docs/model.md#equipment-support-stress-profile-opt-in)
+sensitivity input. The sibling `humanoid-robotics` `audit-reserve-margin`
+consumer stays blocked by default on the canonical `shared-bus-profiles.json`
+pin and verifies the equipment-support export only when `--shared-bus-profile
+examples/compound-stress/equipment-support-stress.json` is explicitly supplied
+(opt-in scenario selection, not a global re-pin or operational authorization).
+See [model](docs/model.md#equipment-support-stress-profile-opt-in)
 for the command and interpretation limits.
 
 ## Minimum stocks and storage

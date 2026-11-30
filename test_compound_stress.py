@@ -515,5 +515,48 @@ class EquipmentSupportStressTests(unittest.TestCase):
             self.assertFalse(audit["shared_bus_profile_pin"]["verified"])
 
 
+    @unittest.skipUnless(ROOT.name == "habitat-resource-sandbox"
+                         and (HUMANOID_ROOT / "src/humanoid_robotics").is_dir(),
+                         "sibling humanoid-robotics consumer is unavailable")
+    def test_reserve_margin_explicit_profile_selection_in_consumer(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            equipment_path = Path(temporary) / "equipment.json"
+            export_reserve_margin(
+                equipment_study(power_coupled_autonomy=True, power_coupled_occupancy=True),
+                equipment_path)
+            environment = dict(os.environ, PYTHONPATH=str(HUMANOID_ROOT / "src"))
+            command = [sys.executable, "-B", "-m", "humanoid_robotics", "audit-reserve-margin"]
+            workspace = str(ROOT.parent)
+            default_run = subprocess.run(
+                command + [str(equipment_path), "--workspace", workspace],
+                cwd=HUMANOID_ROOT, env=environment, capture_output=True, text=True)
+            self.assertEqual(default_run.returncode, 1)
+            default_audit = json.loads(default_run.stdout)
+            self.assertEqual(default_audit["status"], "blocked")
+            self.assertEqual(default_audit["blockers"],
+                             ["reserve_margin:shared_bus_profile_digest_mismatch"])
+            self.assertFalse(default_audit["shared_bus_profile_pin"]["verified"])
+
+            explicit_run = subprocess.run(
+                command + [
+                    str(equipment_path), "--workspace", workspace,
+                    "--shared-bus-profile",
+                    "examples/compound-stress/equipment-support-stress.json",
+                ],
+                cwd=HUMANOID_ROOT, env=environment, capture_output=True, text=True)
+            self.assertEqual(explicit_run.returncode, 0, explicit_run.stderr)
+            explicit_audit = json.loads(explicit_run.stdout)
+            self.assertEqual(explicit_audit["status"], "eligible_for_rehearsal_bookkeeping")
+            self.assertEqual(explicit_audit["blockers"], [])
+            self.assertTrue(explicit_audit["shared_bus_profile_pin"]["verified"])
+            self.assertEqual(
+                explicit_audit["shared_bus_profile_pin"]["artifact"],
+                "examples/compound-stress/equipment-support-stress.json",
+            )
+            self.assertEqual(explicit_audit["sustainability"], "not_assessed")
+            self.assertIs(explicit_audit["habitability_assessed"], False)
+            self.assertIs(explicit_audit["physical_operation_authorized"], False)
+
+
 if __name__ == "__main__":
     unittest.main()
