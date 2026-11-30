@@ -488,6 +488,18 @@ python3 -B site_comparison.py --profiles-dir examples/compound-stress --days 6 \
   --reserve-margin-out /tmp/reserve-margin.json
 ```
 
+`examples/compound-stress/equipment-support-stress.json` adds one
+equipment-support stress case on the Earth site: the maintenance/lift reserve
+is raised from 0.2 kW to 4.0 kW to represent a stuck support load drawing
+recovery power, while the pinned settings and the Moon and Mars entries are
+unchanged. In the agent-run 6-day replay the load is unserved from hour 0
+(456.26 kWh of unserved maintenance/lift service), Earth's unserved energy
+rises from 240.315 to 787.515 kWh, `served_fraction` falls to 0.458 and the
+load consumes the surplus that previously carried into storage. Moon and Mars
+outputs stay identical to the pinned run. The 4.0 kW value is an invented
+sensitivity input. See [model](docs/model.md#equipment-support-stress-profile-opt-in)
+for the command and interpretation limits.
+
 ## Minimum stocks and storage
 
 `--reserve` adds the minimum starting stock and storage capacity that would meet both loads in every modeled interval, with zero stock required after the final interval. It adds a reserve report to each ledger, including both ledgers when paired with `--interrupt`. For each resource, the calculation works backward, allowing the next interval's stock to be charged from incoming supply. The largest required stock at any interval boundary sets the minimum storage capacity. The water calculation assumes the power load is met throughout, so the full served water demand contributes to recovery in the following interval.

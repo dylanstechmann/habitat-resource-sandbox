@@ -339,6 +339,54 @@ Existing `examples/*.json` files, the pinned shared-bus digest and the default
 30-day report are not modified; the compound set only feeds opt-in
 `--profiles-dir` and `--shared-bus` runs.
 
+## Equipment-support stress profile (opt-in)
+
+`examples/compound-stress/equipment-support-stress.json` is an additive
+`synthetic-shared-electricity-bus-profiles/1` variant of the compound set. It
+keeps the pinned settings and the Moon and Mars site entries unchanged and
+declares one equipment-support demand/failure case on the Earth site: the
+maintenance/lift reserve, the bus category that carries equipment-support
+loads, is raised from 0.2 kW to 4.0 kW to represent a stuck support/hoist
+load drawing continuous recovery power. The file changes no occupancy,
+autonomy or thermal input and adds no failure physics.
+
+```sh
+python3 -B site_comparison.py --profiles-dir examples/compound-stress --days 6 \
+  --shared-bus examples/compound-stress/equipment-support-stress.json \
+  --power-coupled-autonomy --power-coupled-occupancy \
+  --reserve-margin-out /tmp/equipment-support-reserve-margin.json
+```
+
+Time basis: six modeled days, 144 hours, twelve 12-hour intervals, the same
+horizon as the pinned compound run. Units: kWh, kW and hours. Expected
+agent-run results (synthetic bookkeeping):
+
+- the equipment-support load is unserved from the first interval
+  (`first_unserved_hour` 0 instead of the pinned 12), starting at 7.41 kWh in
+  the first interval and 456.26 kWh of unserved maintenance/lift service over
+  the horizon;
+- Earth `unserved_kwh` rises from 240.315 to 787.515 and `served_fraction`
+  falls from 0.735 to 0.458; the stuck load consumes the interval surplus
+  that previously carried into storage, so no Earth interval ends with stored
+  energy, `storage_headroom_at_worst_interval_kwh` becomes the full 72 kWh
+  capacity and unserved base autonomy rises from 127.035 to 234.775 kWh;
+- the no-spares occupancy service-loss hours (rejection from hour 36,
+  treatment from hour 72) come from the pinned maintenance schedule and are
+  unchanged; Moon and Mars site and reserve-margin entries are identical to
+  the pinned run.
+
+Interpretation limits: the 4.0 kW draw, the dispatch priority and the
+generation and storage values are invented sensitivity inputs, not measured
+site data. The load is modeled only as recurring habitat operating demand
+inside the shared-bus dispatch: the farm backlog ledger and any one-time
+construction allowance are never added to habitat supply. The reserve-margin
+export keeps `sustainability: not_assessed`, `habitability_assessed: false`
+and `physical_operation_authorized: false`, and it is descriptive bookkeeping,
+not a reliability, life-support or occupancy analysis. Because the export
+carries the stress profile's own SHA-256, it is not the pinned
+`examples/compound-stress/shared-bus-profiles.json` artifact and the sibling
+consumer's profile-pin check refuses it until a human re-pins.
+
 ## Reserve-margin export (opt-in)
 
 `site_comparison.py --reserve-margin-out PATH` writes one bounded, exclusive
