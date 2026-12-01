@@ -1,0 +1,583 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Test dependency."
+    }
+  ],
+  "gates": [
+    "Shared test gate.",
+    "Evidence-only test gate."
+  ],
+  "generated_by": "synthetic-test-fixture",
+  "repo": "iris-color-without-contacts",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Test ocular evidence.",
+      "direction": "provides",
+      "service_id": "ocular_pharmacology_evidence",
+      "status": "evidence_only"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Evidence-only ocular boundary for earth-subsurface.",
+      "resources": [
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Evidence-only ocular boundary for earth-underwater.",
+      "resources": [
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Evidence-only ocular boundary for mars-subsurface.",
+      "resources": [
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Evidence-only ocular boundary for moon-subsurface.",
+      "resources": [
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Evidence-only ocular boundary for orbital-station.",
+      "resources": [
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Evidence-only ocular boundary for satellite-platform.",
+      "resources": [
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Evidence-only ocular boundary for sky-island.",
+      "resources": [
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "medical-research"
+}

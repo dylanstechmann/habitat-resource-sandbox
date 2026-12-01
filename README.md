@@ -586,6 +586,12 @@ python3 -B settlement.py balance \
 See [the settlement-001 contract and provenance notes](docs/settlement-scenario.md)
 for the schema, fixed resource vocabulary, canonical services, and pinned digests.
 
+`settlement_multisite.py` and `examples/settlement-002/scenario.json` extend this
+contract additively to a 7-site comparative matrix (`earth-subsurface`,
+`moon-subsurface`, `mars-subsurface`, `earth-underwater`, `orbital-station`,
+`satellite-platform`, and `sky-island`, while keeping integrated `deep-space-ship`
+deferred). See [the settlement-002 multi-site notes](docs/settlement-002.md).
+
 The included 142 standard-library checks cover selective and joint interruption boundaries, maintenance-aware atmosphere, heat-rejection and wastewater ledgers, farm-water replay, offline aggregate import/provenance and validation, multi-level construction arithmetic and unknown-energy rejection, revision-label pinning, support-interface derivation and exclusive writing, CLI output, deterministic reporting, delayed recovery, resource balance, and forward simulation at the calculated reserves. Sibling-optional checks (the real OCE multi-level export, its combined replay and the artificial-womb round trip) skip when those repositories are absent. Run them with `python3 -B -m unittest -v` from this directory. See [the model reference](docs/model.md) for exact interval equations, units, reserve assumptions, and input validation, and [the life-support scope statement](docs/life-support-scope.md) for explicit exclusions. Input validation is implemented directly in `habitat.py`; no JSON Schema package is required.
 
 The model borrows the interval-ledger approach from the Open Construction Equipment microgrid study. Its qualitative disruptions are motivated by documented lunar illumination, Martian dust, an underwater habitat’s dependence on surface utilities, and desert water constraints. All fixture quantities and outage lengths were selected for illustration. This conceptual model has ideal storage, anonymous resource loads and one simplified water loop. Real occupancy requires separate atmospheric, water-quality, thermal, structural, egress and safety analysis. [Source microgrid model](https://github.com/dylanstechmann/open-construction-equipment/blob/42783cadb5fcb72f2dbd9dd56986a3050d8e8595/docs/powertrain-microgrid.md)

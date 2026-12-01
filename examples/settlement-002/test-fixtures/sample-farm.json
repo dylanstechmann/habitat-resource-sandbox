@@ -1,0 +1,590 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Test dependency."
+    }
+  ],
+  "gates": [
+    "Shared test gate.",
+    "Farm test gate."
+  ],
+  "generated_by": "synthetic-test-fixture",
+  "repo": "rural-florida-agriculture",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": "life-support",
+      "description": "Test food supply.",
+      "direction": "provides",
+      "service_id": "food_supply",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Test utilities need.",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "derived"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Synthetic farm fixture for earth-subsurface.",
+      "resources": [
+        {
+          "basis": "Test farm power.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 150.0
+        },
+        {
+          "basis": "Test farm water.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 40.0
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Test farm kcal.",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "declared_assumption",
+          "value": 40000.0
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Synthetic farm fixture for earth-underwater.",
+      "resources": [
+        {
+          "basis": "Test farm power.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 150.0
+        },
+        {
+          "basis": "Test farm water.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 40.0
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Test farm kcal.",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "declared_assumption",
+          "value": 40000.0
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Synthetic farm fixture for mars-subsurface.",
+      "resources": [
+        {
+          "basis": "Test farm power.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 150.0
+        },
+        {
+          "basis": "Test farm water.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 40.0
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Test farm kcal.",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "declared_assumption",
+          "value": 40000.0
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Synthetic farm fixture for moon-subsurface.",
+      "resources": [
+        {
+          "basis": "Test farm power.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 150.0
+        },
+        {
+          "basis": "Test farm water.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 40.0
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Test farm kcal.",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "declared_assumption",
+          "value": 40000.0
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Synthetic farm fixture for orbital-station.",
+      "resources": [
+        {
+          "basis": "Test farm power.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 150.0
+        },
+        {
+          "basis": "Test farm water.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 40.0
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Test farm kcal.",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "declared_assumption",
+          "value": 40000.0
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "not_applicable",
+      "applicability_note": "Synthetic farm fixture for satellite-platform.",
+      "resources": [
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Synthetic farm fixture for sky-island.",
+      "resources": [
+        {
+          "basis": "Test farm power.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 150.0
+        },
+        {
+          "basis": "Test farm water.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "test-fixture",
+          "status": "derived",
+          "value": 40.0
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Not assessed in synthetic test fixture.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "test-fixture",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Test farm kcal.",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "test-fixture",
+          "status": "declared_assumption",
+          "value": 40000.0
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "farm"
+}

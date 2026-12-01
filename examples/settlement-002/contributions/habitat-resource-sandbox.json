@@ -1,0 +1,797 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Multi-site farm water handoff and caloric food supply balance."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Subsurface bunker earthworks, workshop fabrication bay, and equipment maintenance."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Shared-bus reserve margin and cross-site robotics bay coordination."
+    },
+    {
+      "on_repo": "aerial-workload-study",
+      "reason": "Orbital and surface habitat-site survey target alignment."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Multi-site settlement bottleneck simulation curriculum."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-002 7-site comparative scenario pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true).",
+    "Integrated deep-space-ship variant remains deferred pending the five physical ledgers in examples/spaceship-concept-boundary.json.",
+    "Sustainability remains not_assessed across all 7 modeled sites.",
+    "No physical, life-support, habitation, or construction readiness claimed; synthetic/illustrative prototype only."
+  ],
+  "generated_by": "python3 -B settlement_multisite.py emit-habitat --out examples/settlement-002/contributions/habitat-resource-sandbox.json",
+  "repo": "habitat-resource-sandbox",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": null,
+      "description": "7-site comparative power and recycled/local/resupply water ledgers spanning Earth, Moon, Mars, underwater, ISS-like orbital station, satellite platform, and sky island.",
+      "direction": "provides",
+      "service_id": "power_and_water_utilities",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": null,
+      "description": "Synthetic oxygen replenishment and energy-limited CO2 scrubbing ledgers for priority Earth, Moon, and Mars subsurface profiles (comparative sites remain not_assessed).",
+      "direction": "provides",
+      "service_id": "air_revitalization",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "farm",
+      "description": "Requires controlled-environment caloric food production to meet the 24-resident reference dietary demand on crewed sites.",
+      "direction": "needs",
+      "service_id": "food_supply",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Requires subsurface excavation and staged bunker build packages on Earth, Moon, and Mars (BG-001..015 unresolved).",
+      "direction": "needs",
+      "service_id": "excavation_and_earthworks",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Requires scrubber, water-treatment, and heat-rejection repair support across sites.",
+      "direction": "needs",
+      "service_id": "equipment_maintenance",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "training-center",
+      "description": "Requires multi-site operator training lessons comparing Earth, Moon, Mars, underwater, and orbital bottlenecks.",
+      "direction": "needs",
+      "service_id": "crew_training",
+      "status": "planned"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Priority integrated subsurface profile derived from earth-underground fixtures (single-module utility/atmosphere/maintenance ledgers plus 24-resident reference crew-shift and dietary assumptions).",
+      "resources": [
+        {
+          "basis": "Daily onsite electrical generation from earth-underground profile (single-module fixture).",
+          "direction": "supply",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 144.0
+        },
+        {
+          "basis": "Daily base life-support electrical load from earth-underground profile (single-module fixture).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 120.0
+        },
+        {
+          "basis": "Daily local+import water (12 L/day) plus steady-state 75% recovery on 48 L/day demand from earth-underground.",
+          "direction": "supply",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 48.0
+        },
+        {
+          "basis": "Daily bulk habitat water demand from earth-underground profile (single-module fixture).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 48.0
+        },
+        {
+          "basis": "Miniature 3-level synthetic bunker consumer fixture floor area (2.0 m * 1.5 m * 3 = 9.0 m2); not sized for 24 residents.",
+          "direction": "supply",
+          "resource": "floor_area_m2",
+          "source_ref": "examples/multilevel-construction-resources.json",
+          "status": "derived",
+          "value": 9.0
+        },
+        {
+          "basis": "Illustrative settlement crew labor supply: 24 residents * 6.0 productive operations shift hours/day = 144 h/day.",
+          "direction": "supply",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 144.0
+        },
+        {
+          "basis": "Daily life-support repair hours from earth-underground maintenance fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "derived",
+          "value": 2.0
+        },
+        {
+          "basis": "habitat-resource-sandbox tracks crew maintenance hours only and does not allocate humanoid robot hours directly.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "habitat-resource-sandbox does not model aerial drone flight minutes; coordinated via drone-ops repositories.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/spaceship-scope.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily oxygen supply (plant release + makeup O2) from earth-underground atmosphere profile.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/atmosphere-profiles.json",
+          "status": "derived",
+          "value": 2.3
+        },
+        {
+          "basis": "Daily metabolic O2 demand from earth-underground atmosphere fixture module.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/atmosphere-profiles.json",
+          "status": "derived",
+          "value": 1.68
+        },
+        {
+          "basis": "examples/maintenance-profiles.json tracks spare unit counts without unit masses; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative 24-resident reference dietary intake (24 residents * 2200 kcal/day = 52800 kcal/day); declared assumption, not derived from subsurface dry-food mass.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 52800.0
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Lower-priority standalone underwater exploration fixture modeling surface utility feed interruption (power & water ledgers only).",
+      "resources": [
+        {
+          "basis": "Daily electrical supply from underwater standalone fixture.",
+          "direction": "supply",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "scenarios.json",
+          "status": "derived",
+          "value": 132.0
+        },
+        {
+          "basis": "Daily electrical base load from underwater standalone fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "scenarios.json",
+          "status": "derived",
+          "value": 192.0
+        },
+        {
+          "basis": "Daily water import/condensation (72 L/day) plus 60% steady-state recovery on 360 L/day from underwater.",
+          "direction": "supply",
+          "resource": "water_l_per_day",
+          "source_ref": "scenarios.json",
+          "status": "derived",
+          "value": 288.0
+        },
+        {
+          "basis": "Daily water demand from underwater standalone fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "scenarios.json",
+          "status": "derived",
+          "value": 360.0
+        },
+        {
+          "basis": "Standalone underwater exploration fixture models power and water stocks only; internal floor area is not modeled.",
+          "direction": "supply",
+          "resource": "floor_area_m2",
+          "source_ref": "scenarios.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative crew labor supply for 24 residents * 6.0 shift h/day.",
+          "direction": "supply",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 144.0
+        },
+        {
+          "basis": "Standalone underwater fixture does not allocate humanoid robot hours.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "scenarios.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone underwater fixture does not model aerial drone flight minutes.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/spaceship-scope.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone underwater fixture has no integrated atmosphere/O2 ledger yet; not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "scenarios.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone underwater fixture has no spares/consumables mass ledger; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "scenarios.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative 24-resident dietary intake (24 * 2200 kcal/day).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 52800.0
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Priority integrated subsurface profile derived from mars-subsurface fixtures (single-module utility/atmosphere/maintenance ledgers plus 24-resident reference crew-shift and dietary assumptions).",
+      "resources": [
+        {
+          "basis": "Daily onsite electrical generation from mars-subsurface profile (single-module fixture).",
+          "direction": "supply",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 120.0
+        },
+        {
+          "basis": "Daily base life-support electrical load from mars-subsurface profile (single-module fixture).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 120.0
+        },
+        {
+          "basis": "Daily local+import water (12 L/day) plus steady-state 75% recovery on 48 L/day demand from mars-subsurface.",
+          "direction": "supply",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 48.0
+        },
+        {
+          "basis": "Daily bulk habitat water demand from mars-subsurface profile (single-module fixture).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 48.0
+        },
+        {
+          "basis": "Miniature 3-level synthetic bunker consumer fixture floor area (2.0 m * 1.5 m * 3 = 9.0 m2); not sized for 24 residents.",
+          "direction": "supply",
+          "resource": "floor_area_m2",
+          "source_ref": "examples/multilevel-construction-resources.json",
+          "status": "derived",
+          "value": 9.0
+        },
+        {
+          "basis": "Illustrative settlement crew labor supply: 24 residents * 6.0 productive operations shift hours/day = 144 h/day.",
+          "direction": "supply",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 144.0
+        },
+        {
+          "basis": "Daily life-support repair hours from mars-subsurface maintenance fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "derived",
+          "value": 2.5
+        },
+        {
+          "basis": "habitat-resource-sandbox tracks crew maintenance hours only and does not allocate humanoid robot hours directly.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "habitat-resource-sandbox does not model aerial drone flight minutes; coordinated via drone-ops repositories.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/spaceship-scope.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily oxygen supply (plant release + makeup O2) from mars-subsurface atmosphere profile.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/atmosphere-profiles.json",
+          "status": "derived",
+          "value": 1.65
+        },
+        {
+          "basis": "Daily metabolic O2 demand from mars-subsurface atmosphere fixture module.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/atmosphere-profiles.json",
+          "status": "derived",
+          "value": 1.68
+        },
+        {
+          "basis": "examples/maintenance-profiles.json tracks spare unit counts without unit masses; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative 24-resident reference dietary intake (24 residents * 2200 kcal/day = 52800 kcal/day); declared assumption, not derived from subsurface dry-food mass.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 52800.0
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Priority integrated subsurface profile derived from moon-subsurface fixtures (single-module utility/atmosphere/maintenance ledgers plus 24-resident reference crew-shift and dietary assumptions).",
+      "resources": [
+        {
+          "basis": "Daily onsite electrical generation from moon-subsurface profile (single-module fixture).",
+          "direction": "supply",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 120.0
+        },
+        {
+          "basis": "Daily base life-support electrical load from moon-subsurface profile (single-module fixture).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 120.0
+        },
+        {
+          "basis": "Daily local+import water (12 L/day) plus steady-state 75% recovery on 48 L/day demand from moon-subsurface.",
+          "direction": "supply",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 48.0
+        },
+        {
+          "basis": "Daily bulk habitat water demand from moon-subsurface profile (single-module fixture).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 48.0
+        },
+        {
+          "basis": "Miniature 3-level synthetic bunker consumer fixture floor area (2.0 m * 1.5 m * 3 = 9.0 m2); not sized for 24 residents.",
+          "direction": "supply",
+          "resource": "floor_area_m2",
+          "source_ref": "examples/multilevel-construction-resources.json",
+          "status": "derived",
+          "value": 9.0
+        },
+        {
+          "basis": "Illustrative settlement crew labor supply: 24 residents * 6.0 productive operations shift hours/day = 144 h/day.",
+          "direction": "supply",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 144.0
+        },
+        {
+          "basis": "Daily life-support repair hours from moon-subsurface maintenance fixture.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "derived",
+          "value": 3.0
+        },
+        {
+          "basis": "habitat-resource-sandbox tracks crew maintenance hours only and does not allocate humanoid robot hours directly.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "habitat-resource-sandbox does not model aerial drone flight minutes; coordinated via drone-ops repositories.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/spaceship-scope.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily oxygen supply (plant release + makeup O2) from moon-subsurface atmosphere profile.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/atmosphere-profiles.json",
+          "status": "derived",
+          "value": 2.3
+        },
+        {
+          "basis": "Daily metabolic O2 demand from moon-subsurface atmosphere fixture module.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/atmosphere-profiles.json",
+          "status": "derived",
+          "value": 2.1
+        },
+        {
+          "basis": "examples/maintenance-profiles.json tracks spare unit counts without unit masses; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative 24-resident reference dietary intake (24 residents * 2200 kcal/day = 52800 kcal/day); declared assumption, not derived from subsurface dry-food mass.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 52800.0
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Lower-priority standalone ISS-like orbital station fixture modeling intermittent external power windows and cargo water resupply.",
+      "resources": [
+        {
+          "basis": "Daily electrical supply from iss-like-station standalone fixture.",
+          "direction": "supply",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/iss-like-station-resource-exploration.json",
+          "status": "derived",
+          "value": 104.0
+        },
+        {
+          "basis": "Daily electrical base load from iss-like-station standalone fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/iss-like-station-resource-exploration.json",
+          "status": "derived",
+          "value": 96.0
+        },
+        {
+          "basis": "Daily water import/condensation (72 L/day) plus 40% steady-state recovery on 144 L/day from iss-like-station.",
+          "direction": "supply",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/iss-like-station-resource-exploration.json",
+          "status": "derived",
+          "value": 129.6
+        },
+        {
+          "basis": "Daily water demand from iss-like-station standalone fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/iss-like-station-resource-exploration.json",
+          "status": "derived",
+          "value": 144.0
+        },
+        {
+          "basis": "Standalone iss-like-station exploration fixture models power and water stocks only; internal floor area is not modeled.",
+          "direction": "supply",
+          "resource": "floor_area_m2",
+          "source_ref": "examples/iss-like-station-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative crew labor supply for 24 residents * 6.0 shift h/day.",
+          "direction": "supply",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 144.0
+        },
+        {
+          "basis": "Standalone iss-like-station fixture does not allocate humanoid robot hours.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/iss-like-station-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone iss-like-station fixture does not model aerial drone flight minutes.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/spaceship-scope.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone iss-like-station fixture has no integrated atmosphere/O2 ledger yet; not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/iss-like-station-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone iss-like-station fixture has no spares/consumables mass ledger; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "examples/iss-like-station-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative 24-resident dietary intake (24 * 2200 kcal/day).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 52800.0
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Lower-priority standalone uncrewed/tended satellite platform fixture (sun/eclipse power windows; 12 h cycle scaled 2x to 24 h).",
+      "resources": [
+        {
+          "basis": "Daily electrical supply from satellite-platform standalone fixture (scaled 2x from 12 h cycle to 24 h).",
+          "direction": "supply",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/satellite-platform-resource-exploration.json",
+          "status": "derived",
+          "value": 44.0
+        },
+        {
+          "basis": "Daily electrical base load from satellite-platform standalone fixture (scaled 2x from 12 h cycle to 24 h).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/satellite-platform-resource-exploration.json",
+          "status": "derived",
+          "value": 48.0
+        },
+        {
+          "basis": "Daily water import/condensation (0 L/day) plus 30% steady-state recovery on 72 L/day from satellite-platform (scaled 2x from 12 h cycle to 24 h).",
+          "direction": "supply",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/satellite-platform-resource-exploration.json",
+          "status": "derived",
+          "value": 21.6
+        },
+        {
+          "basis": "Daily water demand from satellite-platform standalone fixture (scaled 2x from 12 h cycle to 24 h).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/satellite-platform-resource-exploration.json",
+          "status": "derived",
+          "value": 72.0
+        },
+        {
+          "basis": "Standalone satellite-platform exploration fixture models power and water stocks only; internal floor area is not modeled.",
+          "direction": "supply",
+          "resource": "floor_area_m2",
+          "source_ref": "examples/satellite-platform-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/periodically tended satellite platform: 0 resident crew-hours/day.",
+          "direction": "supply",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        },
+        {
+          "basis": "Standalone satellite-platform fixture does not allocate humanoid robot hours.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/satellite-platform-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone satellite-platform fixture does not model aerial drone flight minutes.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/spaceship-scope.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone satellite-platform fixture has no integrated atmosphere/O2 ledger yet; not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/satellite-platform-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone satellite-platform fixture has no spares/consumables mass ledger; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "examples/satellite-platform-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended satellite platform: 0 resident kcal/day demand.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Lower-priority standalone high-altitude sky-island fixture modeling wind-generation interruptions and atmospheric condensation.",
+      "resources": [
+        {
+          "basis": "Daily electrical supply from sky-island standalone fixture.",
+          "direction": "supply",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/sky-island-resource-exploration.json",
+          "status": "derived",
+          "value": 60.0
+        },
+        {
+          "basis": "Daily electrical base load from sky-island standalone fixture.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/sky-island-resource-exploration.json",
+          "status": "derived",
+          "value": 72.0
+        },
+        {
+          "basis": "Daily water import/condensation (60 L/day) plus 25% steady-state recovery on 120 L/day from sky-island.",
+          "direction": "supply",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/sky-island-resource-exploration.json",
+          "status": "derived",
+          "value": 90.0
+        },
+        {
+          "basis": "Daily water demand from sky-island standalone fixture.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/sky-island-resource-exploration.json",
+          "status": "derived",
+          "value": 120.0
+        },
+        {
+          "basis": "Standalone sky-island exploration fixture models power and water stocks only; internal floor area is not modeled.",
+          "direction": "supply",
+          "resource": "floor_area_m2",
+          "source_ref": "examples/sky-island-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative crew labor supply for 24 residents * 6.0 shift h/day.",
+          "direction": "supply",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 144.0
+        },
+        {
+          "basis": "Standalone sky-island fixture does not allocate humanoid robot hours.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/sky-island-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone sky-island fixture does not model aerial drone flight minutes.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/spaceship-scope.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone sky-island fixture has no integrated atmosphere/O2 ledger yet; not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/sky-island-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Standalone sky-island fixture has no spares/consumables mass ledger; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "examples/sky-island-resource-exploration.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Illustrative 24-resident dietary intake (24 * 2200 kcal/day).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 52800.0
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "life-support"
+}
