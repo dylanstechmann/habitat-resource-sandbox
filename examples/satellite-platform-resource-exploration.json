@@ -1,0 +1,58 @@
+{
+  "schema": "synthetic-habitat-resources/1",
+  "scenarios": [
+    {
+      "id": "satellite-platform",
+      "step_hours": 2,
+      "initial_energy_kwh": 12,
+      "energy_capacity_kwh": 12,
+      "initial_water_l": 20,
+      "water_capacity_l": 60,
+      "recovery_fraction": 0.3,
+      "steps": [
+        {
+          "event": "invented sun window charges the platform battery",
+          "supply_kw": 6,
+          "load_kw": 2,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 3
+        },
+        {
+          "event": "invented eclipse window begins",
+          "supply_kw": 0,
+          "load_kw": 2,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 3
+        },
+        {
+          "event": "invented eclipse window continues",
+          "supply_kw": 0,
+          "load_kw": 2,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 3
+        },
+        {
+          "event": "invented eclipse window continues",
+          "supply_kw": 0,
+          "load_kw": 2,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 3
+        },
+        {
+          "event": "invented eclipse window continues",
+          "supply_kw": 0,
+          "load_kw": 2,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 3
+        },
+        {
+          "event": "invented sun window returns",
+          "supply_kw": 5,
+          "load_kw": 2,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 3
+        }
+      ]
+    }
+  ]
+}

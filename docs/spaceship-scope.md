@@ -1,19 +1,103 @@
-# Spaceship concept boundary (deferred scope)
+# Lower-priority spacecraft and underwater exploration
 
-This repository models an AI-assisted hobby comparison inspired by the closed-loop
-premise of *Silo*. **Earth underground**, **Moon subsurface**, and **Mars subsurface**
-deployments remain the active priority. A **spaceship** (`ship-deep-space`) habitat
-variant is explicitly deferred and is not eligible for `site_comparison.py`,
-`shared_bus.py`, or `synthetic-habitat-support-interface-input/1` runs.
+Earth underground, Moon subsurface and Mars subsurface remain the priority
+integrated deployments for this AI-assisted hobby project. Underwater and
+spacecraft concepts are lower-priority. They can be explored independently
+with open-source software and published, editable inputs.
 
-The machine-readable boundary declaration is stored in
-[`examples/spaceship-concept-boundary.json`](../examples/spaceship-concept-boundary.json)
-(`schema: synthetic-habitat-spaceship-scope/1`), with:
+The underwater fixture explores the effects of a surface utility interruption.
+The orbital example tracks an invented resource budget for a station-like or
+satellite platform concept. Its four six-hour intervals alternate averaged
+power-supply windows. They do not represent an orbital period. Bulk water
+resupply is represented as one scheduled addition. The recovery fraction,
+power demand and storage capacities are illustrative. The model omits
+trajectory, pressure, crew physiology, and spacecraft engineering.
 
-- `deferred_variant.simulation_ready: false`
-- `deferred_variant.habitability_assessed: false`
-- `deferred_variant.sustainability: "not_assessed"`
-- `comparison_boundary.may_enter_site_comparison: false`
+```sh
+python3 -B habitat.py scenarios.json --scenario underwater --reserve
+python3 -B habitat.py examples/orbital-resource-exploration.json --scenario orbital-resource-exploration --reserve
+```
+
+For the example's inputs, the expected shortfalls are 12 kWh and 87 L, with
+the first shortfall at hour 6. Those values follow from the invented supply and
+demand ledger and are useful for checking the replay.
+
+## Orbital-family standalone ledgers
+
+Three further fixtures extend the same standalone invented-ledger pattern:
+
+- `examples/iss-like-station-resource-exploration.json` (`iss-like-station`):
+  six four-hour intervals with invented external power windows, two
+  interrupted intervals and two scheduled water resupply increments.
+- `examples/satellite-platform-resource-exploration.json` (`satellite-platform`):
+  six two-hour invented sun/eclipse windows with no resupply; the battery is
+  drawn down across four eclipse intervals.
+- `examples/sky-island-resource-exploration.json` (`sky-island`): six
+  four-hour invented wind-generation windows with an interruption and
+  condensation imports.
+
+These are synthetic bookkeeping exercises only. They do not model orbital
+mechanics, eclipse geometry, altitude, buoyancy, lift, station-keeping,
+weather, pressure, radiation or crew physiology, and no real orbital,
+atmospheric or platform parameters are claimed.
+
+```sh
+python3 -B habitat.py examples/iss-like-station-resource-exploration.json --scenario iss-like-station --reserve
+python3 -B habitat.py examples/satellite-platform-resource-exploration.json --scenario satellite-platform --reserve
+python3 -B habitat.py examples/sky-island-resource-exploration.json --scenario sky-island --reserve
+```
+
+`test_low_priority_scenarios.py` replays the four standalone scenarios through
+the CLI, checks the expected unmet values and conservation, and pins the
+SHA-256 of each stdout report (byte-exact replay discipline):
+
+| scenario | stdout SHA-256 |
+| --- | --- |
+| `orbital-resource-exploration` | `20e37447947bf7d6127e3a7913441da2495270b69ab1ff82c5cb51e7d9766a29` |
+| `iss-like-station` | `0194b08822576c1ef149651f377187ac87399b6ddc767cfdbfa4f3b5f4bdd3aa` |
+| `satellite-platform` | `af95f27c63578e9703d8a2c7f024619ebfc4fcafef8a33e088f5401b948557fe` |
+| `sky-island` | `b2a9a1d43b1119619e92243a1feaf34cad90d98b8f656facb815c437115ae16b` |
+
+The invented unmet values for the new fixtures are 12 kWh and 3.6 L for
+`iss-like-station` (first shortfall at hour 12), 4 kWh and 8.8 L for
+`satellite-platform` (hour 8), and 4 kWh and 21 L for `sky-island` (hour 12).
+They follow from each fixture's supply and demand arithmetic.
+
+`examples/low-priority-variant-scope.json`
+(`synthetic-habitat-low-priority-scope/1`) lists all four variants with
+`simulation_ready: true` for their standalone replay only
+(`simulation_scope: standalone_ledger_replay_only`) and
+`may_enter_site_comparison`, `may_enter_shared_bus_dispatch` and
+`may_export_support_interface` all false. It references
+`examples/spaceship-concept-boundary.json` for the deferred `ship-deep-space`
+variant.
+
+For a handoff, give the next reader the Git revision, scenario JSON, command,
+units and resulting JSON. Describe the change to one assumption, such as
+storage capacity or supply timing, and compare unmet electricity and water,
+first shortfall, and ending stocks. Verify each stock balance and preserve
+unknowns separately from zero supply or demand. See
+[the interval equations](model.md) and [the underwater scenario inputs](../scenarios.json).
+
+## Integrated deep-space concept
+
+The archived [deep-space boundary fixture](../examples/spaceship-concept-boundary.json)
+records `ship-deep-space` as deferred in the existing cross-project comparison.
+That record describes the evidence available for the integrated matrix. The
+standalone ledger exercises use their own inputs and scope.
+
+## Sky-island and airborne concept scenarios
+
+Sky-island or airborne habitat settings are concept scenarios only. Any
+resource comparison for them needs its own explicit support (buoyancy or
+lift), station-keeping, altitude-control and weather assumptions, recorded
+with provenance before comparison. They cannot inherit an Earth result as
+validation. The standalone `sky-island` fixture above is an invented
+bookkeeping exercise for wind-generation interruption and condensation
+imports; it adds no buoyancy, lift, station-keeping, altitude-control or
+weather model, and it stays outside every integrated comparison (see
+`examples/low-priority-variant-scope.json`). The ISS-like station and
+satellite platform fixtures are likewise standalone invented ledgers only.
 
 ## Why Earth, Moon and Mars remain priority
 
@@ -31,11 +115,11 @@ The three active subsurface fixtures share a common stationary-site bookkeeping 
   hide missing spaceflight physics behind familiar numbers without adding a valid
   consumer contract.
 
-## Missing physical ledgers required before simulation
+## Evidence needed for an integrated deep-space scenario
 
-Before any spaceship habitat variant can enter simulation or site comparison, explicit
-ledgers must be defined and bounded for each of the following gaps (recorded in
-`examples/spaceship-concept-boundary.json`):
+The deferred fixture records the following gaps for an integrated case.
+Resolve each gap or document its exclusion and effect before folding
+deep-space results into a cross-project comparison:
 
 1. **Deep-space radiator sink (`deep_space_radiator_sink`):** radiative heat rejection to
    deep space with zero planetary regolith or rock conduction, including radiator area,

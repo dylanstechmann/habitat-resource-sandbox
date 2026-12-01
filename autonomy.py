@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from math import fsum
 from pathlib import Path
 
 from habitat import amount, ledger, simulate, storage
@@ -9,13 +10,14 @@ from habitat import amount, ledger, simulate, storage
 
 def resource_summary(rows, key):
     flows = [row[key] for row in rows]
+    # The totals feed byte-pinned reports across Python versions.
     return {
         "initial": flows[0]["start"],
         "final": flows[-1]["end"],
-        "demand": sum(flow["demand"] for flow in flows),
-        "delivered": sum(flow["delivered"] for flow in flows),
-        "unmet": sum(flow["unmet"] for flow in flows),
-        "overflow": sum(flow["overflow"] for flow in flows),
+        "demand": fsum(flow["demand"] for flow in flows),
+        "delivered": fsum(flow["delivered"] for flow in flows),
+        "unmet": fsum(flow["unmet"] for flow in flows),
+        "overflow": fsum(flow["overflow"] for flow in flows),
         "first_shortfall_hour": next((row["start_hour"] for row in rows if row[key]["unmet"]), None),
     }
 

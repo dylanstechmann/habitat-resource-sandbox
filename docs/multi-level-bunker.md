@@ -32,24 +32,16 @@ shared bus does not know that levels exist. Any statement that level 1
 "produces food" or level 2 "closes life support" would be invented
 bookkeeping, not a modeled result.
 
-## Earth, Moon and Mars first; spaceship deferred
+## Integrated sites and lower-priority exploration
 
-The exercise keeps the repository's existing Earth, Moon and Mars site IDs.
-Those are synthetic site labels with invented boundary conditions, not real
-locations or resource assessments.
+The exercise uses the Earth, Moon and Mars site IDs with invented boundary
+conditions. Those three cases exercise the construction adapter, shared bus and
+support-interface export. The deep-space variant stays deferred for this
+integrated exercise. It needs separately documented spacecraft mass, thermal,
+fluid, radiation and resupply assumptions.
 
-A spaceship variant is deliberately deferred:
-
-- the repository has no spacecraft mass, propulsion, radiation, microgravity,
-  attitude, thermal-vacuum or docking model;
-- the shared bus has no closed-loop life-support physics, so a spacecraft
-  label would add fiction without adding a testable consumer contract;
-- importing a spacecraft profile would imply integration and operational
-  evidence that does not exist here.
-
-The Earth/Moon/Mars comparison is already enough to exercise the adapter,
-the shared bus and the support-interface export without inventing another
-boundary model.
+The standalone underwater and orbital ledgers remain available as
+[lower-priority experiments](spaceship-scope.md).
 
 ## Multi-level construction adapter
 
