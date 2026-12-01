@@ -1,0 +1,180 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Farm water handoff and food supply integration with habitat reservoirs."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "One-time subsurface bunker construction energy, earthworks, and maintenance support."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Shared-bus reserve-margin audit and robotics bay electrical coordination."
+    },
+    {
+      "on_repo": "aerial-workload-study",
+      "reason": "Site and orbital resource-exploration fixture alignment."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Operator simulation lessons for outage budgets and cross-ledger balances."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-001 scenario and fixture derivations pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true).",
+    "Sustainability remains not_assessed across all modeled sites.",
+    "No physical, life-support, habitation, or construction readiness claimed; synthetic/illustrative prototype only."
+  ],
+  "generated_by": "python3 -B settlement.py emit-habitat --out examples/settlement-001/contributions/habitat-resource-sandbox.json",
+  "repo": "habitat-resource-sandbox",
+  "resources": [
+    {
+      "basis": "Daily onsite electrical generation from earth-underground profile (12 kW * 12 h + 0 kW * 12 h = 144 kWh/day; single-module synthetic fixture).",
+      "direction": "supply",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "examples/subsurface-profiles.json",
+      "status": "derived",
+      "value": 144.0
+    },
+    {
+      "basis": "Daily base life-support electrical load from earth-underground profile (5 kW * 24 h = 120 kWh/day; single-module synthetic fixture).",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "examples/subsurface-profiles.json",
+      "status": "derived",
+      "value": 120.0
+    },
+    {
+      "basis": "Daily local water collection (0.5 L/h * 24 h = 12 L/day) plus 75% steady-state wastewater recovery on 48 L/day demand (36 L/day) = 48 L/day.",
+      "direction": "supply",
+      "resource": "water_l_per_day",
+      "source_ref": "examples/subsurface-profiles.json",
+      "status": "derived",
+      "value": 48.0
+    },
+    {
+      "basis": "Daily bulk habitat water demand from earth-underground profile (2 L/h * 24 h = 48 L/day; single-module synthetic fixture).",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "examples/subsurface-profiles.json",
+      "status": "derived",
+      "value": 48.0
+    },
+    {
+      "basis": "Miniature 3-level synthetic bunker consumer fixture internal floor area (2.0 m * 1.5 m * 3 levels = 9.0 m2); illustrative only, not sized for 24 residents.",
+      "direction": "supply",
+      "resource": "floor_area_m2",
+      "source_ref": "examples/multilevel-construction-resources.json",
+      "status": "derived",
+      "value": 9.0
+    },
+    {
+      "basis": "Daily repair crew hours from earth-underground maintenance profile (1 scrubber failure/day * 2.0 h/unit = 2.0 h/day within an 8 h/day repair window).",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "examples/maintenance-profiles.json",
+      "status": "derived",
+      "value": 2.0
+    },
+    {
+      "basis": "habitat-resource-sandbox models crew maintenance hours only and does not allocate humanoid robot hours directly; not imputed.",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "examples/maintenance-profiles.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "habitat-resource-sandbox does not model aerial drone flight minutes; orbital/site survey ledgers are coordinated via drone-ops repositories.",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "docs/spaceship-scope.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Daily oxygen supply from earth-underground atmosphere profile (0.9 kg plant release + 1.4 kg makeup O2 = 2.3 kg/day).",
+      "direction": "supply",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "examples/atmosphere-profiles.json",
+      "status": "derived",
+      "value": 2.3
+    },
+    {
+      "basis": "Daily crew metabolic O2 demand from earth-underground atmosphere profile (48 crew person-hours/day * 0.035 kg/person-hour = 1.68 kg/day; fixture module).",
+      "direction": "demand",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "examples/atmosphere-profiles.json",
+      "status": "derived",
+      "value": 1.68
+    },
+    {
+      "basis": "examples/maintenance-profiles.json tracks spare unit counts (scrubber/treatment/rejection spares) without unit masses; mass consumables are not imputed.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "examples/maintenance-profiles.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "examples/subsurface-profiles.json tracks dry food mass (2.0 kg/day in earth-underground) without a kcal/kg conversion factor; kcal demand is not imputed.",
+      "direction": "demand",
+      "resource": "food_kcal_per_day",
+      "source_ref": "examples/subsurface-profiles.json",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": null,
+      "description": "Shared electrical bus and recycled/local water ledger modeled for earth-subsurface and comparative Moon/Mars/underwater/orbital profiles.",
+      "direction": "provides",
+      "service_id": "power_and_water_utilities",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": null,
+      "description": "Synthetic oxygen replenishment and energy-limited CO2 scrubbing ledger from examples/atmosphere-profiles.json.",
+      "direction": "provides",
+      "service_id": "air_revitalization",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "farm",
+      "description": "Requires dry food production to satisfy daily habitat food demand tracked in examples/subsurface-profiles.json.",
+      "direction": "needs",
+      "service_id": "food_supply",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Requires subsurface excavation and staged bunker build packages tracked via construction_import.py and multilevel_import.py (BG-001..015 unresolved).",
+      "direction": "needs",
+      "service_id": "excavation_and_earthworks",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Requires scrubber, water-treatment, and heat-rejection repair support and spare replenishment.",
+      "direction": "needs",
+      "service_id": "equipment_maintenance",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "training-center",
+      "description": "Requires operator training modules covering habitat outage budgets, water recovery intervals, and settlement balance reconciliation.",
+      "direction": "needs",
+      "service_id": "crew_training",
+      "status": "planned"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "life-support"
+}

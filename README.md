@@ -562,6 +562,30 @@ python3 habitat.py scenarios.json --scenario desert-underground --interrupt 6 18
 
 In the interrupted desert fixture, retaining 12 kWh requires 60 kWh of starting energy and 96 kWh of capacity. Retaining 20 L requires 165.20 L of starting water and the same capacity. These values describe the one modeled day. Use the original `--reserve` option to calculate reserves with zero required end stock.
 
+## Settlement-001 cross-repository integration scenario
+
+`settlement.py` and `examples/settlement-001/scenario.json` define a synthetic,
+AI-assisted 30-day, 24-resident settlement contract (`settlement-scenario/1`,
+`settlement-contribution/1`, and `settlement-balance-report/1`) linking 14
+hobby/learning repositories across 10 zones, 9 fixed daily resource budgets, and
+17 canonical cross-zone services. Unmodeled quantities stay explicitly
+`not_assessed` and are never imputed; `sustainability` remains `not_assessed`
+and `BG-001..015` remain UNRESOLVED.
+
+```sh
+python3 -B settlement.py emit-habitat \
+  --out examples/settlement-001/contributions/habitat-resource-sandbox.json
+python3 -B settlement.py validate-contribution \
+  examples/settlement-001/contributions/habitat-resource-sandbox.json
+python3 -B settlement.py balance \
+  examples/settlement-001/scenario.json \
+  examples/settlement-001/contributions \
+  --out examples/settlement-001/balance
+```
+
+See [the settlement-001 contract and provenance notes](docs/settlement-scenario.md)
+for the schema, fixed resource vocabulary, canonical services, and pinned digests.
+
 The included 142 standard-library checks cover selective and joint interruption boundaries, maintenance-aware atmosphere, heat-rejection and wastewater ledgers, farm-water replay, offline aggregate import/provenance and validation, multi-level construction arithmetic and unknown-energy rejection, revision-label pinning, support-interface derivation and exclusive writing, CLI output, deterministic reporting, delayed recovery, resource balance, and forward simulation at the calculated reserves. Sibling-optional checks (the real OCE multi-level export, its combined replay and the artificial-womb round trip) skip when those repositories are absent. Run them with `python3 -B -m unittest -v` from this directory. See [the model reference](docs/model.md) for exact interval equations, units, reserve assumptions, and input validation, and [the life-support scope statement](docs/life-support-scope.md) for explicit exclusions. Input validation is implemented directly in `habitat.py`; no JSON Schema package is required.
 
 The model borrows the interval-ledger approach from the Open Construction Equipment microgrid study. Its qualitative disruptions are motivated by documented lunar illumination, Martian dust, an underwater habitat’s dependence on surface utilities, and desert water constraints. All fixture quantities and outage lengths were selected for illustration. This conceptual model has ideal storage, anonymous resource loads and one simplified water loop. Real occupancy requires separate atmospheric, water-quality, thermal, structural, egress and safety analysis. [Source microgrid model](https://github.com/dylanstechmann/open-construction-equipment/blob/42783cadb5fcb72f2dbd9dd56986a3050d8e8595/docs/powertrain-microgrid.md)

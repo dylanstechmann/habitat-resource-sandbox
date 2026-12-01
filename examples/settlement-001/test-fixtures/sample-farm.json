@@ -1,0 +1,117 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Synthetic test dependency."
+    }
+  ],
+  "gates": [
+    "Synthetic test gate B.",
+    "Shared gate."
+  ],
+  "generated_by": "synthetic-test-fixture",
+  "repo": "rural-florida-agriculture",
+  "resources": [
+    {
+      "basis": "Synthetic test deficit power demand.",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "test-fixture",
+      "status": "derived",
+      "value": 120.0
+    },
+    {
+      "basis": "Synthetic test water demand.",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "test-fixture",
+      "status": "derived",
+      "value": 30.0
+    },
+    {
+      "basis": "Synthetic test grow footprint.",
+      "direction": "demand",
+      "resource": "floor_area_m2",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 10.0
+    },
+    {
+      "basis": "Synthetic test farm crew hours.",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 6.0
+    },
+    {
+      "basis": "Synthetic test robot hours.",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 8.0
+    },
+    {
+      "basis": "Synthetic test drone flight minutes.",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 15.0
+    },
+    {
+      "basis": "Synthetic test plant O2.",
+      "direction": "supply",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 1.5
+    },
+    {
+      "basis": "Not assessed in fixture.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "test-fixture",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Synthetic test partial food supply.",
+      "direction": "supply",
+      "resource": "food_kcal_per_day",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 36000.0
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": "life-support",
+      "description": "Provides food.",
+      "direction": "provides",
+      "service_id": "food_supply",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Needs power and water.",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "drone-ops",
+      "description": "Extension service test.",
+      "direction": "needs",
+      "service_id": "x_pollinator_monitoring",
+      "status": "planned"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "farm"
+}

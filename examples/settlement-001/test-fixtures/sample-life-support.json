@@ -1,0 +1,124 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Synthetic test dependency."
+    }
+  ],
+  "gates": [
+    "Synthetic test gate A.",
+    "Shared gate."
+  ],
+  "generated_by": "synthetic-test-fixture",
+  "repo": "habitat-resource-sandbox",
+  "resources": [
+    {
+      "basis": "Synthetic test fixture power supply.",
+      "direction": "supply",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "test-fixture",
+      "status": "derived",
+      "value": 100.0
+    },
+    {
+      "basis": "Synthetic test fixture water supply.",
+      "direction": "supply",
+      "resource": "water_l_per_day",
+      "source_ref": "test-fixture",
+      "status": "derived",
+      "value": 50.0
+    },
+    {
+      "basis": "Synthetic test fixture floor area.",
+      "direction": "supply",
+      "resource": "floor_area_m2",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 20.0
+    },
+    {
+      "basis": "Synthetic test fixture crew hours.",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 4.0
+    },
+    {
+      "basis": "Not assessed in fixture.",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "test-fixture",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Not assessed in fixture.",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "test-fixture",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Synthetic test fixture O2 supply.",
+      "direction": "supply",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "test-fixture",
+      "status": "derived",
+      "value": 5.0
+    },
+    {
+      "basis": "Not assessed in fixture.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "test-fixture",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "24 residents * 2000 kcal/day synthetic test value.",
+      "direction": "demand",
+      "resource": "food_kcal_per_day",
+      "source_ref": "test-fixture",
+      "status": "declared_assumption",
+      "value": 48000.0
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": null,
+      "description": "Provides power and water.",
+      "direction": "provides",
+      "service_id": "power_and_water_utilities",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": null,
+      "description": "Unused provide in two-fixture test.",
+      "direction": "provides",
+      "service_id": "air_revitalization",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "farm",
+      "description": "Needs food.",
+      "direction": "needs",
+      "service_id": "food_supply",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Unmet need in two-fixture test.",
+      "direction": "needs",
+      "service_id": "excavation_and_earthworks",
+      "status": "planned"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "life-support"
+}
