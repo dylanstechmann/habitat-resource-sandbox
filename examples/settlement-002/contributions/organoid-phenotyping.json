@@ -1,0 +1,636 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Multi-site electrical bus supply for microscope/imaging workstation and canonical settlement-002 7-site scenario and comparative balance ledger."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised robotic plate and sealed microgravity optical-cassette transfer plus brightfield imaging stage-tending labor (robot_hours_per_day demand across active sites)."
+    },
+    {
+      "on_repo": "organoid-oxygen-lab",
+      "reason": "Downstream oxygen diffusion-reaction sensitivity modeling consuming explicitly calibrated organoid-size-interval-handoff/1 bounds."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "ResearchDesk evidence desk consuming hash-verified settlement-desk-handoff/1, development-only agreement receipts, and annotation-pilot review packets."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Link-only operations_context work-package references (BW-001, BW-022) and pinned BUNKER-01 component manifest SHA-256; BG-001..015 remain UNRESOLVED."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Link-only wet-lab measurement and cell-culture traceability alignment (docs/COURSE_ALIGNMENT.md); no competency or training-completion claim."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-002 7-site imaging cadence derivations and desk handoff pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; operations_context.human_review_required=true, operations_context.fabrication_release=false).",
+    "Sustainability remains not_assessed across all 7 modeled sites; integrated deep-space-ship remains deferred.",
+    "No biological, diagnostic, viability, maturation, regenerative-potency, or clinical readiness is claimed; mask outputs describe supplied 2D geometry only.",
+    "Microscope and workstation power draws are synthetic declared_assumption parameters (no physical power measurements); unmodeled resources remain not_assessed and are never imputed.",
+    "Frozen biological-unit splits, explicit missing/failed/pending_annotation accounting, and accepted-mask review ledger gates remain required; no real Bonn masks have been accepted.",
+    "Orbital-station enclosed microgravity optical cassette handling and partial-gravity or subsea/sky-island compact-incubator adaptations are synthetic limited-envelope assumptions without hardware qualification."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m organoidphenotyping.settlement_multisite emit-settlement-002 --scenario examples/settlement-002/scenario.json --cadence examples/settlement-001/imaging-cadence-plan.json --out examples/settlement-002/contribution.json --desk-handoff-out examples/settlement-002/desk-handoff.json",
+  "repo": "organoid-phenotyping",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "7-site brightfield whole-organoid mask morphology workflow, development-only agreement audits, explicit equivalent-radius size-interval handoffs (organoid-size-interval-handoff/1), synthetic operations-context automated plate/cassette imaging cadence estimates, and hash-pinned settlement-desk-handoff/1 publication (2D geometry only; no viability, maturation, diagnostic, or clinical claim).",
+      "direction": "provides",
+      "service_id": "organoid_phenotype_readout",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "robotics-bay",
+      "description": "Requires supervised robotic plate or enclosed microgravity optical-cassette transfer and brightfield capture custody (1.375 robot-hours/day at earth-subsurface; 0.6875 robot-hours/day at the five limited_envelope sites; 0.0 at uncrewed satellite-platform).",
+      "direction": "needs",
+      "service_id": "robot_labor",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Requires daily electrical bus power for benchtop, compact-incubator, or sealed microgravity optical-chamber microscope and phenotyping compute workstation (2.2475 kWh/day at earth-subsurface; 1.98875 kWh/day at the five limited_envelope sites; 0.0 at uncrewed satellite-platform; water utility demand remains not_assessed).",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Hands off explicitly calibrated development-only equivalent-radius bounds via organoid-size-interval-handoff/1 to organoid-oxygen-lab for downstream diffusion-reaction sensitivity analysis.",
+      "direction": "needs",
+      "service_id": "oxygen_transport_modeling",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Publishes hash-bound settlement-desk-handoff/1, regen-workbench/evaluation-receipt/1 development agreement audits, and blinded annotation-pilot packets into regen-workbench ResearchDesk.",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "derived"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Baseline terrestrial subsurface enclosure (1.0 g, local/optional surface resupply) matching the settlement-001 imaging-cadence fixture. Supervised humanoid plate custody and daily operations-context audit under BW-001 and BW-022 (human_review_required=true, fabrication_release=false).",
+      "resources": [
+        {
+          "basis": "1.0x full benchtop brightfield cadence (earth-subsurface): daily benchtop brightfield microscope (0.7275 kWh/day: 1.375 h active at 0.2 kW + 22.625 h standby at 0.02 kW) plus imaging/phenotyping compute workstation (1.52 kWh/day: 1.6 h active [0.35 h pipeline + 1.25 h QC desk] at 0.25 kW + 22.4 h standby at 0.05 kW) = 2.2475 kWh/day using explicitly parameterized synthetic power assumptions (no physical power measurement).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "declared_assumption",
+          "value": 2.2475
+        },
+        {
+          "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "1.0x full benchtop brightfield cadence (earth-subsurface): daily human QC review and operations audit derived via estimate_imaging_cadence: 15 primary + 5 concealed-repeat QC tasks / 4 days (5.0 tasks/day * 12.0 min/task = 1.0 h/day) plus 15.0 min/day (0.25 h/day) fixed daily operations-context custody audit (BW-001, BW-022, human_review_required=true) = 1.25 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 1.25
+        },
+        {
+          "basis": "1.0x full benchtop brightfield cadence (earth-subsurface): daily supervised plate transfers and brightfield capture queue derived via estimate_imaging_cadence (BW-001, BW-022, benchtop brightfield microscope): 5 imaging sessions * 4 units / 4 days (5.0 transfers/day * 6.0 min = 0.5 h/day) + 280 frames (195 dev + 85 held-out) / 4 days (70.0 frames/day * 0.75 min = 0.875 h/day) = 1.375 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 1.375
+        },
+        {
+          "basis": "Enclosed microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Multi-well plate, sealed optical cassette, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Pressurized subsea habitat (1.0 g, interruptible surface umbilical power and resupply) scaled to an 8-day campaign window (0.5x daily frame/plate rate); umbilical outage buffering and pressure-vessel wet-lab integration remain unmodeled. Supervised humanoid compact-incubator plate custody and fixed daily operations-context audit under BW-001 and BW-022 (human_review_required=true, fabrication_release=false).",
+      "resources": [
+        {
+          "basis": "0.5x compact incubator imaging cadence (earth-underwater): daily compact incubator brightfield microscope (0.60375 kWh/day: 0.6875 h active at 0.2 kW + 23.3125 h standby at 0.02 kW) plus imaging/phenotyping compute workstation (1.385 kWh/day: 0.925 h active [0.175 h pipeline + 0.75 h QC desk] at 0.25 kW + 23.075 h standby at 0.05 kW) = 1.98875 kWh/day using explicitly parameterized synthetic power assumptions (no physical power measurement).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "declared_assumption",
+          "value": 1.98875
+        },
+        {
+          "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "0.5x compact incubator imaging cadence (earth-underwater): daily human QC review and operations audit derived via estimate_imaging_cadence: 15 primary + 5 concealed-repeat QC tasks / 8 days (2.5 tasks/day * 12.0 min/task = 0.5 h/day) plus 15.0 min/day (0.25 h/day) fixed daily operations-context custody audit (BW-001, BW-022, human_review_required=true) = 0.75 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.75
+        },
+        {
+          "basis": "0.5x compact incubator imaging cadence (earth-underwater): daily supervised plate transfers and brightfield capture queue derived via estimate_imaging_cadence (BW-001, BW-022, compact incubator brightfield microscope): 5 imaging sessions * 4 units / 8 days (2.5 transfers/day * 6.0 min = 0.25 h/day) + 280 frames (195 dev + 85 held-out) / 8 days (35.0 frames/day * 0.75 min = 0.4375 h/day) = 0.6875 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.6875
+        },
+        {
+          "basis": "Enclosed microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Multi-well plate, sealed optical cassette, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Martian subsurface partial-gravity enclosure (0.38 g, pressurized thin-CO2 external, infrequent transfer-window resupply) scaled to an 8-day campaign window (0.5x daily frame/plate rate); long-horizon spare optics and reagent resupply remain unmodeled. Supervised humanoid compact-incubator plate custody and fixed daily operations-context audit under BW-001 and BW-022 (human_review_required=true, fabrication_release=false).",
+      "resources": [
+        {
+          "basis": "0.5x compact incubator imaging cadence (mars-subsurface): daily compact incubator brightfield microscope (0.60375 kWh/day: 0.6875 h active at 0.2 kW + 23.3125 h standby at 0.02 kW) plus imaging/phenotyping compute workstation (1.385 kWh/day: 0.925 h active [0.175 h pipeline + 0.75 h QC desk] at 0.25 kW + 23.075 h standby at 0.05 kW) = 1.98875 kWh/day using explicitly parameterized synthetic power assumptions (no physical power measurement).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "declared_assumption",
+          "value": 1.98875
+        },
+        {
+          "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "0.5x compact incubator imaging cadence (mars-subsurface): daily human QC review and operations audit derived via estimate_imaging_cadence: 15 primary + 5 concealed-repeat QC tasks / 8 days (2.5 tasks/day * 12.0 min/task = 0.5 h/day) plus 15.0 min/day (0.25 h/day) fixed daily operations-context custody audit (BW-001, BW-022, human_review_required=true) = 0.75 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.75
+        },
+        {
+          "basis": "0.5x compact incubator imaging cadence (mars-subsurface): daily supervised plate transfers and brightfield capture queue derived via estimate_imaging_cadence (BW-001, BW-022, compact incubator brightfield microscope): 5 imaging sessions * 4 units / 8 days (2.5 transfers/day * 6.0 min = 0.25 h/day) + 280 frames (195 dev + 85 held-out) / 8 days (35.0 frames/day * 0.75 min = 0.4375 h/day) = 0.6875 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.6875
+        },
+        {
+          "basis": "Enclosed microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Multi-well plate, sealed optical cassette, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Lunar subsurface partial-gravity enclosure (0.165 g, pressurized vacuum external, periodic orbital resupply) scaled to an 8-day campaign window (0.5x daily frame/plate rate); partial-gravity fluid handling and consumables logistics remain unmodeled. Supervised humanoid compact-incubator plate custody and fixed daily operations-context audit under BW-001 and BW-022 (human_review_required=true, fabrication_release=false).",
+      "resources": [
+        {
+          "basis": "0.5x compact incubator imaging cadence (moon-subsurface): daily compact incubator brightfield microscope (0.60375 kWh/day: 0.6875 h active at 0.2 kW + 23.3125 h standby at 0.02 kW) plus imaging/phenotyping compute workstation (1.385 kWh/day: 0.925 h active [0.175 h pipeline + 0.75 h QC desk] at 0.25 kW + 23.075 h standby at 0.05 kW) = 1.98875 kWh/day using explicitly parameterized synthetic power assumptions (no physical power measurement).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "declared_assumption",
+          "value": 1.98875
+        },
+        {
+          "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "0.5x compact incubator imaging cadence (moon-subsurface): daily human QC review and operations audit derived via estimate_imaging_cadence: 15 primary + 5 concealed-repeat QC tasks / 8 days (2.5 tasks/day * 12.0 min/task = 0.5 h/day) plus 15.0 min/day (0.25 h/day) fixed daily operations-context custody audit (BW-001, BW-022, human_review_required=true) = 0.75 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.75
+        },
+        {
+          "basis": "0.5x compact incubator imaging cadence (moon-subsurface): daily supervised plate transfers and brightfield capture queue derived via estimate_imaging_cadence (BW-001, BW-022, compact incubator brightfield microscope): 5 imaging sessions * 4 units / 8 days (2.5 transfers/day * 6.0 min = 0.25 h/day) + 280 frames (195 dev + 85 held-out) / 8 days (35.0 frames/day * 0.75 min = 0.4375 h/day) = 0.6875 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.6875
+        },
+        {
+          "basis": "Enclosed microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Multi-well plate, sealed optical cassette, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Pressurized orbital microgravity station (0.0 g, periodic cargo vehicle resupply); open multi-well plates are unsuitable in microgravity, so this synthetic 0.5x cadence (8-day campaign window, 35.0 frames/day) requires enclosed microgravity optical cassettes inside a sealed optical chamber; microgravity fluidics, focal drift, and biology remain unmodeled. Supervised robotic transfer of sealed optical cassettes and fixed daily operations-context custody audit under BW-001 and BW-022 (human_review_required=true, fabrication_release=false).",
+      "resources": [
+        {
+          "basis": "0.5x enclosed microgravity optical cassette cadence (orbital-station): daily sealed microgravity optical chamber (0.60375 kWh/day: 0.6875 h active at 0.2 kW + 23.3125 h standby at 0.02 kW) plus imaging/phenotyping compute workstation (1.385 kWh/day: 0.925 h active [0.175 h pipeline + 0.75 h QC desk] at 0.25 kW + 23.075 h standby at 0.05 kW) = 1.98875 kWh/day using explicitly parameterized synthetic power assumptions (no physical power measurement).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "declared_assumption",
+          "value": 1.98875
+        },
+        {
+          "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "0.5x enclosed microgravity optical cassette cadence (orbital-station): daily human QC review and operations audit derived via estimate_imaging_cadence: 15 primary + 5 concealed-repeat QC tasks / 8 days (2.5 tasks/day * 12.0 min/task = 0.5 h/day) plus 15.0 min/day (0.25 h/day) fixed daily operations-context custody audit (BW-001, BW-022, human_review_required=true) = 0.75 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.75
+        },
+        {
+          "basis": "0.5x enclosed microgravity optical cassette cadence (orbital-station): daily supervised sealed optical cassette transfers and brightfield capture queue derived via estimate_imaging_cadence (BW-001, BW-022, sealed microgravity optical chamber): 5 imaging sessions * 4 units / 8 days (2.5 transfers/day * 6.0 min = 0.25 h/day) + 280 frames (195 dev + 85 held-out) / 8 days (35.0 frames/day * 0.75 min = 0.4375 h/day) = 0.6875 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.6875
+        },
+        {
+          "basis": "Enclosed microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Multi-well plate, sealed optical cassette, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "not_applicable",
+      "applicability_note": "Uncrewed or periodically tended eclipse-cycling satellite platform (0.0 g, minimal resupply) hosting no local organoid microscopy station, robotic plate stage, or resident QC crew. No local BW-001/BW-022 plate custody queue is scheduled; local microscopy robot, crew, and workstation demands are 0.0 and out-of-scope resources remain not_assessed.",
+      "resources": [
+        {
+          "basis": "Uncrewed/tended satellite-platform hosts no local brightfield microscope or phenotyping workstation (0 local imaging stations deployed; 0.0 kWh/day demand).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        },
+        {
+          "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended satellite-platform has no resident QC crew or local organoid microscopy station (0.0 crew-hours/day demand).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "derived",
+          "value": 0.0
+        },
+        {
+          "basis": "Uncrewed/tended satellite-platform hosts no local organoid plate-imaging stage or humanoid plate-custody queue (0.0 robot-hours/day demand).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "derived",
+          "value": 0.0
+        },
+        {
+          "basis": "Enclosed microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Multi-well plate, sealed optical cassette, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "High-altitude platform (1.0 g, intermittent wind generation and atmospheric condensation) scaled to an 8-day campaign window (0.5x daily frame/plate rate); structural vibration isolation and intermittent-bus scheduling remain unmodeled. Supervised humanoid compact-incubator plate custody and fixed daily operations-context audit under BW-001 and BW-022 (human_review_required=true, fabrication_release=false).",
+      "resources": [
+        {
+          "basis": "0.5x compact incubator imaging cadence (sky-island): daily compact incubator brightfield microscope (0.60375 kWh/day: 0.6875 h active at 0.2 kW + 23.3125 h standby at 0.02 kW) plus imaging/phenotyping compute workstation (1.385 kWh/day: 0.925 h active [0.175 h pipeline + 0.75 h QC desk] at 0.25 kW + 23.075 h standby at 0.05 kW) = 1.98875 kWh/day using explicitly parameterized synthetic power assumptions (no physical power measurement).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "declared_assumption",
+          "value": 1.98875
+        },
+        {
+          "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "0.5x compact incubator imaging cadence (sky-island): daily human QC review and operations audit derived via estimate_imaging_cadence: 15 primary + 5 concealed-repeat QC tasks / 8 days (2.5 tasks/day * 12.0 min/task = 0.5 h/day) plus 15.0 min/day (0.25 h/day) fixed daily operations-context custody audit (BW-001, BW-022, human_review_required=true) = 0.75 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.75
+        },
+        {
+          "basis": "0.5x compact incubator imaging cadence (sky-island): daily supervised plate transfers and brightfield capture queue derived via estimate_imaging_cadence (BW-001, BW-022, compact incubator brightfield microscope): 5 imaging sessions * 4 units / 8 days (2.5 transfers/day * 6.0 min = 0.25 h/day) + 280 frames (195 dev + 85 held-out) / 8 days (35.0 frames/day * 0.75 min = 0.4375 h/day) = 0.6875 h/day (synthetic fixture).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 0.6875
+        },
+        {
+          "basis": "Enclosed microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Multi-well plate, sealed optical cassette, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "bio-lab"
+}

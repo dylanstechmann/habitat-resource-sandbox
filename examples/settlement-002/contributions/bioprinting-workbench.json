@@ -1,0 +1,642 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "organoid-oxygen-lab",
+      "reason": "Cross-model comparison of exported synthetic-oxygen-profile/1 slab and Krogh planar-limit handoffs against spherical diffusion-reaction profiles (model-form comparison only, not calibration)."
+    },
+    {
+      "on_repo": "organoid-phenotyping",
+      "reason": "Brightfield and morphological phenotyping readouts and bio-lab operations-context planning within the shared bio-lab zone."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Research Desk evidence cataloging, settlement-desk-handoff/1 SHA-256 verification, and boundary separation between synthetic outputs and published evidence."
+    },
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-002 7-site comparative scenario contract, utility bus accounting, and cross-site resource/service balance validation."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised humanoid and articulated robot-tending capacity within robotics-bay across active crewed bio-lab sites (noting 0.0 g bipedal exclusion on orbital-station; subject to unresolved BG-001..015 gates)."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Link-only concept register vocabulary anchors (RI-015/BW-015, RI-019/BW-019, RI-020/BW-020) for bench wet services, climate fit-out, and inspection context; all BG-001..015 gates remain unresolved."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-002 7-site bio-lab batch schedules and resource assumptions pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; no robotics, fabrication, or construction release authorized).",
+    "Sustainability remains not_assessed across all 7 modeled settlement sites.",
+    "Integrated deep-space-ship variant remains deferred pending the five physical ledgers in habitat-resource-sandbox examples/spaceship-concept-boundary.json.",
+    "No biological validation, tissue viability, sterility, transplant-readiness, or clinical claim is made; all bioprinting-workbench models and 7-site print-run schedules are synthetic and illustrative.",
+    "Unmodeled resources (water_l_per_day, floor_area_m2, drone_flight_minutes_per_day, oxygen_kg_per_day, food_kcal_per_day) and single-use sterile plasticware unit masses remain not_assessed across all 7 sites and are never imputed."
+  ],
+  "generated_by": "node scripts/export-settlement-002.mjs --out examples/settlement-002/contribution.json --desk-out examples/settlement-002/desk-handoff.json",
+  "repo": "bioprinting-workbench",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Provides synthetic 7-site bioprinting geometry, Krogh/slab vascular oxygen-supply idealizations (synthetic-oxygen-profile/1), nozzle-shear reference checks, multi-site daily print-run schedules, and Research Desk handoffs (settlement-desk-handoff/1) for medical-research review (illustrative only; no biological, viability, sterility, or clinical readiness claimed).",
+      "direction": "provides",
+      "service_id": "tissue_model_research",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Needs spherical organoid diffusion-reaction comparison (organoid-oxygen-lab) against exported slab and Krogh planar-limit synthetic-oxygen-profile/1 handoffs; illustrative model-form sensitivity only, never calibration.",
+      "direction": "needs",
+      "service_id": "oxygen_transport_modeling",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Needs brightfield and morphological organoid phenotyping metrics and operations-context readouts (organoid-phenotyping) to contextualize multi-site bio-lab plans without claiming biological validation.",
+      "direction": "needs",
+      "service_id": "organoid_phenotype_readout",
+      "status": "planned"
+    },
+    {
+      "counterpart_zone": "robotics-bay",
+      "description": "Needs supervised humanoid/articulated robot tending across active crewed bio-lab sites (1.284755 h/day on earth-subsurface down to 0.299004 h/day anchored glovebox tending on orbital-station, 0 h/day on uncrewed satellite-platform); concept-level assumption with BG-001..015 and robotics authorization unresolved.",
+      "direction": "needs",
+      "service_id": "robot_labor",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Needs shared site electrical bus power (4.701548 kWh/day earth-subsurface baseline; scaled across Moon, Mars, underwater, sky-island, and orbital-station envelopes; 0 kWh/day on uncrewed satellite-platform) and future wet-bench water utility allocation (bench water demand remains not_assessed).",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Needs reproducible cross-study evidence cataloging, SHA-256 verification, and Research Desk publishing (regen-workbench) consuming examples/settlement-002/desk-handoff.json to keep synthetic outputs separated from published open-access literature.",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "evidence_only"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Full terrestrial 1.0 g subsurface bio-lab baseline (6 prints/day) matching settlement-001 via estimateDailyPrintRun under standard laminar hood and CO2 incubator containment.",
+      "resources": [
+        {
+          "basis": "Synthetic earth-subsurface (1 g, standard_laminar_hood_and_co2_incubator) bio-lab electrical demand via estimateDailyPrintRun for 6 prints/day: active printer (1.569510 h/day * 0.06 kW = 0.094171 kWh/day, anchored to 60 W psu-12v in src/hardware-costs.js), hood/glovebox (3.069510 h/day * 0.25 kW = 0.767377 kWh/day), continuous incubator (24 h * 0.12 kW = 2.880000 kWh/day), and continuous perfusion/inspection (24 h * 0.04 kW = 0.960000 kWh/day). Marked declared_assumption because bench wattages and site containment adjustments are illustrative, not metered hardware telemetry.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 4.701548
+        },
+        {
+          "basis": "bioprinting-workbench models no fluid washdown, autoclave/pressure-sterilizer steam, or perfusion/media water balance (docs/LAB_FABRICATION_CONTEXT.md states no flow, pressure, or sterility solver runs; src/hardware-costs.js lists 500 mL/month basal medium without bench utility water consumption). Utility water demand is not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/hardware-costs.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Bench equipment in src/scene.js and assets/*.glb uses original illustrative artwork in arbitrary scene units without physical room dimensions (docs/LAB_FABRICATION_CONTEXT.md). Bench floor area is not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/scene.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Synthetic earth-subsurface (1 g, standard_laminar_hood_and_co2_incubator) bio-lab crew staffing assumption for 6 print runs/day: 6 prints * 15 min/print (hydrogel preparation, syringe degassing/loading, gravimetric/pH QC, and microscopy inspection) + 0.5 h/day daily bench hygiene and run-record review = 2 h/day. Illustrative operational assumption, not measured lab timing.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js",
+          "status": "declared_assumption",
+          "value": 2
+        },
+        {
+          "basis": "Synthetic earth-subsurface (1 g) supervised robot tending (supervised_humanoid_bench_tending) linked to estimateDailyPrintRun: 6 prints/day * 5 min/print plate/cartridge transfer + 50% tending duty across 1.569510 h/day active extrusion runtime (travel/dwell factor 2x) = 1.284755 h/day. Concept-level assumption only; BG-001..015 and robotics authorization remain unresolved.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 1.284755
+        },
+        {
+          "basis": "Indoor biofabrication bench does not model or request aerial drone flight minutes; unmodeled and not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Microscale slab/Krogh oxygen models (src/oxygen.js, src/vascular-supply.js, src/oxygen-handoff.js) are uncalibrated synthetic transport idealizations (not_a_calibration: true, not_a_pump_flow: true), and incubator gas-exchange demand is not modeled (docs/LAB_FABRICATION_CONTEXT.md). Room-level oxygen demand is not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/OXYGEN_HANDOFF.md; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Derived via estimateDailyPrintRun for earth-subsurface (1 g) from Krogh handoff fixture (r0 = 100 um, R_crit = 268.201768 um, channel void fraction = 0.139020), 20x20x10 mm (4000 mm3) construct envelope with 0.75 porous scaffold fill and 0.25 syringe purge overhead (3923.774777 mm3/print at HYPOTHETICAL_DENSITY_KG_PER_M3 = 1000 kg/m3 = 0.003924 kg/print) across 6 synthetic print runs/day = 0.023543 kg/day hydrogel and sacrificial bioink. 1.0 g terrestrial gravity supports nominal passive bubble rise and hydrogel droplet settling (baseline 0.25 purge overhead and 2.0x gantry travel factor). Single-use plasticware, 0.22 um filters, and gloves in src/hardware-costs.js carry no unit masses and are not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; tests/fixtures/oxygen-handoff/krogh-example-input.json; src/vascular-supply.js; src/nozzle-shear.js",
+          "status": "derived",
+          "value": 0.023543
+        },
+        {
+          "basis": "Biofabrication tissue-model research bench neither produces nor models caloric food supply or demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Compact 1.0 g subsea benchtop cadence (3 prints/day) constrained by pressurized habitat volume, humidity control, and interruptible surface-umbilical power.",
+      "resources": [
+        {
+          "basis": "Synthetic earth-underwater (1 g, compact_subsea_benchtop_hood_and_mini_incubator) bio-lab electrical demand via estimateDailyPrintRun for 3 prints/day: active printer (0.784755 h/day * 0.06 kW = 0.047085 kWh/day, anchored to 60 W psu-12v in src/hardware-costs.js), hood/glovebox (1.534755 h/day * 0.2 kW = 0.306951 kWh/day), continuous incubator (24 h * 0.1 kW = 2.400000 kWh/day), and continuous perfusion/inspection (24 h * 0.03 kW = 0.720000 kWh/day). Marked declared_assumption because bench wattages and site containment adjustments are illustrative, not metered hardware telemetry.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 3.474036
+        },
+        {
+          "basis": "bioprinting-workbench models no fluid washdown, autoclave/pressure-sterilizer steam, or perfusion/media water balance (docs/LAB_FABRICATION_CONTEXT.md states no flow, pressure, or sterility solver runs; src/hardware-costs.js lists 500 mL/month basal medium without bench utility water consumption). Utility water demand is not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/hardware-costs.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Bench equipment in src/scene.js and assets/*.glb uses original illustrative artwork in arbitrary scene units without physical room dimensions (docs/LAB_FABRICATION_CONTEXT.md). Bench floor area is not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/scene.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Synthetic earth-underwater (1 g, compact_subsea_benchtop_hood_and_mini_incubator) bio-lab crew staffing assumption for 3 print runs/day: 3 prints * 15 min/print (hydrogel preparation, syringe degassing/loading, gravimetric/pH QC, and microscopy inspection) + 0.4 h/day daily bench hygiene and run-record review = 1.15 h/day. Illustrative operational assumption, not measured lab timing.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js",
+          "status": "declared_assumption",
+          "value": 1.15
+        },
+        {
+          "basis": "Synthetic earth-underwater (1 g) supervised robot tending (supervised_compact_bench_robot_assist) linked to estimateDailyPrintRun: 3 prints/day * 5 min/print plate/cartridge transfer + 40% tending duty across 0.784755 h/day active extrusion runtime (travel/dwell factor 2x) = 0.563902 h/day. Concept-level assumption only; BG-001..015 and robotics authorization remain unresolved.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 0.563902
+        },
+        {
+          "basis": "Indoor biofabrication bench does not model or request aerial drone flight minutes; unmodeled and not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Microscale slab/Krogh oxygen models (src/oxygen.js, src/vascular-supply.js, src/oxygen-handoff.js) are uncalibrated synthetic transport idealizations (not_a_calibration: true, not_a_pump_flow: true), and incubator gas-exchange demand is not modeled (docs/LAB_FABRICATION_CONTEXT.md). Room-level oxygen demand is not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/OXYGEN_HANDOFF.md; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Derived via estimateDailyPrintRun for earth-underwater (1 g) from Krogh handoff fixture (r0 = 100 um, R_crit = 268.201768 um, channel void fraction = 0.139020), 20x20x10 mm (4000 mm3) construct envelope with 0.75 porous scaffold fill and 0.25 syringe purge overhead (3923.774777 mm3/print at HYPOTHETICAL_DENSITY_KG_PER_M3 = 1000 kg/m3 = 0.003924 kg/print) across 3 synthetic print runs/day = 0.011771 kg/day hydrogel and sacrificial bioink. 1.0 g gravity preserves nominal Earth bubble rise and droplet settling (0.25 purge overhead, 2.0x travel factor), while compact subsea bench equipment lowers hood/incubator wattages and caps daily cadence to 3 prints/day. Single-use plasticware, 0.22 um filters, and gloves in src/hardware-costs.js carry no unit masses and are not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; tests/fixtures/oxygen-handoff/krogh-example-input.json; src/vascular-supply.js; src/nozzle-shear.js",
+          "status": "derived",
+          "value": 0.011771
+        },
+        {
+          "basis": "Biofabrication tissue-model research bench neither produces nor models caloric food supply or demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Reduced-gravity (0.38 g) pressurized Martian glovebox cadence (4 prints/day) with explicit buoyancy/droplet-settling purge (+0.03) and dwell (+0.2) allowances under infrequent transfer-window resupply constraints.",
+      "resources": [
+        {
+          "basis": "Synthetic mars-subsurface (0.38 g, pressurized_martian_glovebox_containment) bio-lab electrical demand via estimateDailyPrintRun for 4 prints/day: active printer (1.116096 h/day * 0.06 kW = 0.066966 kWh/day, anchored to 60 W psu-12v in src/hardware-costs.js), hood/glovebox (2.316096 h/day * 0.28 kW = 0.648507 kWh/day), continuous incubator (24 h * 0.12 kW = 2.880000 kWh/day), and continuous perfusion/inspection (24 h * 0.04 kW = 0.960000 kWh/day). Marked declared_assumption because bench wattages and site containment adjustments are illustrative, not metered hardware telemetry.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 4.555473
+        },
+        {
+          "basis": "bioprinting-workbench models no fluid washdown, autoclave/pressure-sterilizer steam, or perfusion/media water balance (docs/LAB_FABRICATION_CONTEXT.md states no flow, pressure, or sterility solver runs; src/hardware-costs.js lists 500 mL/month basal medium without bench utility water consumption). Utility water demand is not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/hardware-costs.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Bench equipment in src/scene.js and assets/*.glb uses original illustrative artwork in arbitrary scene units without physical room dimensions (docs/LAB_FABRICATION_CONTEXT.md). Bench floor area is not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/scene.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Synthetic mars-subsurface (0.38 g, pressurized_martian_glovebox_containment) bio-lab crew staffing assumption for 4 print runs/day: 4 prints * 18 min/print (hydrogel preparation, syringe degassing/loading, gravimetric/pH QC, and microscopy inspection) + 0.5 h/day daily bench hygiene and run-record review = 1.7 h/day. Illustrative operational assumption, not measured lab timing.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js",
+          "status": "declared_assumption",
+          "value": 1.7
+        },
+        {
+          "basis": "Synthetic mars-subsurface (0.38 g) supervised robot tending (supervised_humanoid_glovebox_passthrough) linked to estimateDailyPrintRun: 4 prints/day * 6 min/print plate/cartridge transfer + 55% tending duty across 1.116096 h/day active extrusion runtime (travel/dwell factor 2.2x) = 1.013853 h/day. Concept-level assumption only; BG-001..015 and robotics authorization remain unresolved.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 1.013853
+        },
+        {
+          "basis": "Indoor biofabrication bench does not model or request aerial drone flight minutes; unmodeled and not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Microscale slab/Krogh oxygen models (src/oxygen.js, src/vascular-supply.js, src/oxygen-handoff.js) are uncalibrated synthetic transport idealizations (not_a_calibration: true, not_a_pump_flow: true), and incubator gas-exchange demand is not modeled (docs/LAB_FABRICATION_CONTEXT.md). Room-level oxygen demand is not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/OXYGEN_HANDOFF.md; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Derived via estimateDailyPrintRun for mars-subsurface (0.38 g) from Krogh handoff fixture (r0 = 100 um, R_crit = 268.201768 um, channel void fraction = 0.139020), 20x20x10 mm (4000 mm3) construct envelope with 0.75 porous scaffold fill and 0.28 syringe purge overhead (4017.945372 mm3/print at HYPOTHETICAL_DENSITY_KG_PER_M3 = 1000 kg/m3 = 0.004018 kg/print) across 4 synthetic print runs/day = 0.016072 kg/day hydrogel and sacrificial bioink. At 0.38 g, moderately reduced buoyancy affects bubble clearance and droplet settling; illustrative scheduler raises syringe purge overhead to 0.28 and gantry dwell/travel factor to 2.2 inside a pressurized glovebox. Single-use plasticware, 0.22 um filters, and gloves in src/hardware-costs.js carry no unit masses and are not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; tests/fixtures/oxygen-handoff/krogh-example-input.json; src/vascular-supply.js; src/nozzle-shear.js",
+          "status": "derived",
+          "value": 0.016072
+        },
+        {
+          "basis": "Biofabrication tissue-model research bench neither produces nor models caloric food supply or demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Reduced-gravity (0.165 g) pressurized lunar glovebox cadence (4 prints/day) with explicit buoyancy/droplet-settling purge (+0.05) and dwell (+0.4) allowances plus sealed dust-isolated filtration.",
+      "resources": [
+        {
+          "basis": "Synthetic moon-subsurface (0.165 g, pressurized_lunar_glovebox_hepa_isolation) bio-lab electrical demand via estimateDailyPrintRun for 4 prints/day: active printer (1.185852 h/day * 0.06 kW = 0.071151 kWh/day, anchored to 60 W psu-12v in src/hardware-costs.js), hood/glovebox (2.385852 h/day * 0.3 kW = 0.715756 kWh/day), continuous incubator (24 h * 0.12 kW = 2.880000 kWh/day), and continuous perfusion/inspection (24 h * 0.04 kW = 0.960000 kWh/day). Marked declared_assumption because bench wattages and site containment adjustments are illustrative, not metered hardware telemetry.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 4.626907
+        },
+        {
+          "basis": "bioprinting-workbench models no fluid washdown, autoclave/pressure-sterilizer steam, or perfusion/media water balance (docs/LAB_FABRICATION_CONTEXT.md states no flow, pressure, or sterility solver runs; src/hardware-costs.js lists 500 mL/month basal medium without bench utility water consumption). Utility water demand is not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/hardware-costs.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Bench equipment in src/scene.js and assets/*.glb uses original illustrative artwork in arbitrary scene units without physical room dimensions (docs/LAB_FABRICATION_CONTEXT.md). Bench floor area is not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/scene.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Synthetic moon-subsurface (0.165 g, pressurized_lunar_glovebox_hepa_isolation) bio-lab crew staffing assumption for 4 print runs/day: 4 prints * 18 min/print (hydrogel preparation, syringe degassing/loading, gravimetric/pH QC, and microscopy inspection) + 0.6 h/day daily bench hygiene and run-record review = 1.8 h/day. Illustrative operational assumption, not measured lab timing.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js",
+          "status": "declared_assumption",
+          "value": 1.8
+        },
+        {
+          "basis": "Synthetic moon-subsurface (0.165 g) supervised robot tending (supervised_humanoid_glovebox_passthrough) linked to estimateDailyPrintRun: 4 prints/day * 6 min/print plate/cartridge transfer + 60% tending duty across 1.185852 h/day active extrusion runtime (travel/dwell factor 2.4x) = 1.111511 h/day. Concept-level assumption only; BG-001..015 and robotics authorization remain unresolved.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 1.111511
+        },
+        {
+          "basis": "Indoor biofabrication bench does not model or request aerial drone flight minutes; unmodeled and not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Microscale slab/Krogh oxygen models (src/oxygen.js, src/vascular-supply.js, src/oxygen-handoff.js) are uncalibrated synthetic transport idealizations (not_a_calibration: true, not_a_pump_flow: true), and incubator gas-exchange demand is not modeled (docs/LAB_FABRICATION_CONTEXT.md). Room-level oxygen demand is not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/OXYGEN_HANDOFF.md; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Derived via estimateDailyPrintRun for moon-subsurface (0.165 g) from Krogh handoff fixture (r0 = 100 um, R_crit = 268.201768 um, channel void fraction = 0.139020), 20x20x10 mm (4000 mm3) construct envelope with 0.75 porous scaffold fill and 0.3 syringe purge overhead (4080.725768 mm3/print at HYPOTHETICAL_DENSITY_KG_PER_M3 = 1000 kg/m3 = 0.004081 kg/print) across 4 synthetic print runs/day = 0.016323 kg/day hydrogel and sacrificial bioink. At 0.165 g, reduced buoyancy slows bubble disengagement and droplet settling; illustrative scheduler raises syringe purge overhead to 0.30 and gantry dwell/travel factor to 2.4 inside a pressurized glovebox. Single-use plasticware, 0.22 um filters, and gloves in src/hardware-costs.js carry no unit masses and are not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; tests/fixtures/oxygen-handoff/krogh-example-input.json; src/vascular-supply.js; src/nozzle-shear.js",
+          "status": "derived",
+          "value": 0.016323
+        },
+        {
+          "basis": "Biofabrication tissue-model research bench neither produces nor models caloric food supply or demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Microgravity (0.0 g) extrusion/scaffold-only experimental cadence (2 prints/day) inside a sealed orbital glovebox; zero-g bubble retention, meniscus control, and cargo-resupply boundaries restrict throughput and exclude bipedal humanoid tending.",
+      "resources": [
+        {
+          "basis": "Synthetic orbital-station (0 g, sealed_microgravity_orbital_glovebox) bio-lab electrical demand via estimateDailyPrintRun for 2 prints/day: active printer (0.662682 h/day * 0.06 kW = 0.039761 kWh/day, anchored to 60 W psu-12v in src/hardware-costs.js), hood/glovebox (1.462682 h/day * 0.32 kW = 0.468058 kWh/day), continuous incubator (24 h * 0.1 kW = 2.400000 kWh/day), and continuous perfusion/inspection (24 h * 0.04 kW = 0.960000 kWh/day). Marked declared_assumption because bench wattages and site containment adjustments are illustrative, not metered hardware telemetry.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 3.867819
+        },
+        {
+          "basis": "bioprinting-workbench models no fluid washdown, autoclave/pressure-sterilizer steam, or perfusion/media water balance (docs/LAB_FABRICATION_CONTEXT.md states no flow, pressure, or sterility solver runs; src/hardware-costs.js lists 500 mL/month basal medium without bench utility water consumption). Utility water demand is not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/hardware-costs.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Bench equipment in src/scene.js and assets/*.glb uses original illustrative artwork in arbitrary scene units without physical room dimensions (docs/LAB_FABRICATION_CONTEXT.md). Bench floor area is not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/scene.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Synthetic orbital-station (0 g, sealed_microgravity_orbital_glovebox) bio-lab crew staffing assumption for 2 print runs/day: 2 prints * 24 min/print (hydrogel preparation, syringe degassing/loading, gravimetric/pH QC, and microscopy inspection) + 0.5 h/day daily bench hygiene and run-record review = 1.3 h/day. Illustrative operational assumption, not measured lab timing.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js",
+          "status": "declared_assumption",
+          "value": 1.3
+        },
+        {
+          "basis": "Synthetic orbital-station (0 g) anchored/articulated glovebox manipulator tending only (bipedal humanoid locomotion is not applicable in 0.0 g) linked to estimateDailyPrintRun: 2 prints/day * 4 min/print plate/cartridge transfer + 25% tending duty across 0.662682 h/day active extrusion runtime (travel/dwell factor 2.8x) = 0.299004 h/day. Concept-level assumption only; BG-001..015 and robotics authorization remain unresolved.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 0.299004
+        },
+        {
+          "basis": "Indoor biofabrication bench does not model or request aerial drone flight minutes; unmodeled and not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Microscale slab/Krogh oxygen models (src/oxygen.js, src/vascular-supply.js, src/oxygen-handoff.js) are uncalibrated synthetic transport idealizations (not_a_calibration: true, not_a_pump_flow: true), and incubator gas-exchange demand is not modeled (docs/LAB_FABRICATION_CONTEXT.md). Room-level oxygen demand is not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/OXYGEN_HANDOFF.md; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Derived via estimateDailyPrintRun for orbital-station (0 g) from Krogh handoff fixture (r0 = 100 um, R_crit = 268.201768 um, channel void fraction = 0.139020), 20x20x10 mm (4000 mm3) construct envelope with 0.75 porous scaffold fill and 0.35 syringe purge overhead (4237.676759 mm3/print at HYPOTHETICAL_DENSITY_KG_PER_M3 = 1000 kg/m3 = 0.004238 kg/print) across 2 synthetic print runs/day = 0.008475 kg/day hydrogel and sacrificial bioink. At 0.0 g, passive gravity settling and buoyancy degassing are absent; active bubble-trap priming/meniscus management is represented by illustrative 0.35 purge overhead, 2.8x slowed carriage/restraint factor, and scaffold-only 2-print/day experimental batches. Single-use plasticware, 0.22 um filters, and gloves in src/hardware-costs.js carry no unit masses and are not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; tests/fixtures/oxygen-handoff/krogh-example-input.json; src/vascular-supply.js; src/nozzle-shear.js",
+          "status": "derived",
+          "value": 0.008475
+        },
+        {
+          "basis": "Biofabrication tissue-model research bench neither produces nor models caloric food supply or demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "not_applicable",
+      "applicability_note": "Uncrewed / periodically tended microgravity satellite platform with eclipse-cycling power: no crewed wet biofabrication bench is installed (0 prints/day scheduled).",
+      "resources": [
+        {
+          "basis": "Uncrewed/tended satellite platform (satellite-platform, 0 g, none_uncrewed_platform): no bioprinter, laminar hood, CO2 incubator, or perfusion bench is installed (0 prints/day, 0 kWh/day demand).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "src/settlement-multisite.js; examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0
+        },
+        {
+          "basis": "bioprinting-workbench models no fluid washdown, sterilizer steam, or media water balance across any site (docs/LAB_FABRICATION_CONTEXT.md); utility water demand is not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/hardware-costs.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Bench equipment artwork in src/scene.js uses arbitrary scene units without physical room dimensions; uncrewed satellite-platform floor area is not modeled or imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/scene.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/periodically tended satellite platform (satellite-platform): no resident crew bioprinting bench operations scheduled (0 crew-h/day).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0
+        },
+        {
+          "basis": "Uncrewed satellite platform (satellite-platform): no bioprinting bench is installed to tend (0 robot-h/day; BG-001..015 remain UNRESOLVED).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 0
+        },
+        {
+          "basis": "Biofabrication bench does not model or request aerial drone flight minutes; not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Microscale slab/Krogh oxygen models (src/oxygen.js, src/vascular-supply.js, src/oxygen-handoff.js) are uncalibrated synthetic transport idealizations (not_a_calibration: true); room/platform O2 demand is not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/OXYGEN_HANDOFF.md; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Derived from scheduleBioLabSite on uncrewed satellite-platform: 0 synthetic print runs/day * per-print bioink mass = 0 kg/day. Single-use sterile plasticware carries no unit masses and is never imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js",
+          "status": "derived",
+          "value": 0
+        },
+        {
+          "basis": "Biofabrication tissue-model research bench neither produces nor models caloric food supply or demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Compact 1.0 g high-altitude benchtop cadence (3 prints/day) batched around intermittent wind generation and atmospheric-condensation constraints.",
+      "resources": [
+        {
+          "basis": "Synthetic sky-island (1 g, compact_high_altitude_benchtop_hood_and_insulated_incubator) bio-lab electrical demand via estimateDailyPrintRun for 3 prints/day: active printer (0.784755 h/day * 0.06 kW = 0.047085 kWh/day, anchored to 60 W psu-12v in src/hardware-costs.js), hood/glovebox (1.534755 h/day * 0.2 kW = 0.306951 kWh/day), continuous incubator (24 h * 0.11 kW = 2.640000 kWh/day), and continuous perfusion/inspection (24 h * 0.03 kW = 0.720000 kWh/day). Marked declared_assumption because bench wattages and site containment adjustments are illustrative, not metered hardware telemetry.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 3.714036
+        },
+        {
+          "basis": "bioprinting-workbench models no fluid washdown, autoclave/pressure-sterilizer steam, or perfusion/media water balance (docs/LAB_FABRICATION_CONTEXT.md states no flow, pressure, or sterility solver runs; src/hardware-costs.js lists 500 mL/month basal medium without bench utility water consumption). Utility water demand is not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/hardware-costs.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Bench equipment in src/scene.js and assets/*.glb uses original illustrative artwork in arbitrary scene units without physical room dimensions (docs/LAB_FABRICATION_CONTEXT.md). Bench floor area is not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/scene.js",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Synthetic sky-island (1 g, compact_high_altitude_benchtop_hood_and_insulated_incubator) bio-lab crew staffing assumption for 3 print runs/day: 3 prints * 15 min/print (hydrogel preparation, syringe degassing/loading, gravimetric/pH QC, and microscopy inspection) + 0.4 h/day daily bench hygiene and run-record review = 1.15 h/day. Illustrative operational assumption, not measured lab timing.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; src/hardware-costs.js",
+          "status": "declared_assumption",
+          "value": 1.15
+        },
+        {
+          "basis": "Synthetic sky-island (1 g) supervised robot tending (supervised_compact_bench_robot_assist) linked to estimateDailyPrintRun: 3 prints/day * 5 min/print plate/cartridge transfer + 40% tending duty across 0.784755 h/day active extrusion runtime (travel/dwell factor 2x) = 0.563902 h/day. Concept-level assumption only; BG-001..015 and robotics authorization remain unresolved.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 0.563902
+        },
+        {
+          "basis": "Indoor biofabrication bench does not model or request aerial drone flight minutes; unmodeled and not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Microscale slab/Krogh oxygen models (src/oxygen.js, src/vascular-supply.js, src/oxygen-handoff.js) are uncalibrated synthetic transport idealizations (not_a_calibration: true, not_a_pump_flow: true), and incubator gas-exchange demand is not modeled (docs/LAB_FABRICATION_CONTEXT.md). Room-level oxygen demand is not imputed.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/OXYGEN_HANDOFF.md; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Derived via estimateDailyPrintRun for sky-island (1 g) from Krogh handoff fixture (r0 = 100 um, R_crit = 268.201768 um, channel void fraction = 0.139020), 20x20x10 mm (4000 mm3) construct envelope with 0.75 porous scaffold fill and 0.25 syringe purge overhead (3923.774777 mm3/print at HYPOTHETICAL_DENSITY_KG_PER_M3 = 1000 kg/m3 = 0.003924 kg/print) across 3 synthetic print runs/day = 0.011771 kg/day hydrogel and sacrificial bioink. 1.0 g gravity preserves nominal Earth bubble rise and droplet settling (0.25 purge overhead, 2.0x travel factor), while intermittent high-altitude wind power limits throughput to 3 compact benchtop prints/day with modest incubator thermal margin. Single-use plasticware, 0.22 um filters, and gloves in src/hardware-costs.js carry no unit masses and are not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "src/settlement-multisite.js; src/settlement-contribution.js; tests/fixtures/oxygen-handoff/krogh-example-input.json; src/vascular-supply.js; src/nozzle-shear.js",
+          "status": "derived",
+          "value": 0.011771
+        },
+        {
+          "basis": "Biofabrication tissue-model research bench neither produces nor models caloric food supply or demand; not imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "bio-lab"
+}

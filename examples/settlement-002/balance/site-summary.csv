@@ -1,0 +1,8 @@
+site_id,site_tier,applicable_repos,limited_repos,not_applicable_repos,deficit_count,surplus_count,unassessed_resource_count,electricity_net,water_net,crew_hours_net,robot_hours_net,drone_minutes_net,food_kcal_net
+earth-subsurface,priority_integrated,14,0,0,6,3,0,-844.650014,-168.8884,93.400476,3.511674,-60,-40536.706849
+moon-subsurface,priority_integrated,2,10,2,5,4,0,-835.379466,-168.3692,98.918809,2.087418,0,-41382.706849
+mars-subsurface,priority_integrated,2,12,0,7,2,0,-835.206642,-168.3692,98.376666,2.902219,-28.5,-41382.706849
+earth-underwater,comparative_exploration,0,12,2,6,3,0,-485.267786,-156.4442,106.376667,3.998598,0,-47091.353425
+orbital-station,comparative_exploration,0,14,0,7,2,0,-214.036569,-56.8817,108.726667,1.888496,-20,-49945.676712
+satellite-platform,comparative_exploration,0,3,11,2,6,1,-6.24,-50.4,0,1,0,0
+sky-island,comparative_exploration,2,12,0,7,2,0,-240.253151,-72.4817,103.776667,4.123598,-30,-49945.676712

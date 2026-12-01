@@ -1,0 +1,614 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Provides the canonical settlement-scenario/2 7-site contract (sha256=6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea) and multi-site balance ledger; habitat resource modeling stays separate (separate_habitat_resource_domain) and deep-space-ship stays deferred."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Hosts the medical-research Research Desk (evidence_desk) for cross-study SHA-256 receipt custody and read-only card vendoring; no external scores or clinical claims are imported."
+    },
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Downstream farm consumer of link-only crop_trait_evidence boundary rollups and 7-site evidence-gap matrices; crop energy, water, and environmental-control models remain separate (separate_environmental_control_domain)."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Planned crew_training counterpart tracking shared citation identifiers (including PMID 40275090) and multi-site evidence-scope boundaries as link-only references; no course text or rubrics are imported."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-002 7-site contribution pending; AI-assisted personal hobby and learning artifact only.",
+    "BG-001..015 remain UNRESOLVED (human authority required); sustainability remains not_assessed across all 7 modeled sites; integrated deep-space-ship remains deferred pending examples/spaceship-concept-boundary.json.",
+    "No clinical, biological, therapeutic, agronomic, or agricultural field-deployment readiness is claimed; no guide design, transformation protocol, or dosing instruction is provided.",
+    "Plant-agriculture evidence rollup provenance pinned to examples/plant-agriculture-rollup/report.json (sha256=33c218d1abbd2c7f30a800bf0a78c8cfe6cb5cb39ebc21b159fbdb97debf8e1e; outcomes_sha256=aaca627e4df181ced100fe5d3fd7e775390abbb48f182131829234ea2323729f; plant_addendum_sha256=bffc1c0e10a1daa4ee3d374d4dacef9c87bcde2fa93da81ac6663b0994917880; studies_sha256=1ab4ad29c47f7001cd88eddfed709a8286f6b9ed00764d05bd961486cd98fb58): descriptive_only=true, confirmatory_claim_allowed=false, agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false.",
+    "Plant-stage evidence counts remain abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (null, never coerced to zero), full_text_review_performed=false, correction_text_fetched_locally=false (linked correction PMID 40275090 unfetched).",
+    "7-site crop-stress trait evidence gap matrix pinned to examples/settlement-002/site-evidence-gaps.json (sha256=f96589029da8268b5194c7832ef22e56d59664493b4b89d8deb0b0adc675e225; applicable=1, limited_envelope=5, not_applicable=1, explicit_gaps=19): 0/3 cataloged terrestrial plant studies test enclosed-LED, subsea high-humidity, lunar 0.165 g/regolith, Martian 0.38 g/perchlorate, orbital microgravity/radiation, or high-altitude UV/wind stress envelopes; descriptive_only=true, confirmatory_claim_allowed=false, agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false.",
+    "All 9 canonical settlement physical and labor resources remain honestly not_assessed (null) across all 7 sites (63/63 entries) in gene-editing-evidence because base-editing-evidence is an evidence_or_dimensionless_only software auditing desk without physical wet-lab or labor-hour models."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m baseevidence.cli emit-settlement-002 --scenario examples/settlement-002/scenario.json --out examples/settlement-002/contribution.json --gaps-out examples/settlement-002/site-evidence-gaps.json",
+  "repo": "base-editing-evidence",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": "farm",
+      "description": "Descriptive crop-trait base-editing evidence handoff from examples/plant-agriculture-rollup/report.json (sha256=33c218d1abbd2c7f30a800bf0a78c8cfe6cb5cb39ebc21b159fbdb97debf8e1e): 3 plant-stage studies (plant-cbe-2017, plant-cbe-offtargets-2019, rice-seedcoat-cbe-2021), 3 observations (reported_count=0, missing_count=3, reported_no_signal=0), 3 plant-addendum entries, 1 linked author-correction identifier (PMID 40275090), and 12 undocumented denominator-gap count fields (0 documented). Evidence-only boundary: descriptive_only=true, confirmatory_claim_allowed=false, agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false. Multi-site crop-stress evidence gap matrix pinned to examples/settlement-002/site-evidence-gaps.json (sha256=f96589029da8268b5194c7832ef22e56d59664493b4b89d8deb0b0adc675e225): 7 modeled sites (1 applicable, 5 limited_envelope, 1 not_applicable), 19 explicit site/catalog evidence gaps, 0/7 sites covered by cataloged stressor trials.",
+      "direction": "provides",
+      "service_id": "crop_trait_evidence",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Needs cross-study Research Desk catalog indexing, SHA-256 byte-custody verification, and availability-status separation via export-desk-receipt (baseevidence-desk-receipt/1) and pinned rollup/site-gap snapshots; link-only custody without importing external clinical or rejuvenation claims.",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "training-center",
+      "description": "Planned multi-site evidence-scope literacy modules separating classical ABE/CBE conversion chemistry, nested cell-count denominators, missing catalog rows vs. source-reported no-signal findings, off-Earth/subsea/high-altitude agronomic evidence gaps, and linked correction identifiers (including PMID 40275090); no guide design or wet-lab protocol training.",
+      "direction": "needs",
+      "service_id": "crew_training",
+      "status": "planned"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Terrestrial 1.0 g enclosed subsurface site where base-editing-evidence provides an evidence-only literature audit boundary for crop_trait_evidence; catalog records stay abstract-only terrestrial lab/methods summaries with zero enclosed-LED/humidity agronomic trials, and all 9 physical/labor resources stay honestly not_assessed.",
+      "resources": [
+        {
+          "basis": "Evidence-only software audit for 'earth-subsurface' (enclosed LED photobiology, closed-loop humidity, and confined root-zone media); no wet-lab bench, sequencing instrument, or growth-chamber electrical load is modeled in base-editing-evidence (never imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Catalog evidence-gap audit for 'earth-subsurface' (substitutes_for_environmental_control=false); no irrigation, tissue-culture, or wet-lab water demand is modeled here (never imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Software-only evidence desk for 'earth-subsurface'; no physical laboratory, growth-room, or archive floor area is modeled in this repository (never imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "For 'earth-subsurface', this repository audits 23 study cards, 54 observations, and 20 receipts structurally without a daily curation-hours or time-motion model; daily crew hours stay not_assessed rather than imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/coverage-audit/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'earth-subsurface' runs read-only software audits and does not allocate or schedule humanoid robot labor hours (never imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'earth-subsurface' models no aerial survey or screenhouse drone flight time; plant records stay abstract-only literature metadata (never imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No crew occupancy or growth-chamber gas-exchange rate is modeled for 'earth-subsurface' in base-editing-evidence; oxygen demand and release stay unassessed (never imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No guide RNAs, reagents, transformation media, or wet-lab consumables are designed or budgeted for 'earth-subsurface' (guide_design_or_protocol_provided=false); consumables mass stays not_assessed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Plant base-editing records for 'earth-subsurface' (enclosed LED photobiology, closed-loop humidity, and confined root-zone media) are abstract-only molecular/method evidence (agronomic_or_field_efficacy_established=false) and model neither dietary demand nor caloric food supply; food production stays in the separate farm zone and is never imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Terrestrial 1.0 g pressurized subsea habitat with high-humidity closed-loop atmosphere and interruptible surface umbilical; evidence desk supplies only abstract-only terrestrial sequence-conversion records with unassessed high-humidity closed-loop crop transfer, and all 9 physical/labor resources stay honestly not_assessed.",
+      "resources": [
+        {
+          "basis": "Evidence-only software audit for 'earth-underwater' (high-humidity closed-loop subsea atmosphere and interruptible umbilical utilities); no wet-lab bench, sequencing instrument, or growth-chamber electrical load is modeled in base-editing-evidence (never imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Catalog evidence-gap audit for 'earth-underwater' (substitutes_for_environmental_control=false); no irrigation, tissue-culture, or wet-lab water demand is modeled here (never imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Software-only evidence desk for 'earth-underwater'; no physical laboratory, growth-room, or archive floor area is modeled in this repository (never imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "For 'earth-underwater', this repository audits 23 study cards, 54 observations, and 20 receipts structurally without a daily curation-hours or time-motion model; daily crew hours stay not_assessed rather than imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/coverage-audit/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'earth-underwater' runs read-only software audits and does not allocate or schedule humanoid robot labor hours (never imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'earth-underwater' models no aerial survey or screenhouse drone flight time; plant records stay abstract-only literature metadata (never imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No crew occupancy or growth-chamber gas-exchange rate is modeled for 'earth-underwater' in base-editing-evidence; oxygen demand and release stay unassessed (never imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No guide RNAs, reagents, transformation media, or wet-lab consumables are designed or budgeted for 'earth-underwater' (guide_design_or_protocol_provided=false); consumables mass stays not_assessed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Plant base-editing records for 'earth-underwater' (high-humidity closed-loop subsea atmosphere and interruptible umbilical utilities) are abstract-only molecular/method evidence (agronomic_or_field_efficacy_established=false) and model neither dietary demand nor caloric food supply; food production stays in the separate farm zone and is never imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Martian 0.38 g subsurface habitat facing regolith perchlorates, ionizing radiation, and infrequent transfer windows; terrestrial 1.0 g protoplast/T0 base-editing abstracts do not cover Martian gravity, perchlorate toxicity, or radiation DNA-damage interaction, and all 9 physical/labor resources stay honestly not_assessed.",
+      "resources": [
+        {
+          "basis": "Evidence-only software audit for 'mars-subsurface' (0.38 g partial gravity, Martian regolith perchlorates, and ionizing radiation); no wet-lab bench, sequencing instrument, or growth-chamber electrical load is modeled in base-editing-evidence (never imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Catalog evidence-gap audit for 'mars-subsurface' (substitutes_for_environmental_control=false); no irrigation, tissue-culture, or wet-lab water demand is modeled here (never imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Software-only evidence desk for 'mars-subsurface'; no physical laboratory, growth-room, or archive floor area is modeled in this repository (never imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "For 'mars-subsurface', this repository audits 23 study cards, 54 observations, and 20 receipts structurally without a daily curation-hours or time-motion model; daily crew hours stay not_assessed rather than imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/coverage-audit/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'mars-subsurface' runs read-only software audits and does not allocate or schedule humanoid robot labor hours (never imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'mars-subsurface' models no aerial survey or screenhouse drone flight time; plant records stay abstract-only literature metadata (never imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No crew occupancy or growth-chamber gas-exchange rate is modeled for 'mars-subsurface' in base-editing-evidence; oxygen demand and release stay unassessed (never imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No guide RNAs, reagents, transformation media, or wet-lab consumables are designed or budgeted for 'mars-subsurface' (guide_design_or_protocol_provided=false); consumables mass stays not_assessed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Plant base-editing records for 'mars-subsurface' (0.38 g partial gravity, Martian regolith perchlorates, and ionizing radiation) are abstract-only molecular/method evidence (agronomic_or_field_efficacy_established=false) and model neither dietary demand nor caloric food supply; food production stays in the separate farm zone and is never imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Lunar 0.165 g subsurface habitat with cosmic radiation exposure and lunar regolith substrate constraints; terrestrial 1.0 g plant base-editing abstracts provide zero low-gravity, cosmic-radiation, or regolith crop-trait evidence, and all 9 physical/labor resources stay honestly not_assessed.",
+      "resources": [
+        {
+          "basis": "Evidence-only software audit for 'moon-subsurface' (0.165 g low gravity, cosmic radiation, and lunar regolith); no wet-lab bench, sequencing instrument, or growth-chamber electrical load is modeled in base-editing-evidence (never imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Catalog evidence-gap audit for 'moon-subsurface' (substitutes_for_environmental_control=false); no irrigation, tissue-culture, or wet-lab water demand is modeled here (never imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Software-only evidence desk for 'moon-subsurface'; no physical laboratory, growth-room, or archive floor area is modeled in this repository (never imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "For 'moon-subsurface', this repository audits 23 study cards, 54 observations, and 20 receipts structurally without a daily curation-hours or time-motion model; daily crew hours stay not_assessed rather than imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/coverage-audit/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'moon-subsurface' runs read-only software audits and does not allocate or schedule humanoid robot labor hours (never imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'moon-subsurface' models no aerial survey or screenhouse drone flight time; plant records stay abstract-only literature metadata (never imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No crew occupancy or growth-chamber gas-exchange rate is modeled for 'moon-subsurface' in base-editing-evidence; oxygen demand and release stay unassessed (never imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No guide RNAs, reagents, transformation media, or wet-lab consumables are designed or budgeted for 'moon-subsurface' (guide_design_or_protocol_provided=false); consumables mass stays not_assessed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Plant base-editing records for 'moon-subsurface' (0.165 g low gravity, cosmic radiation, and lunar regolith) are abstract-only molecular/method evidence (agronomic_or_field_efficacy_established=false) and model neither dietary demand nor caloric food supply; food production stays in the separate farm zone and is never imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Microgravity (0.0 g) pressurized orbital station with ionizing radiation and strict mass/volume constraints; terrestrial 1.0 g plant base-editing abstracts contain zero microgravity or orbital-radiation crop studies, and all 9 physical/labor resources stay honestly not_assessed.",
+      "resources": [
+        {
+          "basis": "Evidence-only software audit for 'orbital-station' (0.0 g microgravity and ionizing orbital radiation); no wet-lab bench, sequencing instrument, or growth-chamber electrical load is modeled in base-editing-evidence (never imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Catalog evidence-gap audit for 'orbital-station' (substitutes_for_environmental_control=false); no irrigation, tissue-culture, or wet-lab water demand is modeled here (never imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Software-only evidence desk for 'orbital-station'; no physical laboratory, growth-room, or archive floor area is modeled in this repository (never imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "For 'orbital-station', this repository audits 23 study cards, 54 observations, and 20 receipts structurally without a daily curation-hours or time-motion model; daily crew hours stay not_assessed rather than imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/coverage-audit/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'orbital-station' runs read-only software audits and does not allocate or schedule humanoid robot labor hours (never imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'orbital-station' models no aerial survey or screenhouse drone flight time; plant records stay abstract-only literature metadata (never imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No crew occupancy or growth-chamber gas-exchange rate is modeled for 'orbital-station' in base-editing-evidence; oxygen demand and release stay unassessed (never imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No guide RNAs, reagents, transformation media, or wet-lab consumables are designed or budgeted for 'orbital-station' (guide_design_or_protocol_provided=false); consumables mass stays not_assessed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Plant base-editing records for 'orbital-station' (0.0 g microgravity and ionizing orbital radiation) are abstract-only molecular/method evidence (agronomic_or_field_efficacy_established=false) and model neither dietary demand nor caloric food supply; food production stays in the separate farm zone and is never imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "not_applicable",
+      "applicability_note": "Uncrewed or periodically tended microgravity satellite platform with zero resident dietary demand and no agricultural production zone; crop_trait_evidence handoff is not_applicable here and all 9 physical/labor resources stay honestly not_assessed.",
+      "resources": [
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform' (uncrewed/tended microgravity satellite platform (no resident crop production)); base-editing-evidence is a software-only evidence desk without electrical load models (not_assessed, never imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform'; no agricultural water or wet-lab demand is modeled in base-editing-evidence (substitutes_for_environmental_control=false; never imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform'; software-only evidence desk models no physical facility or laboratory floor area (never imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform'; base-editing-evidence has no daily crew curation-hours model and assigns no crew hours here (never imputed).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/coverage-audit/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform'; software evidence desk does not allocate or schedule robot labor hours (never imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform'; evidence desk models no aerial or microgravity drone flight time (never imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform'; no crew occupancy or plant gas-exchange rate is modeled in base-editing-evidence (never imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform'; no guide RNAs, reagents, or wet-lab consumables are designed or budgeted (guide_design_or_protocol_provided=false).",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed/tended site 'satellite-platform' has no resident crop production and base-editing-evidence models neither dietary demand nor caloric food supply (agronomic_or_field_efficacy_established=false).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "High-altitude 1.0 g site exposed to elevated UV radiation, wind shear, and intermittent atmospheric condensation; terrestrial lab/methods-chapter plant base-editing abstracts provide zero high-altitude UV/wind agronomic evidence, and all 9 physical/labor resources stay honestly not_assessed.",
+      "resources": [
+        {
+          "basis": "Evidence-only software audit for 'sky-island' (high-altitude UV radiation, wind stress, and intermittent condensation water); no wet-lab bench, sequencing instrument, or growth-chamber electrical load is modeled in base-editing-evidence (never imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Catalog evidence-gap audit for 'sky-island' (substitutes_for_environmental_control=false); no irrigation, tissue-culture, or wet-lab water demand is modeled here (never imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Software-only evidence desk for 'sky-island'; no physical laboratory, growth-room, or archive floor area is modeled in this repository (never imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "For 'sky-island', this repository audits 23 study cards, 54 observations, and 20 receipts structurally without a daily curation-hours or time-motion model; daily crew hours stay not_assessed rather than imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "examples/coverage-audit/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'sky-island' runs read-only software audits and does not allocate or schedule humanoid robot labor hours (never imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Evidence desk for 'sky-island' models no aerial survey or screenhouse drone flight time; plant records stay abstract-only literature metadata (never imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No crew occupancy or growth-chamber gas-exchange rate is modeled for 'sky-island' in base-editing-evidence; oxygen demand and release stay unassessed (never imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No guide RNAs, reagents, transformation media, or wet-lab consumables are designed or budgeted for 'sky-island' (guide_design_or_protocol_provided=false); consumables mass stays not_assessed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Plant base-editing records for 'sky-island' (high-altitude UV radiation, wind stress, and intermittent condensation water) are abstract-only molecular/method evidence (agronomic_or_field_efficacy_established=false) and model neither dietary demand nor caloric food supply; food production stays in the separate farm zone and is never imputed.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/site-evidence-gaps.json",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "gene-editing-evidence"
+}

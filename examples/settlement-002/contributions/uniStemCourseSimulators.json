@@ -1,0 +1,630 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-002 multi-site scenario contract, 7-site balance validator, and link-only life-support utility context for closed-loop habitat courses."
+    },
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Link-only agronomic and farm dispatch/recovery reference context for agriculture-construction-habitats."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Link-only construction-gate (BG-001..015) and earthworks energy context for agriculture-construction-habitats."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Link-only humanoid shared-workspace and robotics operations context for robotics and agriculture-construction-habitats."
+    },
+    {
+      "on_repo": "follow-me-drone-agent",
+      "reason": "Link-only aerial inspection context for cross-ledger reconciliation lessons."
+    },
+    {
+      "on_repo": "aerial-workload-study",
+      "reason": "Link-only aerial survey workload and coverage-gap review context for cross-ledger reconciliation lessons."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Link-only plant base-editing evidence appraisal context for agriculture-construction-habitats."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Planned evidence-desk provenance and availability-status alignment for medical-research courses."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-002 7-site curriculum mapping and workstation energy assumptions pending.",
+    "All 33 course packages remain partial, unreviewed, and formative-only; no academic credit, accreditation, university equivalency, course completion, or operational competency is claimed.",
+    "All 33 unmeasured course.json manifests declare workload.estimated_total_hours = null; synthetic crew_hours_per_day on crewed sites uses an explicitly declared planning allowance (1 h/lesson) rather than measured learner hours.",
+    "BG-001..015 remain UNRESOLVED (human authority required; no fabrication or construction authorization).",
+    "Integrated deep-space-ship variant remains deferred pending the five physical ledgers in examples/spaceship-concept-boundary.json.",
+    "Sustainability remains not_assessed across all 7 modeled sites and all courses.",
+    "No physical, habitation, life-support, clinical, biological, agronomic, or construction readiness claimed; AI-assisted synthetic hobby/learning prototype only."
+  ],
+  "generated_by": "python3 tools/settlement_multisite.py emit --out examples/settlement-002/contribution.json",
+  "repo": "uniStemCourseSimulators",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": null,
+      "description": "Provides 33 partial, unreviewed, formative-only interactive STEM, habitat, agriculture, construction, bioengineering, and robotics courses (739 authored lessons mapped across all 10 settlement-002 zones and 6 crewed sites; uncrewed satellite-platform marked not_applicable), local study calculators, and virtual bench-practice protocols. No academic credit, accreditation, university equivalency, course completion, or operational competency is claimed.",
+      "direction": "provides",
+      "service_id": "crew_training",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Requires shared electrical bus supply (3.695 kWh/day declared synthetic workstation and local reader assumption on each of the 6 crewed sites; 0.0 kWh/day on uncrewed satellite-platform) from life-support.",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Planned link-only evidence-desk provenance coordination for reproducible cross-study citations and availability-status alignment in bioengineering and regenerative-biology courses.",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "planned"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Priority integrated Earth subsurface baseline (1.0 g); all 33 partial STEM, habitat, agriculture, construction, bioengineering, and robotics courses and local CourseLab workstation assumptions apply directly to the 24-resident cohort.",
+      "resources": [
+        {
+          "basis": "Declared synthetic training-center workstation and local CourseLab reader electrical load for crewed site earth-subsurface: 24.633333 crew-hours/day * 0.15 kW/active learner-hour (150 W average workstation, display, and local reader server share) = 3.695 kWh/day across the 30-day horizon; facility HVAC and ambient lighting are excluded and not imputed.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "tools/settlement_multisite.py; content/courses/*/course.json",
+          "status": "declared_assumption",
+          "value": 3.695
+        },
+        {
+          "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand at earth-subsurface is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing at earth-subsurface; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily synthetic resident training demand for crewed site earth-subsurface across 33 partial courses (739 authored lessons read directly from content/courses/*/course.json, partitioned across all 10 settlement-002 zones with zero double-counting). Because 33/33 course manifests declare workload.estimated_total_hours = null (unmeasured; 0 measured), a declared synthetic planning allowance of 1 h/lesson for 1 cohort pass across the 30-day horizon gives 739 h / 30 d = 24.633333 crew-hours/day (1.026389 h/resident/day for 24 residents). Not measured workload, semester credit, or competency evidence.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "content/courses/*/course.json; tools/settlement_multisite.py",
+          "status": "declared_assumption",
+          "value": 24.633333
+        },
+        {
+          "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours at earth-subsurface; not imputed.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "content/courses/robotics/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes at earth-subsurface; cross-ledger survey exercises use synthetic teaching worksheets only.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption at earth-subsurface; habitat atmosphere ledgers are owned by life-support.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass at earth-subsurface is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident caloric food consumption at earth-subsurface; food supply and demand are modeled outside the training-center courseware repo.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Comparative Earth underwater habitat (1.0 g); offline digital STEM courseware applies to the 24-resident cohort at the baseline synthetic planning allowance, while hyperbaric/subsea hull engineering, marine corrosion, and interruptible surface-umbilical procedures remain outside current course packages.",
+      "resources": [
+        {
+          "basis": "Declared synthetic training-center workstation and local CourseLab reader electrical load for crewed site earth-underwater: 24.633333 crew-hours/day * 0.15 kW/active learner-hour (150 W average workstation, display, and local reader server share) = 3.695 kWh/day across the 30-day horizon; facility HVAC and ambient lighting are excluded and not imputed.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "tools/settlement_multisite.py; content/courses/*/course.json",
+          "status": "declared_assumption",
+          "value": 3.695
+        },
+        {
+          "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand at earth-underwater is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing at earth-underwater; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily synthetic resident training demand for crewed site earth-underwater across 33 partial courses (739 authored lessons read directly from content/courses/*/course.json, partitioned across all 10 settlement-002 zones with zero double-counting). Because 33/33 course manifests declare workload.estimated_total_hours = null (unmeasured; 0 measured), a declared synthetic planning allowance of 1 h/lesson for 1 cohort pass across the 30-day horizon gives 739 h / 30 d = 24.633333 crew-hours/day (1.026389 h/resident/day for 24 residents). Not measured workload, semester credit, or competency evidence.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "content/courses/*/course.json; tools/settlement_multisite.py",
+          "status": "declared_assumption",
+          "value": 24.633333
+        },
+        {
+          "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours at earth-underwater; not imputed.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "content/courses/robotics/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes at earth-underwater; cross-ledger survey exercises use synthetic teaching worksheets only.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption at earth-underwater; habitat atmosphere ledgers are owned by life-support.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass at earth-underwater is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident caloric food consumption at earth-underwater; food supply and demand are modeled outside the training-center courseware repo.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Priority integrated Mars subsurface habitat (0.38 g); offline digital STEM courseware applies to the 24-resident cohort and agriculture-construction-habitats includes a synthetic Earth/Moon/Mars water-delivery audit exercise, while Martian 0.38 g mechanics, thin-CO2/dust constraints, and infrequent transfer-window operational modules remain unauthored.",
+      "resources": [
+        {
+          "basis": "Declared synthetic training-center workstation and local CourseLab reader electrical load for crewed site mars-subsurface: 24.633333 crew-hours/day * 0.15 kW/active learner-hour (150 W average workstation, display, and local reader server share) = 3.695 kWh/day across the 30-day horizon; facility HVAC and ambient lighting are excluded and not imputed.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "tools/settlement_multisite.py; content/courses/*/course.json",
+          "status": "declared_assumption",
+          "value": 3.695
+        },
+        {
+          "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand at mars-subsurface is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing at mars-subsurface; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily synthetic resident training demand for crewed site mars-subsurface across 33 partial courses (739 authored lessons read directly from content/courses/*/course.json, partitioned across all 10 settlement-002 zones with zero double-counting). Because 33/33 course manifests declare workload.estimated_total_hours = null (unmeasured; 0 measured), a declared synthetic planning allowance of 1 h/lesson for 1 cohort pass across the 30-day horizon gives 739 h / 30 d = 24.633333 crew-hours/day (1.026389 h/resident/day for 24 residents). Not measured workload, semester credit, or competency evidence.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "content/courses/*/course.json; tools/settlement_multisite.py",
+          "status": "declared_assumption",
+          "value": 24.633333
+        },
+        {
+          "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours at mars-subsurface; not imputed.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "content/courses/robotics/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes at mars-subsurface; cross-ledger survey exercises use synthetic teaching worksheets only.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption at mars-subsurface; habitat atmosphere ledgers are owned by life-support.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass at mars-subsurface is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident caloric food consumption at mars-subsurface; food supply and demand are modeled outside the training-center courseware repo.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Priority integrated Moon subsurface habitat (0.165 g); offline digital STEM courseware applies to the 24-resident cohort and agriculture-construction-habitats includes a synthetic Earth/Moon/Mars water-delivery audit exercise, while lunar 0.165 g mechanics, vacuum/regolith operations, radiation, and orbital-resupply operational modules remain unauthored.",
+      "resources": [
+        {
+          "basis": "Declared synthetic training-center workstation and local CourseLab reader electrical load for crewed site moon-subsurface: 24.633333 crew-hours/day * 0.15 kW/active learner-hour (150 W average workstation, display, and local reader server share) = 3.695 kWh/day across the 30-day horizon; facility HVAC and ambient lighting are excluded and not imputed.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "tools/settlement_multisite.py; content/courses/*/course.json",
+          "status": "declared_assumption",
+          "value": 3.695
+        },
+        {
+          "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand at moon-subsurface is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing at moon-subsurface; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily synthetic resident training demand for crewed site moon-subsurface across 33 partial courses (739 authored lessons read directly from content/courses/*/course.json, partitioned across all 10 settlement-002 zones with zero double-counting). Because 33/33 course manifests declare workload.estimated_total_hours = null (unmeasured; 0 measured), a declared synthetic planning allowance of 1 h/lesson for 1 cohort pass across the 30-day horizon gives 739 h / 30 d = 24.633333 crew-hours/day (1.026389 h/resident/day for 24 residents). Not measured workload, semester credit, or competency evidence.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "content/courses/*/course.json; tools/settlement_multisite.py",
+          "status": "declared_assumption",
+          "value": 24.633333
+        },
+        {
+          "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours at moon-subsurface; not imputed.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "content/courses/robotics/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes at moon-subsurface; cross-ledger survey exercises use synthetic teaching worksheets only.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption at moon-subsurface; habitat atmosphere ledgers are owned by life-support.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass at moon-subsurface is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident caloric food consumption at moon-subsurface; food supply and demand are modeled outside the training-center courseware repo.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Comparative ISS-like microgravity orbital station (0.0 g); offline digital STEM courseware applies to the 24-resident cohort, while virtual wet-lab and bench-practice simulations assume terrestrial 1.0 g fluid handling and do not model microgravity procedures.",
+      "resources": [
+        {
+          "basis": "Declared synthetic training-center workstation and local CourseLab reader electrical load for crewed site orbital-station: 24.633333 crew-hours/day * 0.15 kW/active learner-hour (150 W average workstation, display, and local reader server share) = 3.695 kWh/day across the 30-day horizon; facility HVAC and ambient lighting are excluded and not imputed.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "tools/settlement_multisite.py; content/courses/*/course.json",
+          "status": "declared_assumption",
+          "value": 3.695
+        },
+        {
+          "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand at orbital-station is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing at orbital-station; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily synthetic resident training demand for crewed site orbital-station across 33 partial courses (739 authored lessons read directly from content/courses/*/course.json, partitioned across all 10 settlement-002 zones with zero double-counting). Because 33/33 course manifests declare workload.estimated_total_hours = null (unmeasured; 0 measured), a declared synthetic planning allowance of 1 h/lesson for 1 cohort pass across the 30-day horizon gives 739 h / 30 d = 24.633333 crew-hours/day (1.026389 h/resident/day for 24 residents). Not measured workload, semester credit, or competency evidence.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "content/courses/*/course.json; tools/settlement_multisite.py",
+          "status": "declared_assumption",
+          "value": 24.633333
+        },
+        {
+          "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours at orbital-station; not imputed.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "content/courses/robotics/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes at orbital-station; cross-ledger survey exercises use synthetic teaching worksheets only.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption at orbital-station; habitat atmosphere ledgers are owned by life-support.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass at orbital-station is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident caloric food consumption at orbital-station; food supply and demand are modeled outside the training-center courseware repo.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "not_applicable",
+      "applicability_note": "Comparative uncrewed or periodically tended microgravity satellite platform (0.0 g); no permanent resident cohort is stationed onsite, so daily resident training hours and onboard training-workstation electricity are 0.0 (declared_assumption) and all other physical resources remain not_assessed.",
+      "resources": [
+        {
+          "basis": "Uncrewed or periodically tended site satellite-platform has 0 permanent resident learners onsite; onboard training-center workstation electrical load is 0.0 kWh/day (declared synthetic assumption; ground-operator workstation power is outside the onsite platform ledger).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "tools/settlement_multisite.py; examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        },
+        {
+          "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand at satellite-platform is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing at satellite-platform; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Uncrewed or periodically tended site satellite-platform has 0 permanent resident crew onsite; onsite resident STEM training demand is 0.0 crew-hours/day (declared synthetic assumption; ground-operator training is outside the onsite platform ledger).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "tools/settlement_multisite.py; examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        },
+        {
+          "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours at satellite-platform; not imputed.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "content/courses/robotics/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes at satellite-platform; cross-ledger survey exercises use synthetic teaching worksheets only.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption at satellite-platform; habitat atmosphere ledgers are owned by life-support.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass at satellite-platform is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident caloric food consumption at satellite-platform; food supply and demand are modeled outside the training-center courseware repo.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Comparative high-altitude sky-island habitat (1.0 g); offline digital STEM courseware applies to the 24-resident cohort at the baseline synthetic planning allowance, while wind-intermittency and atmospheric-condensation-specific operations remain outside current course packages.",
+      "resources": [
+        {
+          "basis": "Declared synthetic training-center workstation and local CourseLab reader electrical load for crewed site sky-island: 24.633333 crew-hours/day * 0.15 kW/active learner-hour (150 W average workstation, display, and local reader server share) = 3.695 kWh/day across the 30-day horizon; facility HVAC and ambient lighting are excluded and not imputed.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "tools/settlement_multisite.py; content/courses/*/course.json",
+          "status": "declared_assumption",
+          "value": 3.695
+        },
+        {
+          "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand at sky-island is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing at sky-island; not imputed.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Daily synthetic resident training demand for crewed site sky-island across 33 partial courses (739 authored lessons read directly from content/courses/*/course.json, partitioned across all 10 settlement-002 zones with zero double-counting). Because 33/33 course manifests declare workload.estimated_total_hours = null (unmeasured; 0 measured), a declared synthetic planning allowance of 1 h/lesson for 1 cohort pass across the 30-day horizon gives 739 h / 30 d = 24.633333 crew-hours/day (1.026389 h/resident/day for 24 residents). Not measured workload, semester credit, or competency evidence.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "content/courses/*/course.json; tools/settlement_multisite.py",
+          "status": "declared_assumption",
+          "value": 24.633333
+        },
+        {
+          "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours at sky-island; not imputed.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "content/courses/robotics/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes at sky-island; cross-ledger survey exercises use synthetic teaching worksheets only.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption at sky-island; habitat atmosphere ledgers are owned by life-support.",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass at sky-island is not modeled and not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident caloric food consumption at sky-island; food supply and demand are modeled outside the training-center courseware repo.",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "training-center"
+}

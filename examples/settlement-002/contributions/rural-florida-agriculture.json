@@ -1,0 +1,659 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "7-site electrical utility bus, external makeup water supply, dietary caloric balance comparison, and synthetic-farm-water-handoff/2 reconciliation with habitat reservoirs."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised humanoid robot labor (humanoid-concept / pocket-pal) for dry-yard and enclosed indoor tote/rack handoff across active sites and storm-receipt auditing."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Pinned BUNKER-01 component manifest identity (BF-001..008, BW-004/005/008/009/016), yard earthworks concepts, planned equipment maintenance, and planned fabrication_bay_time for hydroponic/irrigation brackets (one-time construction energy kept separate at 0 kWh)."
+    },
+    {
+      "on_repo": "follow-me-drone-agent",
+      "reason": "Planned autonomous perimeter, roof PV, and screenhouse optical/telemetry inspection flights on applicable Earth sites (flight minutes remain not_assessed)."
+    },
+    {
+      "on_repo": "aerial-workload-study",
+      "reason": "Planned aerial survey workload scheduling and coverage-gap auditing for farm campus inspections."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Link-only plant-stage trait evidence cross-map (docs/plant-trait-evidence-linkage.md; evidence only, substitutes_for_environmental_control=false, no agronomic claim)."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-002 7-site farm contribution and opt-in caloric-band sensitivity table pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionAuthorized=false, physical_operation_authorized=false).",
+    "Sustainability remains not_assessed across all 7 modeled sites and all farm fixtures.",
+    "No agronomic, food-safety, yield, nutritional, nutrient-dosing, storm-certification, site-suitability, physical, construction, or habitation readiness claimed; synthetic/illustrative prototype only.",
+    "Site framing mismatch explicitly noted: rural-florida-agriculture fixtures model an elevated above-ground rural Florida campus (1.2 m raised floor, no below-grade rooms); above-ground solar PV and rainwater harvest are not credited as subsurface, underwater, orbital, or sky-island utility supply, and Moon/Mars/underwater/orbital/sky-island profiles omit site-specific gravity, vacuum/pressure-vessel, thermal-rejection, dust, and radiation physics.",
+    "Caloric food_kcal_per_day supply is emitted strictly as declared_assumption from illustrative USDA-FoodData-Central-style low/reference/high placeholder bands (examples/settlement-002/caloric-sensitivity.json) and is never derived or agronomically calibrated; specialty fresh crops alone do not satisfy full 24-resident staple caloric demand.",
+    "Four canonical resources (crew_hours_per_day, drone_flight_minutes_per_day, oxygen_kg_per_day, consumables_kg_per_day) remain not_assessed (null) across all 7 sites and are never imputed.",
+    "Integrated deep-space-ship remains deferred per examples/settlement-002/scenario.json (examples/spaceship-concept-boundary.json).",
+    "Plant trait evidence linkage (docs/plant-trait-evidence-linkage.md) is evidence-only with substitutes_for_environmental_control=false."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m floridafarm emit-settlement-002 --out examples/settlement-002/contribution.json --caloric-out examples/settlement-002/caloric-sensitivity.json",
+  "repo": "rural-florida-agriculture",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": "life-support",
+      "description": "Controlled-environment specialty crop production across crewed sites (6 crops / 19948 kg/yr = 12263.293151 kcal/day reference on earth-subsurface; 5 enclosed indoor crops = 11417.293151 kcal/day on moon/mars-subsurface; 0.25x-0.5x compact modules on limited-envelope sites; 0 kcal/day on uncrewed satellite-platform) using illustrative examples/settlement-002/caloric-sensitivity.json placeholder bands; no agronomic, nutritional, or food-safety claim is made.",
+      "direction": "provides",
+      "service_id": "food_supply",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Requires 811.933333 kWh/day gross electricity and 167.85 L/day net external makeup water on earth-subsurface, 785.6 kWh/day and 167.85 L/day enclosed indoor on moon/mars-subsurface, scaled 0.25x-0.5x loads on limited-envelope sites, and 0 on uncrewed satellite-platform (reconcilable via synthetic-farm-water-handoff/2).",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "robotics-bay",
+      "description": "Requires 0.5 h/day mean supervised humanoid-concept labor on applicable Earth/Moon/Mars subsurface sites (config/machinery-schedule-example.json; 1.5 h in single-day config/yard-schedule-example.json), scaled 0.125-0.25 h/day on limited-envelope compact modules, and 0 h/day on uncrewed satellite-platform.",
+      "direction": "needs",
+      "service_id": "robot_labor",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "drone-ops",
+      "description": "Planned autonomous perimeter, roof solar array, and citrus screenhouse optical/telemetry inspection support on applicable surface/subsurface-coupled Earth deployments; flight minutes remain not_assessed across all 7 sites.",
+      "direction": "needs",
+      "service_id": "aerial_inspection",
+      "status": "planned"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Coordinates tracked-concept and wheeled-concept dry-yard staging tasks referencing pinned BUNKER-01 manifest assets (BF-001, BF-002, BF-003, BF-006) and work-package identities (BW-004, BW-005, BW-008, BW-009, BW-016) for earth-subsurface site staging; one-time construction energy stays separate (0 kWh added) and BG-001..015 remain UNRESOLVED.",
+      "direction": "needs",
+      "service_id": "excavation_and_earthworks",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Planned mechanical, hydraulic, and electrical maintenance and spares support for pump skids, dehumidification, LED fixtures, packhouse refrigeration, and yard machinery across active growing sites; failure rates and spare masses are not modeled here.",
+      "direction": "needs",
+      "service_id": "equipment_maintenance",
+      "status": "planned"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Planned workshop fabrication bay time for hydroponic rack brackets, irrigation manifold fittings, NFT tray mounts, and enclosure brackets supporting multi-site grow-zone adaptations; bay hours are not yet modeled in farm fixtures.",
+      "direction": "needs",
+      "service_id": "fabrication_bay_time",
+      "status": "planned"
+    },
+    {
+      "counterpart_zone": "gene-editing-evidence",
+      "description": "Link-only cross-map (docs/plant-trait-evidence-linkage.md) to sibling base-editing-evidence plant-stage records (plant-cbe-2017, plant-cbe-offtargets-2019, rice-seedcoat-cbe-2021); evidence only with substitutes_for_environmental_control=false and no sequence/guide/dose.",
+      "direction": "needs",
+      "service_id": "crop_trait_evidence",
+      "status": "evidence_only"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Applicable full rural-Florida pilot farm rollup (620 m2 campus including indoor grow zones, packhouse, and citrus screenhouse; 811.933333 kWh/day gross electricity, 167.85 L/day net external water, 0.5 h/day humanoid robot labor) plus declared_assumption caloric reference band across all 6 crops. Site framing mismatch remains explicit: fixtures model an elevated above-ground campus (1.2 m raised floor, no below-grade rooms), so above-ground solar PV and rainwater harvest are not credited as subsurface utility supply.",
+      "resources": [
+        {
+          "basis": "Daily gross farm electrical demand from config/florida-elevated-humid-storm.json and 3-day config/machinery-schedule-example.json: 784.6 kWh/day indoor requested loads (critical + noncritical) + 27.333333 kWh/day mean recurring machinery dispatch (82 kWh / 3 days; one-time construction energy added = 0 kWh). Above-ground Florida PV (444 kWh/day) is not credited as earth-subsurface utility supply, and the overlapping single-day config/yard-schedule-example.json rehearsal (19 kWh/day) is retained as a cross-check only.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json",
+          "status": "derived",
+          "value": 811.933333
+        },
+        {
+          "basis": "Daily net external water demand from config/florida-elevated-humid-storm.json averaged across 3-day config/machinery-schedule-example.json: 576 L/day gross withdrawal minus 408.15 L/day internal power-coupled recovery = 167.85 L/day (150 L/day scheduled makeup, 14.516667 L/day mean storm shortfall). Above-ground Florida rainwater harvest is not credited as earth-subsurface utility supply.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json",
+          "status": "derived",
+          "value": 167.85
+        },
+        {
+          "basis": "Campus ground floor footprint from config/scenario.json via floridafarm.model: indoor grow-zone footprint (240 m2) + packhouse (80 m2) + citrus screenhouse (300 m2) = 620 m2 (supporting 960 m2 stacked indoor canopy; config/florida-elevated-humid-storm.json models 180 m2 lit crop area).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "config/scenario.json",
+          "status": "derived",
+          "value": 620.0
+        },
+        {
+          "basis": "config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Mean daily role_class='humanoid-concept' scheduled task duration from 3-day config/machinery-schedule-example.json (90 min / 3 days = 0.5 h/day; single-day dry-yard rehearsal config/yard-schedule-example.json schedules 1.5 h on an active tote-handoff day). Tracked/wheeled OCE machinery hours stay separate.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; config/yard-schedule-example.json",
+          "status": "derived",
+          "value": 0.5
+        },
+        {
+          "basis": "rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/resilience-and-automation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Opt-in reference caloric band across all 6 crops in config/scenario.json (19948 kg/yr = 54.652055 kg/day fresh mass; 48.083836 kg/day edible placeholder): reference 12263.293151 kcal/day (sensitivity band 10236.854795 low to 15152.860274 high kcal/day; USDA-FoodData-Central-style placeholder ranges in examples/settlement-002/caloric-sensitivity.json, never derived or agronomically calibrated).",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "config/scenario.json; examples/settlement-002/caloric-sensitivity.json",
+          "status": "declared_assumption",
+          "value": 12263.293151
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Limited-envelope compact 2-zone indoor hydroponics module (0.5x of the 240 m2 4-zone indoor grow area = 120 m2; excludes separate 80 m2 packhouse and 300 m2 outdoor screenhouse) sized as a declared_assumption for a 1.0 g pressurized subsea hull with interruptible surface-umbilical utilities. Hull pressure rating, seawater heat rejection, and umbilical blackout controls are not modeled here.",
+      "resources": [
+        {
+          "basis": "Compact indoor hydroponics module electrical demand for earth-underwater: linear 2/4 indoor grow zones (0.5x) scaling of the enclosed indoor + humanoid baseline (785.6 kWh/day = 784.6 indoor + 1 humanoid) = 392.8 kWh/day; excludes outdoor dry-yard machinery and above-ground PV.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 392.8
+        },
+        {
+          "basis": "Compact indoor hydroponics module net external water demand for earth-underwater: linear 2/4 indoor grow zones (0.5x) scaling of the indoor net external demand (167.85 L/day from config/florida-elevated-humid-storm.json averaged over 3-day config/machinery-schedule-example.json) = 83.925 L/day.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 83.925
+        },
+        {
+          "basis": "Compact indoor hydroponics module floor area for earth-underwater: 2/4 indoor grow zones (0.5x) of the 240 m2 indoor grow-zone footprint in config/scenario.json = 120 m2 (excludes separate 80 m2 packhouse and 300 m2 outdoor citrus screenhouse).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "config/scenario.json",
+          "status": "declared_assumption",
+          "value": 120.0
+        },
+        {
+          "basis": "config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Compact indoor hydroponics module robot tending demand for earth-underwater: linear 2/4 indoor grow zones (0.5x) scaling of the 0.5 h/day supervised humanoid-concept baseline from config/machinery-schedule-example.json = 0.25 h/day.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.25
+        },
+        {
+          "basis": "rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/resilience-and-automation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Compact indoor hydroponics module supplemental fresh-produce caloric supply for earth-underwater: 2/4 indoor grow zones (0.5x) scaling of the 5 enclosed indoor crops (26.093151 kg/day fresh mass) under examples/settlement-002/caloric-sensitivity.json reference band = 5708.646575 kcal/day (sensitivity band 4740.427397 low to 7099.430137 high kcal/day; declared_assumption placeholder only, never derived or calibrated).",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "config/scenario.json; examples/settlement-002/caloric-sensitivity.json",
+          "status": "declared_assumption",
+          "value": 5708.646575
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Applicable pressurized enclosed indoor grow-zone + packhouse adaptation (320 m2 controlled footprint excluding the 300 m2 above-ground citrus screenhouse and excluding outdoor dry-yard heavy machinery). Indoor electricity, water, and humanoid tending are grounded in the enclosed Florida humid-storm and machinery fixtures as a pressurized subsurface proxy, paired with the 5-crop indoor declared_assumption caloric band; Martian 0.38 g gravity, thin-CO2 thermal rejection, dust/perchlorate isolation, and pressure-vessel sizing are not modeled here.",
+      "resources": [
+        {
+          "basis": "Enclosed indoor farm + humanoid electrical demand grounded in config/florida-elevated-humid-storm.json and 3-day config/machinery-schedule-example.json: 784.6 kWh/day indoor requested loads (lighting, dehumidification, pump skid, controls, packhouse cold room, airflow) + 1 kWh/day indoor humanoid-concept charging = 785.6 kWh/day, excluding 26.333333 kWh/day of above-ground Florida dry-yard tracked/wheeled/human tasks. Subsurface adaptation note: Martian 0.38 g gravity, thin-CO2 thermal rejection, and dust/perchlorate isolation are not modeled here; above-ground PV is not credited.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json; config/scenario.json",
+          "status": "derived",
+          "value": 785.6
+        },
+        {
+          "basis": "Enclosed indoor net external makeup water demand from config/florida-elevated-humid-storm.json averaged across 3-day config/machinery-schedule-example.json: 576 L/day withdrawal minus 408.15 L/day internal power-coupled recovery = 167.85 L/day. Subsurface adaptation note: extra closed-loop condensate recovery beyond the Florida humid-storm fixture is not assumed without a site-specific water-recovery model.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json",
+          "status": "derived",
+          "value": 167.85
+        },
+        {
+          "basis": "Enclosed controlled-environment floor footprint from config/scenario.json via floridafarm.model: indoor grow-zone footprint (240 m2) + packhouse (80 m2) = 320 m2, excluding the 300 m2 above-ground outdoor citrus screenhouse (incompatible with pressurized_thin_co2_external). Supports 960 m2 stacked indoor canopy.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "config/scenario.json",
+          "status": "derived",
+          "value": 320.0
+        },
+        {
+          "basis": "config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Mean daily role_class='humanoid-concept' scheduled tote/rack handling duration from 3-day config/machinery-schedule-example.json (90 min / 3 days = 0.5 h/day; single-day rehearsal config/yard-schedule-example.json schedules 1.5 h on an active day). Outdoor tracked/wheeled earthmoving machinery stays separate in fabrication-yard.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; config/yard-schedule-example.json",
+          "status": "derived",
+          "value": 0.5
+        },
+        {
+          "basis": "rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/resilience-and-automation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Opt-in reference caloric band across the 5 enclosed indoor crops in config/scenario.json (excluding outdoor screenhouse citrus; 19048 kg/yr = 52.186301 kg/day fresh mass; 46.283836 kg/day edible placeholder): reference 11417.293151 kcal/day (sensitivity band 9480.854795 low to 14198.860274 high kcal/day; USDA-FoodData-Central-style placeholder ranges in examples/settlement-002/caloric-sensitivity.json, never derived or agronomically calibrated).",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "config/scenario.json; examples/settlement-002/caloric-sensitivity.json",
+          "status": "declared_assumption",
+          "value": 11417.293151
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "applicable",
+      "applicability_note": "Applicable pressurized enclosed indoor grow-zone + packhouse adaptation (320 m2 controlled footprint excluding the 300 m2 above-ground citrus screenhouse and excluding outdoor dry-yard heavy machinery). Indoor electricity, water, and humanoid tending are grounded in the enclosed Florida humid-storm and machinery fixtures as a pressurized subsurface proxy, paired with the 5-crop indoor declared_assumption caloric band; lunar 0.165 g gravity, vacuum thermal rejection, regolith shielding, and pressure-vessel structural sizing are not modeled here.",
+      "resources": [
+        {
+          "basis": "Enclosed indoor farm + humanoid electrical demand grounded in config/florida-elevated-humid-storm.json and 3-day config/machinery-schedule-example.json: 784.6 kWh/day indoor requested loads (lighting, dehumidification, pump skid, controls, packhouse cold room, airflow) + 1 kWh/day indoor humanoid-concept charging = 785.6 kWh/day, excluding 26.333333 kWh/day of above-ground Florida dry-yard tracked/wheeled/human tasks. Subsurface adaptation note: lunar 0.165 g gravity, vacuum thermal rejection, and regolith shielding are not modeled here; above-ground PV is not credited.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json; config/scenario.json",
+          "status": "derived",
+          "value": 785.6
+        },
+        {
+          "basis": "Enclosed indoor net external makeup water demand from config/florida-elevated-humid-storm.json averaged across 3-day config/machinery-schedule-example.json: 576 L/day withdrawal minus 408.15 L/day internal power-coupled recovery = 167.85 L/day. Subsurface adaptation note: extra closed-loop condensate recovery beyond the Florida humid-storm fixture is not assumed without a site-specific water-recovery model.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json",
+          "status": "derived",
+          "value": 167.85
+        },
+        {
+          "basis": "Enclosed controlled-environment floor footprint from config/scenario.json via floridafarm.model: indoor grow-zone footprint (240 m2) + packhouse (80 m2) = 320 m2, excluding the 300 m2 above-ground outdoor citrus screenhouse (incompatible with pressurized_vacuum_external). Supports 960 m2 stacked indoor canopy.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "config/scenario.json",
+          "status": "derived",
+          "value": 320.0
+        },
+        {
+          "basis": "config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Mean daily role_class='humanoid-concept' scheduled tote/rack handling duration from 3-day config/machinery-schedule-example.json (90 min / 3 days = 0.5 h/day; single-day rehearsal config/yard-schedule-example.json schedules 1.5 h on an active day). Outdoor tracked/wheeled earthmoving machinery stays separate in fabrication-yard.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; config/yard-schedule-example.json",
+          "status": "derived",
+          "value": 0.5
+        },
+        {
+          "basis": "rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/resilience-and-automation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Opt-in reference caloric band across the 5 enclosed indoor crops in config/scenario.json (excluding outdoor screenhouse citrus; 19048 kg/yr = 52.186301 kg/day fresh mass; 46.283836 kg/day edible placeholder): reference 11417.293151 kcal/day (sensitivity band 9480.854795 low to 14198.860274 high kcal/day; USDA-FoodData-Central-style placeholder ranges in examples/settlement-002/caloric-sensitivity.json, never derived or agronomically calibrated).",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "config/scenario.json; examples/settlement-002/caloric-sensitivity.json",
+          "status": "declared_assumption",
+          "value": 11417.293151
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Limited-envelope compact 1-zone supplemental fresh-produce hydroponics rack bay (0.25x of the 240 m2 4-zone indoor grow area = 60 m2; excludes separate packhouse and outdoor screenhouse) sized as a declared_assumption under 0.0 g microgravity and orbital launch-mass/volume constraints. Microgravity root-zone fluid containment and spacecraft cabin condensate loops are not modeled in the terrestrial 1.0 g fixtures.",
+      "resources": [
+        {
+          "basis": "Compact indoor hydroponics module electrical demand for orbital-station: linear 1/4 indoor grow zones (0.25x) scaling of the enclosed indoor + humanoid baseline (785.6 kWh/day = 784.6 indoor + 1 humanoid) = 196.4 kWh/day; excludes outdoor dry-yard machinery and above-ground PV.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 196.4
+        },
+        {
+          "basis": "Compact indoor hydroponics module net external water demand for orbital-station: linear 1/4 indoor grow zones (0.25x) scaling of the indoor net external demand (167.85 L/day from config/florida-elevated-humid-storm.json averaged over 3-day config/machinery-schedule-example.json) = 41.9625 L/day.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 41.9625
+        },
+        {
+          "basis": "Compact indoor hydroponics module floor area for orbital-station: 1/4 indoor grow zones (0.25x) of the 240 m2 indoor grow-zone footprint in config/scenario.json = 60 m2 (excludes separate 80 m2 packhouse and 300 m2 outdoor citrus screenhouse).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "config/scenario.json",
+          "status": "declared_assumption",
+          "value": 60.0
+        },
+        {
+          "basis": "config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Compact indoor hydroponics module robot tending demand for orbital-station: linear 1/4 indoor grow zones (0.25x) scaling of the 0.5 h/day supervised humanoid-concept baseline from config/machinery-schedule-example.json = 0.125 h/day.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.125
+        },
+        {
+          "basis": "rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/resilience-and-automation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Compact indoor hydroponics module supplemental fresh-produce caloric supply for orbital-station: 1/4 indoor grow zones (0.25x) scaling of the 5 enclosed indoor crops (13.046575 kg/day fresh mass) under examples/settlement-002/caloric-sensitivity.json reference band = 2854.323288 kcal/day (sensitivity band 2370.213699 low to 3549.715068 high kcal/day; declared_assumption placeholder only, never derived or calibrated).",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "config/scenario.json; examples/settlement-002/caloric-sensitivity.json",
+          "status": "declared_assumption",
+          "value": 2854.323288
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "not_applicable",
+      "applicability_note": "Not applicable: uncrewed or periodically tended microgravity satellite platform hosts no food-production farm module. Active farm power, water, floor area, robot tending, and caloric food supply are declared as 0.0 (declared_assumption), while unmodeled crew, drone, O2, and consumables ledgers remain not_assessed (null).",
+      "resources": [
+        {
+          "basis": "No controlled-environment farm module is deployed on the uncrewed or periodically tended satellite platform; farm electrical demand is 0 kWh/day.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        },
+        {
+          "basis": "No controlled-environment farm module is deployed on the uncrewed or periodically tended satellite platform; farm water demand is 0 L/day.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        },
+        {
+          "basis": "No controlled-environment farm module is deployed on the uncrewed or periodically tended satellite platform; farm floor area demand is 0 m2.",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        },
+        {
+          "basis": "No farm module is deployed on satellite-platform, and config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No controlled-environment farm module is deployed on the uncrewed or periodically tended satellite platform; farm robot tending demand is 0 h/day.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "examples/settlement-002/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        },
+        {
+          "basis": "No farm module is deployed on satellite-platform, and rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/resilience-and-automation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No farm module is deployed on satellite-platform, and rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No farm module is deployed on satellite-platform, and chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "No controlled-environment farm module is deployed on the uncrewed or periodically tended satellite platform; farm caloric food supply is 0 kcal/day (consistent with 0 resident dietary demand).",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "examples/settlement-002/scenario.json; examples/settlement-002/caloric-sensitivity.json",
+          "status": "declared_assumption",
+          "value": 0.0
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Limited-envelope compact 1-zone enclosed hydroponics bay (0.25x of the 240 m2 4-zone indoor grow area = 60 m2; excludes separate packhouse and outdoor screenhouse) sized conservatively as a declared_assumption for a 1.0 g high-altitude platform with structural mass limits and intermittent wind/condensation utilities. Altitude pressure, aerodynamic loads, and condensation harvesting physics are not modeled here.",
+      "resources": [
+        {
+          "basis": "Compact indoor hydroponics module electrical demand for sky-island: linear 1/4 indoor grow zones (0.25x) scaling of the enclosed indoor + humanoid baseline (785.6 kWh/day = 784.6 indoor + 1 humanoid) = 196.4 kWh/day; excludes outdoor dry-yard machinery and above-ground PV.",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 196.4
+        },
+        {
+          "basis": "Compact indoor hydroponics module net external water demand for sky-island: linear 1/4 indoor grow zones (0.25x) scaling of the indoor net external demand (167.85 L/day from config/florida-elevated-humid-storm.json averaged over 3-day config/machinery-schedule-example.json) = 41.9625 L/day.",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 41.9625
+        },
+        {
+          "basis": "Compact indoor hydroponics module floor area for sky-island: 1/4 indoor grow zones (0.25x) of the 240 m2 indoor grow-zone footprint in config/scenario.json = 60 m2 (excludes separate 80 m2 packhouse and 300 m2 outdoor citrus screenhouse).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "config/scenario.json",
+          "status": "declared_assumption",
+          "value": 60.0
+        },
+        {
+          "basis": "config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Compact indoor hydroponics module robot tending demand for sky-island: linear 1/4 indoor grow zones (0.25x) scaling of the 0.5 h/day supervised humanoid-concept baseline from config/machinery-schedule-example.json = 0.125 h/day.",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "config/machinery-schedule-example.json; config/scenario.json",
+          "status": "declared_assumption",
+          "value": 0.125
+        },
+        {
+          "basis": "rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "docs/resilience-and-automation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+          "direction": "supply",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Compact indoor hydroponics module supplemental fresh-produce caloric supply for sky-island: 1/4 indoor grow zones (0.25x) scaling of the 5 enclosed indoor crops (13.046575 kg/day fresh mass) under examples/settlement-002/caloric-sensitivity.json reference band = 2854.323288 kcal/day (sensitivity band 2370.213699 low to 3549.715068 high kcal/day; declared_assumption placeholder only, never derived or calibrated).",
+          "direction": "supply",
+          "resource": "food_kcal_per_day",
+          "source_ref": "config/scenario.json; examples/settlement-002/caloric-sensitivity.json",
+          "status": "declared_assumption",
+          "value": 2854.323288
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "farm"
+}

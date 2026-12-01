@@ -17,13 +17,9 @@ import settlement_multisite as v2
 
 REPO_ROOT = Path(__file__).resolve().parent
 SCENARIO_PATH = REPO_ROOT / "examples" / "settlement-002" / "scenario.json"
-HABITAT_CONTRIB_PATH = (
-    REPO_ROOT
-    / "examples"
-    / "settlement-002"
-    / "contributions"
-    / "habitat-resource-sandbox.json"
-)
+CONTRIBUTIONS_DIR = REPO_ROOT / "examples" / "settlement-002" / "contributions"
+BALANCE_DIR = REPO_ROOT / "examples" / "settlement-002" / "balance"
+HABITAT_CONTRIB_PATH = CONTRIBUTIONS_DIR / "habitat-resource-sandbox.json"
 TEST_FIXTURES_DIR = REPO_ROOT / "examples" / "settlement-002" / "test-fixtures"
 
 PINNED_SCENARIO_V2_SHA256 = (
@@ -35,6 +31,84 @@ PINNED_HABITAT_V2_SHA256 = (
     "d35900e4fe968042f2ca6efd06676fd2b48c5eaee8fab1af08d1d7bf6c92c152"
 )
 PINNED_HABITAT_V2_BYTES = 33611
+
+PINNED_CONTRIBUTIONS_V2 = {
+    "aerial-workload-study": (
+        "4897a48c44a1628d604bf675bd65a240abd220a4dddd601334ced1e8346f1a53",
+        30857,
+    ),
+    "artificial-womb-models": (
+        "ca599c0b51f1be9db316274b100e9c0610dea3498519acfd41bed7e009f41996",
+        62419,
+    ),
+    "base-editing-evidence": (
+        "059ea4c3df819c49b8dea0ad4937d35e80b44f1fe910693afa0e291dc87e72a9",
+        37212,
+    ),
+    "bioprinting-workbench": (
+        "99ec404b70c1f9d4aaa83522f1fc1fab930e322ff9ce7e3559a2e97ec8bf8d57",
+        46459,
+    ),
+    "follow-me-drone-agent": (
+        "701d939feafaa274924011662c7e326d4c5cbb4087e60ecf91479fa973f87f65",
+        36330,
+    ),
+    "habitat-resource-sandbox": (
+        PINNED_HABITAT_V2_SHA256,
+        PINNED_HABITAT_V2_BYTES,
+    ),
+    "humanoid-robotics": (
+        "692db7ffabc3f8b3ebd01fa485d72b997a527f3aabf3c48f103105d66e888d45",
+        42422,
+    ),
+    "iris-color-without-contacts": (
+        "e7345fdce7a05b253054466976fcf54d5f97e452ec002ca9135699045fac0836",
+        37454,
+    ),
+    "open-construction-equipment": (
+        "0dced13845bb2ab6e3d73a5121e2389b63f18b218d29b7f632e909803867dbec",
+        44573,
+    ),
+    "organoid-oxygen-lab": (
+        "cd18801c08c619d31d43650f382bcbb0c4d9369ed43dde81d09e02a4075f85e1",
+        38177,
+    ),
+    "organoid-phenotyping": (
+        "4f1f20ac733e26b4502cd39f867454bafe621554ca848900582a1f6292d0b7ce",
+        38819,
+    ),
+    "regen-workbench": (
+        "3faf18434a4f4f99cb564e738e40a53df59b9b258ffab2e0f8400a87162f41bf",
+        38049,
+    ),
+    "rural-florida-agriculture": (
+        "7f71409d6db8920073b971e4c7e652752be8c549a8bb0a2af99762bd6bf13d08",
+        48515,
+    ),
+    "uniStemCourseSimulators": (
+        "b125d5c57b0f894b36237814be26483bff644e7755e4e29de0aeb0ccdb84ba8b",
+        37712,
+    ),
+}
+
+PINNED_BALANCE_V2_FILES = {
+    "multisite-balance.json": (
+        "4fe6768685526a8d5005e8c58a54e7e8ad267840a3a6e5f7844d7a89258eb736",
+        720262,
+    ),
+    "multisite-balance.md": (
+        "d37b887a7867fa9a225ddf4fc8703bbc2eee6e3c7fe64c5af28afa94b78854d4",
+        35362,
+    ),
+    "multisite-balance.csv": (
+        "69cc79ec72242a33ae59ce1be3ca4ec757ac9fb83f8facecf94d3d624debc133",
+        6556,
+    ),
+    "site-summary.csv": (
+        "69d83fcdc2fd104a902ecb43b885813c4e6a98acb0128f0215e8840536a3f9e5",
+        945,
+    ),
+}
 
 
 class SettlementMultisiteTests(unittest.TestCase):
@@ -187,6 +261,68 @@ class SettlementMultisiteTests(unittest.TestCase):
             )
             self.assertEqual(res.returncode, 2)
             self.assertIn("symlink", res.stderr)
+
+    def test_fourteen_repo_seven_site_contributions_and_balance_pinned(self) -> None:
+        files = sorted(CONTRIBUTIONS_DIR.glob("*.json"))
+        self.assertEqual(len(files), 14)
+        for repo, (exp_sha, exp_bytes) in sorted(PINNED_CONTRIBUTIONS_V2.items()):
+            path = CONTRIBUTIONS_DIR / f"{repo}.json"
+            raw = path.read_bytes()
+            self.assertEqual(len(raw), exp_bytes, repo)
+            self.assertEqual(v1.sha256_bytes(raw), exp_sha, repo)
+            obj, _ = v1.load_strict_json(path)
+            self.assertEqual(
+                v2.validate_contribution_v2(obj, self.scenario, self.scenario_sha),
+                [],
+                repo,
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "balance"
+            res = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    str(REPO_ROOT / "settlement_multisite.py"),
+                    "balance-multisite",
+                    str(SCENARIO_PATH),
+                    str(CONTRIBUTIONS_DIR),
+                    "--out",
+                    str(out),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            for fname, (exp_sha, exp_bytes) in sorted(PINNED_BALANCE_V2_FILES.items()):
+                committed = (BALANCE_DIR / fname).read_bytes()
+                rebuilt = (out / fname).read_bytes()
+                self.assertEqual(rebuilt, committed, f"{fname} diverged from committed bytes")
+                self.assertEqual(len(committed), exp_bytes, fname)
+                self.assertEqual(v1.sha256_bytes(committed), exp_sha, fname)
+
+        report = json.loads((BALANCE_DIR / "multisite-balance.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["contribution_count"], 14)
+        self.assertEqual(report["site_count"], 7)
+        self.assertEqual(report["zones_without_contribution"], [])
+        self.assertEqual(report["repos_without_contribution"], [])
+        self.assertEqual(report["sustainability"], "not_assessed")
+        self.assertEqual(report["services"]["unmet_needs"], [])
+        self.assertEqual(report["services"]["unused_provides"], [])
+        self.assertEqual(
+            report["participation"]["evidence_or_dimensionless_only"],
+            [
+                "artificial-womb-models",
+                "base-editing-evidence",
+                "iris-color-without-contacts",
+            ],
+        )
+        self.assertEqual(len(report["participation"]["operational"]), 11)
+        # Mars oxygen flips to deficit while Earth and Moon stay in surplus
+        self.assertGreater(report["sites"]["earth-subsurface"]["resources"]["oxygen_kg_per_day"]["net"], 0)
+        self.assertGreater(report["sites"]["moon-subsurface"]["resources"]["oxygen_kg_per_day"]["net"], 0)
+        self.assertLess(report["sites"]["mars-subsurface"]["resources"]["oxygen_kg_per_day"]["net"], 0)
 
 
 if __name__ == "__main__":
