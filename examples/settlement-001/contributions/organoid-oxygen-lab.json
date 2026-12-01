@@ -1,0 +1,153 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Hosts the canonical settlement-001 scenario contract and life-support electricity, water, and atmosphere oxygen ledgers."
+    },
+    {
+      "on_repo": "bioprinting-workbench",
+      "reason": "Provides the vendored slab synthetic-oxygen-profile/1 fixture (examples/bioprint-handoff/bioprint-slab-handoff.json) for illustrative cross-geometry comparison."
+    },
+    {
+      "on_repo": "organoid-phenotyping",
+      "reason": "Provides organoid-size-interval-handoff/1 equivalent-radius intervals consumed by size-sensitivity-from-phenotyping and size-sensitivity-sweep."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Coordinates Research Desk cross-study evidence indexing, SHA-256 verification, and explicit availability-status tracking."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-001 scenario, batch oxygen-uptake parameters, and incubator utility assumptions pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true).",
+    "Sustainability remains not_assessed across all modeled sites.",
+    "No biological, organoid-viability, hypoxia, potency, or clinical readiness claimed; all kinetic parameters are illustrative and uncalibrated.",
+    "No universal incubator %O2-to-dissolved-mol/m^3 conversion, no flow-to-oxygen mapping, and no pump specification are assumed or produced."
+  ],
+  "generated_by": "oxygenlab emit-settlement --scenario examples/settlement-001/scenario.json --handoff examples/oxygen-handoff/handoff.json --perfusion-context examples/perfusion-context/fixture.json --out examples/settlement-001/contribution.json",
+  "repo": "organoid-oxygen-lab",
+  "resources": [
+    {
+      "basis": "Declared synthetic bio-lab bench assumption: 2 benchtop incubators at 0.2 kW continuous (9.6 kWh/day) plus perfusion bench instrumentation at 0.05 kW over 8 runs/day x 3600 s/run (8 h/day -> 0.4 kWh/day) = 10 kWh/day. Perfusion-context fixture supplies run-duration documentation context only; not a pump specification or measured facility draw.",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "examples/perfusion-context/fixture.json",
+      "status": "declared_assumption",
+      "value": 10.0
+    },
+    {
+      "basis": "Declared synthetic bio-lab bench assumption: 2 incubators x 0.5 L/day humidification and aqueous media prep (1 L/day) plus volumetric liquid accounting for 8 channels x 8 runs/day x 3600 s at declared median bound 10 uL/min (0.0384 L/day) = 1.0384 L/day. Pure liquid-volume bookkeeping only; no flow-to-oxygen conversion or pump specification is implied.",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "examples/perfusion-context/fixture.json",
+      "status": "declared_assumption",
+      "value": 1.0384
+    },
+    {
+      "basis": "organoid-oxygen-lab models microscopic sphere radii (radius_um) only and contains no laboratory architectural floor-area fixture; not imputed.",
+      "direction": "demand",
+      "resource": "floor_area_m2",
+      "source_ref": "docs/MODEL_CARD.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "organoid-oxygen-lab does not model bench staffing, plate-handling, or microscopy crew hours; not imputed.",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "docs/MODEL_CARD.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "organoid-oxygen-lab does not model robotic liquid-handling or articulated lab-automation hours; not imputed.",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "docs/MODEL_CARD.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "organoid-oxygen-lab models spherical oxygen diffusion only and has no aerial drone flight operations; not imputed.",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "docs/MODEL_CARD.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Derived synthetic organoid batch O2 stoichiometry from examples/oxygen-handoff/handoff.json (sphere R=300 um, michaelis-menten, Vmax=0.02 mol/(m^3*s), Km=0.01 mol/m^3; per-organoid uptake=1.906504e-12 mol/s, effectiveness=0.8429 vs well-mixed upper bound). Scaled across 2 incubators x 10 plates x 96 wells x 1 organoid/well = 1920 organoids (0.2171 mL tissue) using 86400 s/day and M_O2=0.0319988 kg/mol -> 0.00001012 kg/day (10.12 mg/day). Illustrative stoichiometry check only; excludes incubator headspace purge gas, assumes no universal %O2-to-dissolved-mol/m^3 conversion, and is never wet-lab calibration.",
+      "direction": "demand",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "examples/oxygen-handoff/handoff.json",
+      "status": "derived",
+      "value": 1.012e-05
+    },
+    {
+      "basis": "organoid-oxygen-lab models dissolved-oxygen stoichiometry only and tracks no plasticware, dry media powder, reagent, or filter masses; not imputed.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "docs/MODEL_CARD.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "organoid-oxygen-lab models synthetic organoid oxygen transport only and neither produces nor consumes human dietary calories; not imputed.",
+      "direction": "demand",
+      "resource": "food_kcal_per_day",
+      "source_ref": "docs/MODEL_CARD.md",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Provides steady and transient spherical diffusion-reaction oxygen transport models, deterministic synthetic-oxygen-profile/1 handoffs, cross-geometry slab comparisons, and illustrative batch oxygen-uptake stoichiometry calculations.",
+      "direction": "provides",
+      "service_id": "oxygen_transport_modeling",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Needs settlement atmosphere oxygen replenishment to balance derived synthetic organoid batch O2 uptake (excludes unmodeled headspace purge gas).",
+      "direction": "needs",
+      "service_id": "air_revitalization",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Needs electrical bus power and aqueous lab water for declared synthetic incubator heating/control, humidification, and perfusion liquid-volume assumptions.",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Consumes bioprinting-workbench slab/Krogh synthetic-oxygen-profile/1 handoffs for illustrative normalized cross-geometry comparisons (not physical equivalence).",
+      "direction": "needs",
+      "service_id": "tissue_model_research",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Consumes organoid-phenotyping organoid-size-interval-handoff/1 radius intervals for illustrative uncalibrated size-sensitivity evaluations and sweeps.",
+      "direction": "needs",
+      "service_id": "organoid_phenotype_readout",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Relies on regen-workbench reproducible evidence cataloging, SHA-256 verification, and non-claim provenance tracking across bio-lab artifacts.",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "evidence_only"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "bio-lab"
+}

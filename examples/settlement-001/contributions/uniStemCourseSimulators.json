@@ -1,0 +1,149 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-001 scenario contract, balance validator, and link-only life-support utility context for closed-loop habitat courses."
+    },
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Link-only agronomic and farm dispatch/recovery reference context for agriculture-construction-habitats."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Link-only construction-gate (BG-001..015) and earthworks energy context for agriculture-construction-habitats."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Link-only humanoid shared-workspace and robotics operations context for robotics and agriculture-construction-habitats."
+    },
+    {
+      "on_repo": "follow-me-drone-agent",
+      "reason": "Link-only aerial inspection context for cross-ledger reconciliation lessons."
+    },
+    {
+      "on_repo": "aerial-workload-study",
+      "reason": "Link-only aerial survey workload and coverage-gap review context for cross-ledger reconciliation lessons."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Link-only plant base-editing evidence appraisal context for agriculture-construction-habitats."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Planned evidence-desk provenance and availability-status alignment for medical-research courses."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-001 curriculum mapping and workstation energy assumptions pending.",
+    "All 33 course packages remain partial, unreviewed, and formative-only; no academic credit, accreditation, university equivalency, course completion, or operational competency is claimed.",
+    "All 33 unmeasured course.json manifests declare workload.estimated_total_hours = null; synthetic crew_hours_per_day uses an explicitly declared planning allowance (1 h/lesson) rather than measured learner hours.",
+    "BG-001..015 remain UNRESOLVED (human authority required; no fabrication or construction authorization).",
+    "Sustainability remains not_assessed across all modeled sites and courses.",
+    "No physical, habitation, life-support, clinical, biological, agronomic, or construction readiness claimed; AI-assisted synthetic hobby/learning prototype only."
+  ],
+  "generated_by": "python3 tools/settlement_contribution.py emit --out examples/settlement-001/contribution.json",
+  "repo": "uniStemCourseSimulators",
+  "resources": [
+    {
+      "basis": "Declared synthetic training-center workstation and local CourseLab reader electrical load: 24.6 crew-hours/day * 0.15 kW/active learner-hour (150 W average workstation, display, and local reader server share) = 3.69 kWh/day across the 30-day horizon; facility HVAC and ambient lighting are excluded and not imputed.",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "tools/settlement_contribution.py; content/courses/*/course.json",
+      "status": "declared_assumption",
+      "value": 3.69
+    },
+    {
+      "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand is not modeled and not imputed.",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing; not imputed.",
+      "direction": "demand",
+      "resource": "floor_area_m2",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Daily synthetic resident training demand across 33 partial courses (738 authored lessons read directly from content/courses/*/course.json, partitioned across all 10 settlement-001 zones with zero double-counting). Because 33/33 course manifests declare workload.estimated_total_hours = null (unmeasured; 0 measured), a declared synthetic planning allowance of 1 h/lesson for 1 cohort pass across the 30-day horizon gives 738 h / 30 d = 24.6 crew-hours/day (1.025 h/resident/day for 24 residents). Not measured workload, semester credit, or competency evidence.",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "content/courses/*/course.json; tools/settlement_contribution.py",
+      "status": "declared_assumption",
+      "value": 24.6
+    },
+    {
+      "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours; not imputed.",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "content/courses/robotics/course.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes; cross-ledger survey exercises use synthetic teaching worksheets only.",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption; habitat atmosphere ledgers are owned by life-support.",
+      "direction": "demand",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass is not modeled and not imputed.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "uniStemCourseSimulators does not model resident caloric food consumption; food supply and demand are modeled outside the training-center courseware repository.",
+      "direction": "demand",
+      "resource": "food_kcal_per_day",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": null,
+      "description": "Provides 33 partial, unreviewed, formative-only interactive STEM, habitat, agriculture, construction, bioengineering, and robotics courses (738 authored lessons mapped across all 10 settlement-001 zones), local study calculators, and virtual bench-practice protocols. No academic credit, accreditation, university equivalency, course completion, or operational competency is claimed.",
+      "direction": "provides",
+      "service_id": "crew_training",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Requires shared electrical bus supply (3.69 kWh/day declared synthetic workstation and local reader assumption) from life-support.",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Planned link-only evidence-desk provenance coordination for reproducible cross-study citations and availability-status alignment in bioengineering and regenerative-biology courses.",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "planned"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "training-center"
+}

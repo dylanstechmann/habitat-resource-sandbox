@@ -1,0 +1,180 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-001 scenario contract, shared-bus electrical supply context, and curated synthetic habitat life-support Desk cards."
+    },
+    {
+      "on_repo": "bioprinting-workbench",
+      "reason": "Pinned inert bioprinting custody receipts, custody chains, and research-exchange boundary artifacts verified by tools/bioprint_exchange.py and tools/cross_project_receipts.py."
+    },
+    {
+      "on_repo": "organoid-oxygen-lab",
+      "reason": "Pinned spherical oxygen-transport mesh-convergence and phenotyping size-sensitivity receipts verified by tools/cross_project_receipts.py."
+    },
+    {
+      "on_repo": "organoid-phenotyping",
+      "reason": "Pinned synthetic organoid size-interval handoff and annotation import workflows (tools/import_organoid_phenotyping.py)."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Pinned denominator-coverage domain rollup (editing-independent-unit-coverage) and plant-agriculture boundary rollup (plant-agriculture-boundary)."
+    },
+    {
+      "on_repo": "iris-color-without-contacts",
+      "reason": "Pinned non-clinical paired-washout desk receipts and within-scenario coverage audits verified by tools/cross_project_receipts.py."
+    },
+    {
+      "on_repo": "artificial-womb-models",
+      "reason": "Pinned dimensionless support-interface consumer summary and receipt curated in Research Desk card habitat-support-interface."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-001 Research Desk workload assumptions and coverage mapping pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true).",
+    "Sustainability remains not_assessed across all modeled settlement sites and Research Desk artifacts.",
+    "Research Desk byte verification and artifact availability do not establish scientific_review (always unrecorded_in_catalog / not_established_by_this_tool) or confirmatory claims.",
+    "No clinical, therapeutic, regenerative, anti-aging, agronomic, biological, or physical actuation readiness is claimed; synthetic/illustrative personal hobby and learning prototype only.",
+    "Settlement bio/medical evidence streams pending explicit human-reviewed curation into tools/data/research-progress.json: tissue_model_research, oxygen_transport_modeling, organoid_phenotype_readout, ocular_pharmacology_evidence."
+  ],
+  "generated_by": "python3 -B tools/settlement_contribution.py emit --out examples/settlement-001/contribution.json",
+  "repo": "regen-workbench",
+  "resources": [
+    {
+      "basis": "Declared synthetic CPU-only workstation and local Research Desk service load parameterized by live catalog review workload (0.84 crew-hours/day * 0.25 kW active workstation = 0.21 kWh/day) plus continuous lightweight local Desk server baseline (0.05 kW * 24 h/day = 1.2 kWh/day) = 1.41 kWh/day; excludes GPU folding.",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "tools/data/research-progress.json",
+      "status": "declared_assumption",
+      "value": 1.41
+    },
+    {
+      "basis": "regen-workbench is a software Research Desk and Docker/MCP sidecar; it models no wet-lab or domestic water consumption and does not impute water demand.",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "AGENTS.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "regen-workbench does not model physical workstation or lab floor area; habitat space allocation belongs to life-support and construction-yard models and is not imputed.",
+      "direction": "demand",
+      "resource": "floor_area_m2",
+      "source_ref": "AGENTS.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Declared synthetic Research Desk curation and verification workload parameterized by the live catalog (29 curated entries, 52 pinned artifacts; 29/29 available and 29/29 bytes_verified, scientific_review unrecorded) over the 30-day settlement-001 review cycle: (29 cards * 0.6 h/card + 52 artifacts * 0.15 h/artifact) / 30 days = (17.4 + 7.8) / 30 = 0.84 crew-hours/day.",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "tools/data/research-progress.json",
+      "status": "declared_assumption",
+      "value": 0.84
+    },
+    {
+      "basis": "regen-workbench excludes wet-lab robots and physical actuation (see README.md and inert cross-portfolio custody receipts); robot labor hours are not assessed or imputed.",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "regen-workbench verifies aerial audit receipts read-only and does not schedule or model drone flight minutes; aerial operations belong to drone-ops.",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "studies/cross-portfolio-wave4-2026-11-29/SUMMARY.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "regen-workbench curates synthetic habitat atmosphere audits read-only and does not model zone-specific metabolic or wet-lab oxygen demand; not imputed.",
+      "direction": "demand",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "studies/habitat-occupancy-2026-11-27/atmosphere-30-cycles.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "regen-workbench tracks software artifacts and SHA-256 provenance pins only, without physical reagents, labware, or consumable masses; not imputed.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "AGENTS.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "regen-workbench models no crew dietary calories or agricultural yield; food production and caloric demand are outside Research Desk scope and not imputed.",
+      "direction": "demand",
+      "resource": "food_kcal_per_day",
+      "source_ref": "studies/plant-agriculture-boundary-2026-12-01/plant-agriculture-rollup.json",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": null,
+      "description": "Cross-study reproducible Research Desk catalog (29/29 available and 29/29 bytes_verified cards, 52/52 pinned artifacts; scientific_review unrecorded), offline SHA-256 receipt and dossier verification, and settlement bio/medical evidence-stream coverage tracking (2/6 indexed and verified, 4 pending Desk curation).",
+      "direction": "provides",
+      "service_id": "evidence_desk",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Requires pinned inert bioprinting slab/custody receipts and vascular-supply boundary artifacts from bioprinting-workbench for Desk review; staged in cross-portfolio receipts and currently pending explicit curation into tools/data/research-progress.json.",
+      "direction": "needs",
+      "service_id": "tissue_model_research",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Requires pinned spherical mesh-convergence and size-sensitivity oxygen-transport receipts from organoid-oxygen-lab for Desk review; staged in cross-portfolio receipts and currently pending explicit curation into tools/data/research-progress.json.",
+      "direction": "needs",
+      "service_id": "oxygen_transport_modeling",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Requires pinned morphological size-interval handoff and phenotyping boundary artifacts from organoid-phenotyping for Desk review; staged in cross-portfolio receipts and currently pending explicit curation into tools/data/research-progress.json.",
+      "direction": "needs",
+      "service_id": "organoid_phenotype_readout",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "gene-editing-evidence",
+      "description": "Requires pinned plant/crop base-editing denominator rollups and correction links from base-editing-evidence; currently indexed and bytes_verified in Research Desk (plant-agriculture-boundary, editing-independent-unit-coverage; scientific_review unrecorded).",
+      "direction": "needs",
+      "service_id": "crop_trait_evidence",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Requires pinned non-clinical ocular pharmacology and paired-washout audit receipts from iris-color-without-contacts; staged in cross-portfolio receipts and currently pending explicit curation into tools/data/research-progress.json.",
+      "direction": "needs",
+      "service_id": "ocular_pharmacology_evidence",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "neonatal-support-research",
+      "description": "Requires pinned dimensionless support-interface consumer summaries and receipts from artificial-womb-models; currently indexed and bytes_verified in Research Desk (habitat-support-interface; scientific_review unrecorded).",
+      "direction": "needs",
+      "service_id": "perfusion_life_support_modeling",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Requires continuous shared-bus electrical supply for the CPU-only local Research Desk host and review workstation (1.41 kWh/day declared assumption; water demand not assessed).",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "declared_assumption"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "medical-research"
+}

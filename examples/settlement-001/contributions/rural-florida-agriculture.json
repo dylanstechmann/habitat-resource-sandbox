@@ -1,0 +1,170 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Electrical utility bus, external makeup water supply, and synthetic-farm-water-handoff/2 reconciliation with habitat reservoirs."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised humanoid robot labor for synthetic dry-yard tote handoff (humanoid-concept / pocket-pal) and storm-receipt auditing."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Pinned BUNKER-01 component manifest identity (BF-001..008, BW-004/005/008/009/016), yard earthworks concepts, and equipment maintenance support (one-time construction energy kept separate)."
+    },
+    {
+      "on_repo": "follow-me-drone-agent",
+      "reason": "Planned autonomous perimeter, roof PV, and screenhouse optical/telemetry inspection flights (flight minutes not yet modeled in farm fixtures)."
+    },
+    {
+      "on_repo": "aerial-workload-study",
+      "reason": "Planned aerial survey workload scheduling and coverage-gap auditing for farm campus inspections."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Link-only plant-stage trait evidence cross-map (docs/plant-trait-evidence-linkage.md; evidence only, substitutes_for_environmental_control=false, no agronomic claim)."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-001 farm rollup and placeholder fixtures pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionAuthorized=false, physical_operation_authorized=false).",
+    "Sustainability remains not_assessed across all farm and settlement fixtures.",
+    "No agronomic, food-safety, yield, nutrient-dosing, storm-certification, site-suitability, physical, or habitation readiness claimed; synthetic/illustrative prototype only.",
+    "Site framing mismatch explicitly noted: rural-florida-agriculture fixtures model an elevated above-ground rural Florida campus (1.2 m raised floor, no below-grade rooms), not an underground vault; above-ground solar PV and rainwater harvest are not credited as earth-subsurface utility supply.",
+    "Five canonical resources (crew_hours_per_day, drone_flight_minutes_per_day, oxygen_kg_per_day, consumables_kg_per_day, food_kcal_per_day) remain not_assessed (null) and are never imputed; kcal/kg crop conversions, crew staffing, canopy gas exchange, and dosing rates require grounded external models or owner-supplied inputs.",
+    "Plant trait evidence linkage (docs/plant-trait-evidence-linkage.md) is evidence-only with substitutes_for_environmental_control=false."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m floridafarm emit-settlement --out examples/settlement-001/contribution.json",
+  "repo": "rural-florida-agriculture",
+  "resources": [
+    {
+      "basis": "Daily gross farm electrical demand from config/florida-elevated-humid-storm.json and 3-day config/machinery-schedule-example.json: 784.6 kWh/day indoor requested loads (critical + noncritical) + 27.333333 kWh/day mean recurring machinery dispatch (82 kWh / 3 days; one-time construction energy added = 0 kWh). Above-ground Florida PV (444 kWh/day) is not credited as earth-subsurface utility supply, and the overlapping single-day config/yard-schedule-example.json rehearsal (19 kWh/day) is retained as a cross-check only to avoid double-counting.",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json",
+      "status": "derived",
+      "value": 811.933333
+    },
+    {
+      "basis": "Daily net external water demand from config/florida-elevated-humid-storm.json averaged across 3-day config/machinery-schedule-example.json: 576 L/day gross withdrawal minus 408.15 L/day internal power-coupled recovery = 167.85 L/day (150 L/day scheduled makeup, 14.516667 L/day mean storm shortfall). Above-ground Florida rainwater harvest is not credited as earth-subsurface utility supply.",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json",
+      "status": "derived",
+      "value": 167.85
+    },
+    {
+      "basis": "Campus ground floor footprint from config/scenario.json via floridafarm.model: indoor grow-zone footprint (240 m2) + packhouse (80 m2) + citrus screenhouse (300 m2) = 620 m2 (supporting 960 m2 stacked indoor canopy; the separate interval fixture config/florida-elevated-humid-storm.json models 180 m2 lit crop area).",
+      "direction": "demand",
+      "resource": "floor_area_m2",
+      "source_ref": "config/scenario.json",
+      "status": "derived",
+      "value": 620.0
+    },
+    {
+      "basis": "config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Mean daily role_class='humanoid-concept' scheduled task duration from 3-day config/machinery-schedule-example.json (90 min / 3 days = 0.5 h/day; single-day dry-yard rehearsal config/yard-schedule-example.json schedules 1.5 h on an active tote-handoff day). Tracked/wheeled OCE machinery hours are kept separate.",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "config/machinery-schedule-example.json; config/yard-schedule-example.json",
+      "status": "derived",
+      "value": 0.5
+    },
+    {
+      "basis": "rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "docs/resilience-and-automation.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+      "direction": "supply",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "docs/indoor-simulation.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "config/scenario.json models placeholder fresh-mass yields across 6 crops totaling 19948 kg/yr (54.652055 kg/day) via floridafarm.model.crop_rows without kcal/kg or edible-fraction conversion factors; food_kcal_per_day is not imputed.",
+      "direction": "supply",
+      "resource": "food_kcal_per_day",
+      "source_ref": "config/scenario.json; src/floridafarm/model.py",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": "life-support",
+      "description": "Controlled-environment crop production concept totaling 19948 kg/yr (54.652055 kg/day) placeholder fresh mass across 6 crops in config/scenario.json; caloric food_kcal_per_day remains not_assessed and no agronomic or food-safety claim is made.",
+      "direction": "provides",
+      "service_id": "food_supply",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Requires 811.933333 kWh/day gross electrical supply and 167.85 L/day net external makeup water (reconcilable via synthetic-farm-water-handoff/2) from life-support utilities.",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "robotics-bay",
+      "description": "Requires 0.5 h/day mean supervised humanoid-concept robot labor for dry-yard inert tote-handoff tasks (config/machinery-schedule-example.json; 1.5 h in single-day config/yard-schedule-example.json).",
+      "direction": "needs",
+      "service_id": "robot_labor",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "drone-ops",
+      "description": "Planned autonomous perimeter, roof solar array, and citrus screenhouse optical/telemetry inspection support; flight minutes remain not_assessed.",
+      "direction": "needs",
+      "service_id": "aerial_inspection",
+      "status": "planned"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Coordinates tracked-concept and wheeled-concept dry-yard staging tasks referencing pinned BUNKER-01 manifest assets (BF-001, BF-002, BF-003, BF-006) and work-package identities (BW-004, BW-005, BW-008, BW-009, BW-016); one-time construction energy stays separate (0 kWh added) and BG-001..015 remain UNRESOLVED.",
+      "direction": "needs",
+      "service_id": "excavation_and_earthworks",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "fabrication-yard",
+      "description": "Planned mechanical, hydraulic, and electrical maintenance and spares support for pump skids, dehumidification, packhouse refrigeration, and yard machinery; failure rates and spare masses are not modeled here.",
+      "direction": "needs",
+      "service_id": "equipment_maintenance",
+      "status": "planned"
+    },
+    {
+      "counterpart_zone": "gene-editing-evidence",
+      "description": "Link-only cross-map (docs/plant-trait-evidence-linkage.md) to sibling base-editing-evidence plant-stage records (plant-cbe-2017, plant-cbe-offtargets-2019, rice-seedcoat-cbe-2021); evidence only with substitutes_for_environmental_control=false and no sequence/guide/dose.",
+      "direction": "needs",
+      "service_id": "crop_trait_evidence",
+      "status": "evidence_only"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "farm"
+}

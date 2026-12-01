@@ -136,10 +136,46 @@ python3 -B settlement.py balance \
   --out examples/settlement-001/balance
 ```
 
-## Contribution provenance
+## Contribution provenance (14 repositories)
 
-| Repository | Zone | Commit | Contribution SHA-256 | Bytes |
-| --- | --- | --- | --- | ---: |
-| `habitat-resource-sandbox` | `life-support` | local branch `agy/settlement-001` | `b8803899267bc7228a7383fed7626eb8e0ee61ce07899972cf74b059059e3e81` | 7598 |
+| Repository | Zone | Commit (`agy/settlement-001`) | Participation class | Contribution SHA-256 | Bytes |
+| --- | --- | --- | --- | --- | ---: |
+| `aerial-workload-study` | `drone-ops` | `e8d26e55` | `operational` | `a3739f8d3668e39cf8e2f393772cc5158e0959f2aee1b7cd921ddefd9734af5b` | 7408 |
+| `artificial-womb-models` | `neonatal-support-research` | `a091c3ac` | `evidence_or_dimensionless_only` | `ceb2d955c49c32d6a346d26715bfd22744e2947ce6799ed0f86464675a0eab14` | 10752 |
+| `base-editing-evidence` | `gene-editing-evidence` | `d7355371` | `evidence_or_dimensionless_only` | `39baae989ebdc2617e89de03667bbea865b2cdc29aa22edc8e953013c1a98031` | 8484 |
+| `bioprinting-workbench` | `bio-lab` | `19f416d6` | `operational` | `386c15016ca5c5c75fc56021ab6cf10c99fe2c5b30675c04ccb9985c12bccbe8` | 10026 |
+| `follow-me-drone-agent` | `drone-ops` | `474f67a3` | `operational` | `f4084af57268009d4eb9cc74be972e99b291c9b9a6c780da657b5e4225f45f2b` | 8404 |
+| `habitat-resource-sandbox` | `life-support` | `2424fc3` | `operational` | `b8803899267bc7228a7383fed7626eb8e0ee61ce07899972cf74b059059e3e81` | 7598 |
+| `humanoid-robotics` | `robotics-bay` | `0fcd51e5` | `operational` | `1cc00f5c613f776061736ba26a16925565142b673b617b6878c73fb8436d3e61` | 9305 |
+| `iris-color-without-contacts` | `medical-research` | `741bc90e` | `evidence_or_dimensionless_only` | `f23e60018ba012f42a732e27c2ae696347ec5ee9264747f6f732c360fd4de793` | 7594 |
+| `open-construction-equipment` | `fabrication-yard` | `0dca4645` | `operational` | `12ecab632b3105eb03a3e8ae3d1952c0a1f88811522ba7bb356bd9d53c7c939d` | 10197 |
+| `organoid-oxygen-lab` | `bio-lab` | `6f4355de` | `operational` | `ee0a1e9b5aab2c6e8302c6554d0819276bbcd5d9d8efb17473789939a56ad2b3` | 8038 |
+| `organoid-phenotyping` | `bio-lab` | `8756ea4b` | `operational` | `7b62d3f03cce337d95a2cbecb16f27cbdfe628090af308c2156f8532c1a5b172` | 8366 |
+| `regen-workbench` | `medical-research` | `7a3c8cb9` | `operational` | `d44da09bf3ebc6291b437c8daa4632021b94ddb799e4478367f9882a0bc33435` | 10057 |
+| `rural-florida-agriculture` | `farm` | `a1ba0927` | `operational` | `d410f7d9ae16c4f06f499b00e09a5e3ea6a214766dcae6cf7287bd357be8208c` | 10908 |
+| `uniStemCourseSimulators` | `training-center` | `6ff314f1` | `operational` | `1bdfdeba1080934a0c42df7090ee28809a0f5496128a38c64aadd08d0cec53f3` | 7931 |
 
-*(Cross-repository contributions from sibling repositories will be appended in the hub balance pass once validated.)*
+## 14-repository balance outputs and summary
+
+Deterministic outputs generated under `examples/settlement-001/balance/`:
+
+| Artifact | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `examples/settlement-001/balance/balance-report.json` | `738b3e269be66335c4808309abc289da21cbb8b15ed03d208cdf08b0543756e8` | 138831 |
+| `examples/settlement-001/balance/balance-report.md` | `b7966ef19718fcc2232c57a8f5d60a287810037f0356ff60141e67fe1dd9ce8d` | 24684 |
+| `examples/settlement-001/balance/balance.csv` | `1f316d2cb7da83cb782042406801cd2b065cad6a9f2cc16baf88fc4cb5bbc594` | 690 |
+
+Key findings from `examples/settlement-001/balance/balance-report.md` (all synthetic/illustrative; `sustainability: not_assessed`; `BG-001..015` UNRESOLVED):
+
+- **Coverage:** 14/14 repositories and 10/10 zones covered; `zones_without_contribution` and `repos_without_contribution` are both empty.
+- **Participation classes:** 11 `operational` repositories (`aerial-workload-study`, `bioprinting-workbench`, `follow-me-drone-agent`, `habitat-resource-sandbox`, `humanoid-robotics`, `open-construction-equipment`, `organoid-oxygen-lab`, `organoid-phenotyping`, `regen-workbench`, `rural-florida-agriculture`, `uniStemCourseSimulators`) and 3 `evidence_or_dimensionless_only` repositories (`artificial-womb-models`, `base-editing-evidence`, `iris-color-without-contacts`), whose all-`not_assessed` physical entries are by design and not operational data gaps.
+- **Net deficits (6 assessed resources):**
+  - `electricity_kwh_per_day`: supply `144`, demand `982.747419`, net `-838.747419`
+  - `water_l_per_day`: supply `48`, demand `216.8884`, net `-168.8884`
+  - `floor_area_m2`: supply `9`, demand `812`, net `-803`
+  - `crew_hours_per_day`: supply `0`, demand `42.791191`, net `-42.791191`
+  - `drone_flight_minutes_per_day`: supply `1.5`, demand `180`, net `-178.5`
+  - `consumables_kg_per_day`: supply `0`, demand `0.023543`, net `-0.023543`
+- **Assessed surpluses (with explicit `not_assessed` gaps):** `robot_hours_per_day` (`7.671429` supply vs `4.159755` demand, net `+3.511674`) and `oxygen_kg_per_day` (`2.3` supply vs `1.68001` demand, net `+0.61999`).
+- **Fully unassessed resource:** `food_kcal_per_day` (`0` supply / `0` demand / `14` `not_assessed` entries; `no_assessed_values`, never imputed).
+- **Services:** **Unmet service needs:** none — every needed service has at least one declared provider. **Unused provides:** none — every provided service has at least one declared consumer.

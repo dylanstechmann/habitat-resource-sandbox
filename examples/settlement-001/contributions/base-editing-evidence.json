@@ -1,0 +1,133 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Provides the canonical settlement-scenario/1 contract (sha256=7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00) and cross-zone balance ledger; habitat resource modeling stays separate (separate_habitat_resource_domain)."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Hosts the medical-research Research Desk (evidence_desk) for cross-study SHA-256 receipt custody and read-only card vendoring; no external scores or clinical claims are imported."
+    },
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Downstream farm consumer of link-only crop_trait_evidence boundary rollups; crop energy, water, and environmental-control models remain separate (separate_environmental_control_domain)."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Planned crew_training counterpart tracking shared citation identifiers (including PMID 40275090) as link-only references; no course text or rubrics are imported."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-001 contribution pending; AI-assisted personal hobby and learning artifact only.",
+    "BG-001..015 remain UNRESOLVED (human authority required); sustainability remains not_assessed across all sites.",
+    "No clinical, biological, therapeutic, agronomic, or agricultural field-deployment readiness is claimed; no guide design, transformation protocol, or dosing instruction is provided.",
+    "Plant-agriculture evidence rollup provenance pinned to examples/plant-agriculture-rollup/report.json (sha256=33c218d1abbd2c7f30a800bf0a78c8cfe6cb5cb39ebc21b159fbdb97debf8e1e; outcomes_sha256=aaca627e4df181ced100fe5d3fd7e775390abbb48f182131829234ea2323729f; plant_addendum_sha256=bffc1c0e10a1daa4ee3d374d4dacef9c87bcde2fa93da81ac6663b0994917880; studies_sha256=1ab4ad29c47f7001cd88eddfed709a8286f6b9ed00764d05bd961486cd98fb58): descriptive_only=true, confirmatory_claim_allowed=false, agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false.",
+    "Plant-stage evidence counts remain abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (null, never coerced to zero), full_text_review_performed=false, correction_text_fetched_locally=false (linked correction PMID 40275090 unfetched).",
+    "All 9 canonical settlement physical and labor resources remain honestly not_assessed (null) in gene-editing-evidence because base-editing-evidence is a software evidence-auditing desk without physical wet-lab or labor-hour models."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m baseevidence.cli emit-settlement --scenario examples/settlement-001/scenario.json --out examples/settlement-001/contribution.json",
+  "repo": "base-editing-evidence",
+  "resources": [
+    {
+      "basis": "Literature evidence-auditing CLI only; no wet-lab bench, sequencing instrument, or workstation electrical load is modeled in base-editing-evidence (never imputed).",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "examples/plant-agriculture-rollup/report.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Catalog audit only (substitutes_for_environmental_control=false); no irrigation, tissue-culture, or wet-lab water demand is modeled here (never imputed).",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "examples/plant-agriculture-rollup/report.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Software-only evidence desk; no physical laboratory, growth-room, or archive floor area is modeled in this repository (never imputed).",
+      "direction": "demand",
+      "resource": "floor_area_m2",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "This repository audits 23 study cards, 54 observations, and 20 receipts structurally without a daily curation-hours or time-motion model; daily crew hours stay not_assessed rather than imputed.",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "examples/coverage-audit/report.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Evidence desk runs read-only software audits and does not allocate or schedule humanoid robot labor hours (never imputed).",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Evidence desk models no aerial survey or field-plot drone flight time; plant records stay abstract-only literature metadata (never imputed).",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "data/plant_addendum.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "No crew occupancy or growth-chamber gas-exchange rate is modeled in base-editing-evidence; oxygen demand and release stay unassessed (never imputed).",
+      "direction": "demand",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "examples/plant-agriculture-rollup/report.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "No guide RNAs, reagents, transformation media, or physical wet-lab consumables are designed or budgeted (guide_design_or_protocol_provided=false); consumables mass stays not_assessed.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "data/plant_addendum.json",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Plant base-editing records are abstract-only molecular/method evidence (agronomic_or_field_efficacy_established=false) and model neither dietary demand nor caloric food supply; food production stays in the separate farm zone and is never imputed from sequence-conversion records.",
+      "direction": "demand",
+      "resource": "food_kcal_per_day",
+      "source_ref": "examples/plant-agriculture-rollup/report.json",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": "farm",
+      "description": "Descriptive crop-trait base-editing evidence handoff from examples/plant-agriculture-rollup/report.json (sha256=33c218d1abbd2c7f30a800bf0a78c8cfe6cb5cb39ebc21b159fbdb97debf8e1e): 3 plant-stage studies (plant-cbe-2017, plant-cbe-offtargets-2019, rice-seedcoat-cbe-2021), 3 observations (reported_count=0, missing_count=3, reported_no_signal=0), 3 plant-addendum entries, 1 linked author-correction identifier (PMID 40275090), and 12 undocumented denominator-gap count fields (0 documented). Evidence-only boundary: descriptive_only=true, confirmatory_claim_allowed=false, agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false.",
+      "direction": "provides",
+      "service_id": "crop_trait_evidence",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Needs cross-study Research Desk catalog indexing, SHA-256 byte-custody verification, and availability-status separation via export-desk-receipt (baseevidence-desk-receipt/1) and pinned rollup snapshots; link-only custody without importing external clinical or rejuvenation claims.",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "training-center",
+      "description": "Planned evidence-scope literacy modules separating classical ABE/CBE conversion chemistry, nested cell-count denominators, missing catalog rows vs. source-reported no-signal findings, and linked correction identifiers (including PMID 40275090); no guide design or wet-lab protocol training.",
+      "direction": "needs",
+      "service_id": "crew_training",
+      "status": "planned"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "gene-editing-evidence"
+}

@@ -1,0 +1,2632 @@
+{
+  "contribution_count": 14,
+  "contributions": [
+    {
+      "bytes": 7408,
+      "filename": "aerial-workload-study.json",
+      "numeric_resource_entries": 2,
+      "participation_class": "operational",
+      "repo": "aerial-workload-study",
+      "sha256": "a3739f8d3668e39cf8e2f393772cc5158e0959f2aee1b7cd921ddefd9734af5b",
+      "site": "earth-subsurface",
+      "zone_id": "drone-ops"
+    },
+    {
+      "bytes": 10752,
+      "filename": "artificial-womb-models.json",
+      "numeric_resource_entries": 0,
+      "participation_class": "evidence_or_dimensionless_only",
+      "repo": "artificial-womb-models",
+      "sha256": "ceb2d955c49c32d6a346d26715bfd22744e2947ce6799ed0f86464675a0eab14",
+      "site": "earth-subsurface",
+      "zone_id": "neonatal-support-research"
+    },
+    {
+      "bytes": 8484,
+      "filename": "base-editing-evidence.json",
+      "numeric_resource_entries": 0,
+      "participation_class": "evidence_or_dimensionless_only",
+      "repo": "base-editing-evidence",
+      "sha256": "39baae989ebdc2617e89de03667bbea865b2cdc29aa22edc8e953013c1a98031",
+      "site": "earth-subsurface",
+      "zone_id": "gene-editing-evidence"
+    },
+    {
+      "bytes": 10026,
+      "filename": "bioprinting-workbench.json",
+      "numeric_resource_entries": 4,
+      "participation_class": "operational",
+      "repo": "bioprinting-workbench",
+      "sha256": "386c15016ca5c5c75fc56021ab6cf10c99fe2c5b30675c04ccb9985c12bccbe8",
+      "site": "earth-subsurface",
+      "zone_id": "bio-lab"
+    },
+    {
+      "bytes": 8404,
+      "filename": "follow-me-drone-agent.json",
+      "numeric_resource_entries": 3,
+      "participation_class": "operational",
+      "repo": "follow-me-drone-agent",
+      "sha256": "f4084af57268009d4eb9cc74be972e99b291c9b9a6c780da657b5e4225f45f2b",
+      "site": "earth-subsurface",
+      "zone_id": "drone-ops"
+    },
+    {
+      "bytes": 7598,
+      "filename": "habitat-resource-sandbox.json",
+      "numeric_resource_entries": 8,
+      "participation_class": "operational",
+      "repo": "habitat-resource-sandbox",
+      "sha256": "b8803899267bc7228a7383fed7626eb8e0ee61ce07899972cf74b059059e3e81",
+      "site": "earth-subsurface",
+      "zone_id": "life-support"
+    },
+    {
+      "bytes": 9305,
+      "filename": "humanoid-robotics.json",
+      "numeric_resource_entries": 3,
+      "participation_class": "operational",
+      "repo": "humanoid-robotics",
+      "sha256": "1cc00f5c613f776061736ba26a16925565142b673b617b6878c73fb8436d3e61",
+      "site": "earth-subsurface",
+      "zone_id": "robotics-bay"
+    },
+    {
+      "bytes": 7594,
+      "filename": "iris-color-without-contacts.json",
+      "numeric_resource_entries": 0,
+      "participation_class": "evidence_or_dimensionless_only",
+      "repo": "iris-color-without-contacts",
+      "sha256": "f23e60018ba012f42a732e27c2ae696347ec5ee9264747f6f732c360fd4de793",
+      "site": "earth-subsurface",
+      "zone_id": "medical-research"
+    },
+    {
+      "bytes": 10197,
+      "filename": "open-construction-equipment.json",
+      "numeric_resource_entries": 4,
+      "participation_class": "operational",
+      "repo": "open-construction-equipment",
+      "sha256": "12ecab632b3105eb03a3e8ae3d1952c0a1f88811522ba7bb356bd9d53c7c939d",
+      "site": "earth-subsurface",
+      "zone_id": "fabrication-yard"
+    },
+    {
+      "bytes": 8038,
+      "filename": "organoid-oxygen-lab.json",
+      "numeric_resource_entries": 3,
+      "participation_class": "operational",
+      "repo": "organoid-oxygen-lab",
+      "sha256": "ee0a1e9b5aab2c6e8302c6554d0819276bbcd5d9d8efb17473789939a56ad2b3",
+      "site": "earth-subsurface",
+      "zone_id": "bio-lab"
+    },
+    {
+      "bytes": 8366,
+      "filename": "organoid-phenotyping.json",
+      "numeric_resource_entries": 3,
+      "participation_class": "operational",
+      "repo": "organoid-phenotyping",
+      "sha256": "7b62d3f03cce337d95a2cbecb16f27cbdfe628090af308c2156f8532c1a5b172",
+      "site": "earth-subsurface",
+      "zone_id": "bio-lab"
+    },
+    {
+      "bytes": 10057,
+      "filename": "regen-workbench.json",
+      "numeric_resource_entries": 2,
+      "participation_class": "operational",
+      "repo": "regen-workbench",
+      "sha256": "d44da09bf3ebc6291b437c8daa4632021b94ddb799e4478367f9882a0bc33435",
+      "site": "earth-subsurface",
+      "zone_id": "medical-research"
+    },
+    {
+      "bytes": 10908,
+      "filename": "rural-florida-agriculture.json",
+      "numeric_resource_entries": 4,
+      "participation_class": "operational",
+      "repo": "rural-florida-agriculture",
+      "sha256": "d410f7d9ae16c4f06f499b00e09a5e3ea6a214766dcae6cf7287bd357be8208c",
+      "site": "earth-subsurface",
+      "zone_id": "farm"
+    },
+    {
+      "bytes": 7931,
+      "filename": "uniStemCourseSimulators.json",
+      "numeric_resource_entries": 2,
+      "participation_class": "operational",
+      "repo": "uniStemCourseSimulators",
+      "sha256": "1bdfdeba1080934a0c42df7090ee28809a0f5496128a38c64aadd08d0cec53f3",
+      "site": "earth-subsurface",
+      "zone_id": "training-center"
+    }
+  ],
+  "gates": [
+    "AI-assisted personal hobby and learning prototype; all settlement-001 entries and iris washout/strata fixtures are synthetic and illustrative.",
+    "All 14 operations in examples/robot-operations-registry.json keep simulation_only=true, physical_operation_authorized=false, and human_review_required=true; no autonomous or physical robot operation is claimed or authorized.",
+    "All 33 course packages remain partial, unreviewed, and formative-only; no academic credit, accreditation, university equivalency, course completion, or operational competency is claimed.",
+    "All 33 unmeasured course.json manifests declare workload.estimated_total_hours = null; synthetic crew_hours_per_day uses an explicitly declared planning allowance (1 h/lesson) rather than measured learner hours.",
+    "All 9 canonical settlement physical and labor resources remain honestly not_assessed (null) in gene-editing-evidence because base-editing-evidence is a software evidence-auditing desk without physical wet-lab or labor-hour models.",
+    "All owner wet-lab, facility-quote, sourcing, and feasibility-verdict gates (G1-G5, G7; M1-M6) remain pending (owner_wet_lab_gates_pending=true; scientific_review=not_established_by_this_tool).",
+    "BG-001..015 remain UNRESOLVED (human authority required) and sustainability remains not_assessed.",
+    "BG-001..015 remain UNRESOLVED (human authority required); sustainability remains not_assessed across all sites.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionAuthorized=false, constructionBlocked=true, nonHabitable=true, acceptance_performed=false).",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionAuthorized=false, physical_operation_authorized=false).",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true).",
+    "BG-001..015 remain UNRESOLVED (human authority required; construction_authorized=false, physical_operation_authorized=false).",
+    "BG-001..015 remain UNRESOLVED (human authority required; gateStatusChanged=false, resolvedGates=[], constructionAuthorized=false).",
+    "BG-001..015 remain UNRESOLVED (human authority required; no fabrication or construction authorization).",
+    "BG-001..015 remain UNRESOLVED (human authority required; no robotics, fabrication, or construction release authorized).",
+    "BG-001..015 remain UNRESOLVED (human authority required; operations_context.human_review_required=true, operations_context.fabrication_release=false).",
+    "BG-001..015 remain UNRESOLVED and sustainability remains not_assessed across settlement-001.",
+    "Fail-closed non-authorization boundaries remain active: controls_robot=false, physical_operation_authorized=false, site_approved=false, resolves_human_gate=false, human_review_still_required=true.",
+    "Five canonical resources (crew_hours_per_day, drone_flight_minutes_per_day, oxygen_kg_per_day, consumables_kg_per_day, food_kcal_per_day) remain not_assessed (null) and are never imputed; kcal/kg crop conversions, crew staffing, canopy gas exchange, and dosing rates require grounded external models or owner-supplied inputs.",
+    "Frozen biological-unit splits, explicit missing/failed/pending_annotation accounting, and accepted-mask review ledger gates remain required; no real Bonn masks have been accepted.",
+    "Mandatory isotope old/new readout (old_fraction) must be retained in every candidate design; strata and paired-washout counts remain descriptive per scenario only (no cross-scenario pooling, no Wilson intervals, missing strata never coerced to zero).",
+    "Microscope and workstation power draws are synthetic declared_assumption parameters (no physical power measurements); unmodeled resources remain not_assessed and are never imputed.",
+    "No agronomic, food-safety, yield, nutrient-dosing, storm-certification, site-suitability, physical, or habitation readiness claimed; synthetic/illustrative prototype only.",
+    "No biological validation, tissue viability, sterility, transplant-readiness, or clinical claim is made; all bioprinting-workbench models and daily print-run estimates are synthetic and illustrative.",
+    "No biological, diagnostic, viability, maturation, regenerative-potency, or clinical readiness is claimed; mask outputs describe supplied 2D geometry only.",
+    "No biological, organoid-viability, hypoxia, potency, or clinical readiness claimed; all kinetic parameters are illustrative and uncalibrated.",
+    "No clinical, biological, therapeutic, agronomic, or agricultural field-deployment readiness is claimed; no guide design, transformation protocol, or dosing instruction is provided.",
+    "No clinical, therapeutic, regenerative, anti-aging, agronomic, biological, or physical actuation readiness is claimed; synthetic/illustrative personal hobby and learning prototype only.",
+    "No flight code, autopilot adapter, PX4/ArduPilot SITL validation, bench thrust-stand power measurement, or hardware build exists; nothing has flown and no real-flight safety, regulatory approval, or hardware readiness is claimed.",
+    "No physical, habitation, life-support, clinical, biological, agronomic, or construction readiness claimed; AI-assisted synthetic hobby/learning prototype only.",
+    "No physical, life-support, habitation, or construction readiness claimed; synthetic/illustrative prototype only.",
+    "No readiness percentage, biological safety score, or imputed dimensional resource budget is emitted; missing support channels, undeclared ledger fields, and unlinked farm_water_handoff report_sha256 remain explicit gaps.",
+    "No real habitat coupling, closed-loop hardware control, device specification, or live clinical protocol is established.",
+    "No universal incubator %O2-to-dissolved-mol/m^3 conversion, no flow-to-oxygen mapping, and no pump specification are assumed or produced.",
+    "Non-clinical ocular pharmacology evidence auditing only: no clinical, medical, ocular-delivery, or therapeutic claims; human_intervention_authorized=false.",
+    "One-time BUNKER-01 construction energy (246 kWh modeled subtotal; 14 work packages and BF-006 remain null/UNKNOWN) is strictly excluded from recurring daily operating demand.",
+    "Owner review and approval of synthetic settlement-001 Research Desk workload assumptions and coverage mapping pending.",
+    "Owner review and approval of synthetic settlement-001 bio-lab print-run estimates and resource assumptions pending.",
+    "Owner review and approval of synthetic settlement-001 contribution and aerial-dispatch queue summary pending (AI-assisted, agent-run).",
+    "Owner review and approval of synthetic settlement-001 contribution and fabrication-yard rollup pending (AI-assisted personal hobby/learning prototype; not owner-supplied requirements).",
+    "Owner review and approval of synthetic settlement-001 contribution and per-zone robot_labor allocation view pending (agent-run hobby/learning prototype).",
+    "Owner review and approval of synthetic settlement-001 contribution pending; AI-assisted personal hobby and learning artifact only.",
+    "Owner review and approval of synthetic settlement-001 contribution, sortie cadence, and battery-charge assumptions pending (no owner review recorded).",
+    "Owner review and approval of synthetic settlement-001 curriculum mapping and workstation energy assumptions pending.",
+    "Owner review and approval of synthetic settlement-001 farm rollup and placeholder fixtures pending.",
+    "Owner review and approval of synthetic settlement-001 scenario and artificial-womb-models contribution pending.",
+    "Owner review and approval of synthetic settlement-001 scenario and fixture derivations pending.",
+    "Owner review and approval of synthetic settlement-001 scenario and imaging cadence fixture derivations pending.",
+    "Owner review and approval of synthetic settlement-001 scenario, batch oxygen-uptake parameters, and incubator utility assumptions pending.",
+    "Plant trait evidence linkage (docs/plant-trait-evidence-linkage.md) is evidence-only with substitutes_for_environmental_control=false.",
+    "Plant-agriculture evidence rollup provenance pinned to examples/plant-agriculture-rollup/report.json (sha256=33c218d1abbd2c7f30a800bf0a78c8cfe6cb5cb39ebc21b159fbdb97debf8e1e; outcomes_sha256=aaca627e4df181ced100fe5d3fd7e775390abbb48f182131829234ea2323729f; plant_addendum_sha256=bffc1c0e10a1daa4ee3d374d4dacef9c87bcde2fa93da81ac6663b0994917880; studies_sha256=1ab4ad29c47f7001cd88eddfed709a8286f6b9ed00764d05bd961486cd98fb58): descriptive_only=true, confirmatory_claim_allowed=false, agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false.",
+    "Plant-stage evidence counts remain abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (null, never coerced to zero), full_text_review_performed=false, correction_text_fetched_locally=false (linked correction PMID 40275090 unfetched).",
+    "Pocket Pal remains at digital_concept stage with checked_poses == 0, manufacturing_release=false, eligible_for_fabrication=false, and all Stage 1-4 readiness gates blocked.",
+    "Read-only provenance pins verified without mutation: research/evidence-gap-matrix.md (sha256=8ca4c4adc376c886256806d39aa78e94068d2d26353990b5fa484edd8d5ea9d7), analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json (sha256=1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082), and analysis/strata-reporting-fixture.json (sha256=c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974).",
+    "Research Desk byte verification and artifact availability do not establish scientific_review (always unrecorded_in_catalog / not_established_by_this_tool) or confirmatory claims.",
+    "Robot custody scope remains restricted to evidence_and_inert_barcode_logistics_only; all 9 physical settlement resources remain honestly not_assessed (null, never imputed).",
+    "SIMULATION ONLY: physical_operation_authorized=false, physicalValidationPerformed=false, fabricationRelease=false; no physical, habitation, agronomic, or construction readiness claimed.",
+    "Safety plan gates in docs/safety.md (SITL, autopilot-enforced geofence, bench-tested manual kill path, bystander clearance, rider consent, and human review of hardware changes) remain open.",
+    "Settlement bio/medical evidence streams pending explicit human-reviewed curation into tools/data/research-progress.json: tissue_model_research, oxygen_transport_modeling, organoid_phenotype_readout, ocular_pharmacology_evidence.",
+    "Site framing mismatch explicitly noted: rural-florida-agriculture fixtures model an elevated above-ground rural Florida campus (1.2 m raised floor, no below-grade rooms), not an underground vault; above-ground solar PV and rainwater harvest are not credited as earth-subsurface utility supply.",
+    "Strictly non-clinical dimensionless software modeling only: complete human ectogenesis, surrogacy replacement, reduced congenital defects, physiological calibration, and biological/clinical readiness remain unassessed/undemonstrated.",
+    "Sustainability remains not_assessed across all farm and settlement fixtures.",
+    "Sustainability remains not_assessed across all modeled settlement sites and Research Desk artifacts.",
+    "Sustainability remains not_assessed across all modeled settlement sites.",
+    "Sustainability remains not_assessed across all modeled sites and courses.",
+    "Sustainability remains not_assessed across all modeled sites and robotics bay operations.",
+    "Sustainability remains not_assessed across all modeled sites and work packages.",
+    "Sustainability remains not_assessed across all modeled sites.",
+    "Sustainability remains not_assessed across all settlement-001 sites and aerial workload fixtures.",
+    "Unconfirmed and overdue handoff jobs in handoffs.json (3 queued at minute 60) and skipped-point survey receipts in examples/ (2 flagged in batch rollup) require human review and are never auto-confirmed.",
+    "Unlocated telemetry skips in gap survey fixtures remain unconfirmed; aggregate counts never localize missing coverage or authorize physical operation.",
+    "Unmodeled resources (water_l_per_day, floor_area_m2, drone_flight_minutes_per_day, oxygen_kg_per_day, food_kcal_per_day) and single-use sterile plasticware unit masses remain not_assessed and are never imputed."
+  ],
+  "horizon_days": 30,
+  "notes": [
+    "Synthetic AI-assisted hobby/learning balance ledger; no physical, clinical, biological, agronomic, or construction readiness claimed.",
+    "Values with status 'not_assessed' are never imputed into numeric sums and are counted explicitly per resource.",
+    "BG-001..015 remain UNRESOLVED and sustainability remains 'not_assessed'."
+  ],
+  "participation": {
+    "evidence_or_dimensionless_only": [
+      "artificial-womb-models",
+      "base-editing-evidence",
+      "iris-color-without-contacts"
+    ],
+    "note": "Evidence-only or dimensionless-model repositories emit every physical resource as not_assessed by design; their not_assessed entries are not operational data gaps.",
+    "operational": [
+      "aerial-workload-study",
+      "bioprinting-workbench",
+      "follow-me-drone-agent",
+      "habitat-resource-sandbox",
+      "humanoid-robotics",
+      "open-construction-equipment",
+      "organoid-oxygen-lab",
+      "organoid-phenotyping",
+      "regen-workbench",
+      "rural-florida-agriculture",
+      "uniStemCourseSimulators"
+    ]
+  },
+  "population": {
+    "residents": 24
+  },
+  "repos_without_contribution": [],
+  "resources": {
+    "consumables_kg_per_day": {
+      "contributors": [
+        {
+          "basis": "aerial-workload-study does not model drone airframe spares, batteries, or physical consumables mass; not imputed.",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "habitat_occupancy.py rolls up boolean spare_deliveries_enabled flags (habitat_occupancy_fixture.json: 4 enabled, 3 disabled, 0 undeclared; habitat_farm_water_fixture.json: 1 enabled, 2 disabled, 0 undeclared) without unit masses, and platform-requirements-model leaves prices and material masses unknown. Daily consumables mass remains not_assessed.",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "examples/habitat_occupancy_fixture.json; examples/habitat_farm_water_fixture.json; examples/platform_requirements_fixture.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "No guide RNAs, reagents, transformation media, or physical wet-lab consumables are designed or budgeted (guide_design_or_protocol_provided=false); consumables mass stays not_assessed.",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "Derived via estimateDailyPrintRun from Krogh handoff fixture (r0 = 100 um, R_crit = 268.201768 um, channel void fraction = 0.139020), 20x20x10 mm (4000 mm3) construct envelope with 0.75 porous scaffold fill and 0.25 syringe purge overhead (3923.774777 mm3/print at HYPOTHETICAL_DENSITY_KG_PER_M3 = 1000 kg/m3 = 0.003924 kg/print) across 6 synthetic print runs/day = 0.023543 kg/day hydrogel and sacrificial bioink. Single-use plasticware, 0.22 um filters, and gloves in src/hardware-costs.js carry no unit masses and are not imputed.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "src/settlement-contribution.js; tests/fixtures/oxygen-handoff/krogh-example-input.json; src/vascular-supply.js; src/nozzle-shear.js",
+          "status": "derived",
+          "value": 0.023543,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "bom/catalog.json lists one-time printed part masses (150 g PETG frame, 30 g PETG prop guards, 30 g PLA camera mount, 25 g PLA tag case) and 5-inch props without crash, wear, or daily replacement-rate data (docs/project-context.md notes failures and crashes are omitted); daily consumable mass is not imputed.",
+          "direction": "demand",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "bom/catalog.json; docs/project-context.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "examples/maintenance-profiles.json tracks spare unit counts (scrubber/treatment/rejection spares) without unit masses; mass consumables are not imputed.",
+          "direction": "demand",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "examples/pocket-pal-readiness-check.json records hardware_reference and robot spare masses as unmeasured with manufacturing_release=false; daily spare and consumable mass is not imputed.",
+          "direction": "demand",
+          "repo": "humanoid-robotics",
+          "source_ref": "examples/pocket-pal-readiness-check.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "No chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Concept BOM (63 items, mixed units) and proposed service-intervals.json (20 intervals) carry no daily replacement mass rates and economics wear reserves are monetary only; daily consumable mass is not imputed.",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "hardware/ctl01/bom/ctl01-bom.csv; maintenance/ctl01/service-intervals.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "organoid-oxygen-lab models dissolved-oxygen stoichiometry only and tracks no plasticware, dry media powder, reagent, or filter masses; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "docs/MODEL_CARD.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Multi-well plate, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "regen-workbench tracks software artifacts and SHA-256 provenance pins only, without physical reagents, labware, or consumable masses; not imputed.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "AGENTS.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "chemical_inventory in config/florida-elevated-humid-storm.json tracks static stock and reserve metadata only (Nutrient salt A (synthetic inventory label)=30 kg (reserve 12 kg, AT_OR_ABOVE_RESERVE); Nutrient salt B (synthetic inventory label)=9 kg (reserve 12 kg, BELOW_RESERVE)) and deliberately models no daily dosing, mixing, or consumption rate (kg/day); consumables_kg_per_day is not imputed.",
+          "direction": "demand",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "config/florida-elevated-humid-storm.json; docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "uniStemCourseSimulators delivers digital courseware and virtual bench simulations only; physical laboratory or classroom consumables mass is not modeled and not imputed.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 0,
+      "demand_total": 0.023543,
+      "derived_count": 1,
+      "has_unassessed_gaps": true,
+      "net": -0.023543,
+      "not_assessed_count": 13,
+      "status": "deficit",
+      "supply_total": 0.0
+    },
+    "crew_hours_per_day": {
+      "contributors": [
+        {
+          "basis": "Active synthetic dispatch and handoff-review oversight span across one daily cycle of handoffs.json (last-mile-delivery (50 min) + construction-imagery (60 min) = 110 min / 60 = 1.833333 crew-h/day, covering 6 jobs with 3 queued for review at minute 60 and 2 skipped-point survey receipts flagged in the offline batch_domain_rollup.py summary).",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "handoffs.json",
+          "status": "derived",
+          "value": 1.833333,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "COMPUTE_CALIBRATION_T07_2026-10-11.md records that researcher and AI-agent hours are unmeasured and unverified, and station-observability-model / habitat-occupancy-rollup produce dimensionless software bookkeeping rather than staffing schedules. Daily crew hours remain not_assessed and not imputed.",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "COMPUTE_CALIBRATION_T07_2026-10-11.md; examples/station_observability_fixture.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "This repository audits 23 study cards, 54 observations, and 20 receipts structurally without a daily curation-hours or time-motion model; daily crew hours stay not_assessed rather than imputed.",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "examples/coverage-audit/report.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "Synthetic daily bio-lab crew staffing assumption for 6 illustrative print runs/day: 6 prints * 15 min/print (hydrogel preparation, syringe loading, gravimetric/pH QC checks, and microscopy inspection) + 0.5 h/day daily bench hygiene and run-record review = 2 h/day. Illustrative operational assumption, not measured lab timing.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "src/settlement-contribution.js; src/hardware-costs.js",
+          "status": "declared_assumption",
+          "value": 2,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Illustrative operator oversight for 4 synthetic sorties/day: 6 min/sortie preflight safety check, attended LiPo charge check, and offline replay review plus 1:1 flight supervision (1.5 min) = 0.425 h/day; no field flights have occurred.",
+          "direction": "demand",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "docs/safety.md; docs/sensors-and-companion.md; docs/survey-replay.md",
+          "status": "declared_assumption",
+          "value": 0.425,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "Daily repair crew hours from earth-underground maintenance profile (1 scrubber failure/day * 2.0 h/unit = 2.0 h/day within an 8 h/day repair window).",
+          "direction": "demand",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "derived",
+          "value": 2.0,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "Daily human supervision/review hours under the mandatory 1:1 oversight boundary: all 14/14 operations in examples/robot-operations-registry.json keep human_review_required=true and physical_operation_authorized=false, and examples/operating-cycles-reviewed.json keeps BG-001..015 UNRESOLVED (zero unsupervised autonomy). Derived as 1.0 crew supervision hour per modeled robot hour = 6 h/day (Pocket Pal) + 1.671429 h/day (BF-001) = 7.671429 h/day; unmodeled hardware repair hours are not separately imputed.",
+          "direction": "demand",
+          "repo": "humanoid-robotics",
+          "source_ref": "examples/robot-operations-registry.json, examples/operating-cycles-reviewed.json, examples/inert-transfer-sweep-report.json",
+          "status": "derived",
+          "value": 7.671429,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "Milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Daily supervised operator/walkdown crew hours combining 1.671429 h/day recurring OCE-CTL-01 operating duty cycles (11.7 h/week / 7 from synthetic-operating-handoff.json; manual/supervised only, physical_operation_authorized=false) plus 0.5 h/day human_supervised_walkdown_window (30 min from synthetic-agriculture-support-tasks.json) = 2.171429 h/day. Proposed maintenance interval durations are not modeled and one-time BUNKER-01 critical-path hours (472 h) are excluded.",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "examples/operations/synthetic-operating-handoff.json; examples/operations/synthetic-agriculture-support-tasks.json",
+          "status": "derived",
+          "value": 2.171429,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "organoid-oxygen-lab does not model bench staffing, plate-handling, or microscopy crew hours; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "docs/MODEL_CARD.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Daily human QC review and operations audit derived from cadence fixture: 15 primary + 5 concealed-repeat QC tasks / 4 days (5.0 tasks/day * 12.0 min/task = 1.0 h/day) plus 15.0 min/day (0.25 h/day) operations-context audit (human_review_required=true) = 1.25 h/day (synthetic fixture).",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 1.25,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Declared synthetic Research Desk curation and verification workload parameterized by the live catalog (29 curated entries, 52 pinned artifacts; 29/29 available and 29/29 bytes_verified, scientific_review unrecorded) over the 30-day settlement-001 review cycle: (29 cards * 0.6 h/card + 52 artifacts * 0.15 h/artifact) / 30 days = (17.4 + 7.8) / 30 = 0.84 crew-hours/day.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "tools/data/research-progress.json",
+          "status": "declared_assumption",
+          "value": 0.84,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "config/machinery-schedule-example.json explicitly notes that no labor schedule or safety review is modeled (its single role_class='human' task averages 0.333333 h/day across 3 days as an attended-tooling electrical load placeholder only), and config/scenario.json / config/florida-elevated-humid-storm.json model no agronomic, harvest, or packhouse crew hours; crew_hours_per_day is not imputed.",
+          "direction": "demand",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "config/machinery-schedule-example.json; src/floridafarm/machinery.py",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "Daily synthetic resident training demand across 33 partial courses (738 authored lessons read directly from content/courses/*/course.json, partitioned across all 10 settlement-001 zones with zero double-counting). Because 33/33 course manifests declare workload.estimated_total_hours = null (unmeasured; 0 measured), a declared synthetic planning allowance of 1 h/lesson for 1 cohort pass across the 30-day horizon gives 738 h / 30 d = 24.6 crew-hours/day (1.025 h/resident/day for 24 residents). Not measured workload, semester credit, or competency evidence.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "content/courses/*/course.json; tools/settlement_contribution.py",
+          "status": "declared_assumption",
+          "value": 24.6,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 4,
+      "demand_total": 42.791191,
+      "derived_count": 5,
+      "has_unassessed_gaps": true,
+      "net": -42.791191,
+      "not_assessed_count": 5,
+      "status": "deficit",
+      "supply_total": 0.0
+    },
+    "drone_flight_minutes_per_day": {
+      "contributors": [
+        {
+          "basis": "Sum of scheduled aerial job windows (due_minute - ready_minute) across one daily synthetic cycle of handoffs.json: last-mile-delivery (100 min across 3 jobs) + construction-imagery (80 min across 3 jobs) = 180.0 min/day across 6 jobs (separate 32.0 s total across 3 vendored GPX replay manifests in examples/ are provenance comparison fixtures tracked in the dispatch queue rollup and not added as flight time).",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "handoffs.json",
+          "status": "derived",
+          "value": 180.0,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "artificial-womb-models covers offline dimensionless exchange, perfusion evidence, and habitat support-interface bookkeeping only; aerial drone flight minutes are outside repository scope and remain not_assessed.",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "docs/CROSS_PROJECT_LINKS.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "Evidence desk models no aerial survey or field-plot drone flight time; plant records stay abstract-only literature metadata (never imputed).",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "data/plant_addendum.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "Indoor biofabrication bench does not model or request aerial drone flight minutes; unmodeled and not imputed.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Synthetic daily aerial flight duration summed from pinned repo fixtures via follow_me.settlement telemetry helper at 1 sortie/day per pinned fixture (single synthetic fixture cycle, not scaled to a fleet): farm-screenhouse-yard (16 s, 160.121 m, span 56.611 m) + bunker-corridor (9 s, 901.915 m) + bunker-corridor-gap (9 s, 901.503 m, 3 unlocated skips) + replay.example (56 s, 113 ticks) = 90 s/day (1.5 min/day).",
+          "direction": "supply",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "examples/farm-screenhouse-yard-survey.gpx; examples/bunker-corridor-survey.gpx; examples/bunker-corridor-gap-survey.gpx; examples/replay.example.json",
+          "status": "derived",
+          "value": 1.5,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "habitat-resource-sandbox does not model aerial drone flight minutes; orbital/site survey ledgers are coordinated via drone-ops repositories.",
+          "direction": "demand",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "docs/spaceship-scope.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "examples/fleet-coverage-check.json audits read-only aggregate synthetic survey receipts from follow-me-drone-agent and does not schedule or consume daily drone flight minutes; aerial scheduling remains owned by drone-ops (not imputed).",
+          "direction": "demand",
+          "repo": "humanoid-robotics",
+          "source_ref": "examples/fleet-coverage-check.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "Repository covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "OCE compares BUNKER-01 work-package dependency graphs (compare-bunker-schedule) and does not model daily aerial drone flight minutes; flight budgets remain in drone-ops.",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "docs/bunker-planning.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "organoid-oxygen-lab models spherical oxygen diffusion only and has no aerial drone flight operations; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "docs/MODEL_CARD.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Indoor benchtop microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "regen-workbench verifies aerial audit receipts read-only and does not schedule or model drone flight minutes; aerial operations belong to drone-ops.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "studies/cross-portfolio-wave4-2026-11-29/SUMMARY.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "rural-florida-agriculture models indoor, screenhouse, and dry-yard ground schedules only and contains no aerial drone flight-minutes fixture; aerial inspection is declared as a planned service need from drone-ops and is not imputed.",
+          "direction": "demand",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "docs/resilience-and-automation.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "uniStemCourseSimulators does not schedule or model physical aerial drone flight minutes; cross-ledger survey exercises use synthetic teaching worksheets only.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 0,
+      "demand_total": 180.0,
+      "derived_count": 2,
+      "has_unassessed_gaps": true,
+      "net": -178.5,
+      "not_assessed_count": 12,
+      "status": "deficit",
+      "supply_total": 1.5
+    },
+    "electricity_kwh_per_day": {
+      "contributors": [
+        {
+          "basis": "aerial-workload-study models synthetic handoff scheduling and survey provenance bookkeeping only; dispatch workstation and drone battery charging electricity are not modeled and not imputed.",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "Rolled up habitat_occupancy_fixture.json (4 synthetic sites, 7 autonomy / 7 occupancy cases; 1 missing-channel site(s): station-missing-channel-undeclared(thermal_crossing); 1 site(s) with undeclared ledger fields preserved explicitly) and habitat_farm_water_fixture.json (2 synthetic sites, 3 autonomy / 3 occupancy cases; 0 missing-channel sites). All unmet energy_kwh and treatment_energy_kwh entries in those fixtures are invented dimensionless software quantities (never summed across sites), and COMPUTE_CALIBRATION_T07_MEASUREMENTS_2026-10-11.json records wall seconds only without electrical power telemetry; dimensional daily electricity demand is not_assessed and never imputed (no clinical or chamber power budget).",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "examples/habitat_occupancy_fixture.json; examples/habitat_farm_water_fixture.json; COMPUTE_CALIBRATION_T07_MEASUREMENTS_2026-10-11.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "Literature evidence-auditing CLI only; no wet-lab bench, sequencing instrument, or workstation electrical load is modeled in base-editing-evidence (never imputed).",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "Synthetic bio-lab bench electrical demand from estimateDailyPrintRun: active printer (1.569510 h/day * 0.06 kW = 0.094171 kWh/day, anchored to the 12 V 5 A = 60 W psu-12v rating in src/hardware-costs.js and Krogh/nozzle print duration), laminar hood (3.069510 h/day * 0.25 kW = 0.767377 kWh/day), continuous CO2 incubator (24 h * 0.12 kW = 2.880000 kWh/day), and continuous perfusion pump/microscope/QC (24 h * 0.04 kW = 0.960000 kWh/day). Marked declared_assumption because incubator, hood, and pump wattages are illustrative bench assumptions, not metered hardware draws.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "src/settlement-contribution.js; src/hardware-costs.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 4.701548,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Battery recharge demand for 1.5 flight min/day (4 synthetic sorties) using battery_4s1500 (4S 1500 mAh LiPo = 22.2 Wh at 14.8 V nominal; 80% usable = 17.76 Wh/pack), illustrative 10 min/pack endurance (106.56 W avg draw), and 85% charger_4s_balance efficiency = 3.134118 Wh/day (0.003134 kWh/day); unmeasured placeholder.",
+          "direction": "demand",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "bom/catalog.json; examples/farm-screenhouse-yard-survey.gpx; examples/bunker-corridor-survey.gpx; examples/bunker-corridor-gap-survey.gpx; examples/replay.example.json",
+          "status": "declared_assumption",
+          "value": 0.003134,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "Daily base life-support electrical load from earth-underground profile (5 kW * 24 h = 120 kWh/day; single-module synthetic fixture).",
+          "direction": "demand",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 120.0,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "Daily onsite electrical generation from earth-underground profile (12 kW * 12 h + 0 kW * 12 h = 144 kWh/day; single-module synthetic fixture).",
+          "direction": "supply",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 144.0,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "Daily recurring modeled robot electrical demand: 12 registered Pocket Pal operations * 1 kWh/cycle (12 kWh/day; no unmodeled Pocket Pal charger loss imputed) plus BF-001 recurring daily charger input 8.380952 kWh/day (7.542857 kWh/day delivered at 0.9 efficiency over 7 days; one-time construction energy excluded) = 20.380952 kWh/day.",
+          "direction": "demand",
+          "repo": "humanoid-robotics",
+          "source_ref": "examples/robot-operations-registry.json, examples/operating-cycles-reviewed.json, examples/inert-transfer-sweep-report.json",
+          "status": "derived",
+          "value": 20.380952,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "Computational ocular-pharmacology and synthetic strata-audit repository only; no habitat or wet-lab electrical load is modeled or authorized (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Recurring OCE-CTL-01 (BF-001) daily battery-charging electrical input from operating-handoff ledger (7.542857 kWh/day delivered across dry_yard, agriculture_support, and utility_corridor cycles / 0.9 charging efficiency = 8.380952 kWh/day charger input; utilization 0.42328 of 19.8 kWh/day window). Strictly excludes one-time BUNKER-01 construction energy (246 kWh modeled subtotal; 14 work packages and BF-006 remain null/UNKNOWN).",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "examples/operations/synthetic-operating-handoff.json",
+          "status": "derived",
+          "value": 8.380952,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "Declared synthetic bio-lab bench assumption: 2 benchtop incubators at 0.2 kW continuous (9.6 kWh/day) plus perfusion bench instrumentation at 0.05 kW over 8 runs/day x 3600 s/run (8 h/day -> 0.4 kWh/day) = 10 kWh/day. Perfusion-context fixture supplies run-duration documentation context only; not a pump specification or measured facility draw.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "examples/perfusion-context/fixture.json",
+          "status": "declared_assumption",
+          "value": 10.0,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Daily microscope (0.7275 kWh/day: 1.375 h active at 0.2 kW + 22.625 h standby at 0.02 kW) plus imaging/phenotyping compute workstation (1.52 kWh/day: 1.6 h active [0.35 h pipeline + 1.25 h QC desk] at 0.25 kW + 22.4 h standby at 0.05 kW) = 2.2475 kWh/day using explicitly parameterized synthetic power assumptions (no physical power measurement).",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "declared_assumption",
+          "value": 2.2475,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Declared synthetic CPU-only workstation and local Research Desk service load parameterized by live catalog review workload (0.84 crew-hours/day * 0.25 kW active workstation = 0.21 kWh/day) plus continuous lightweight local Desk server baseline (0.05 kW * 24 h/day = 1.2 kWh/day) = 1.41 kWh/day; excludes GPU folding.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "tools/data/research-progress.json",
+          "status": "declared_assumption",
+          "value": 1.41,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Daily gross farm electrical demand from config/florida-elevated-humid-storm.json and 3-day config/machinery-schedule-example.json: 784.6 kWh/day indoor requested loads (critical + noncritical) + 27.333333 kWh/day mean recurring machinery dispatch (82 kWh / 3 days; one-time construction energy added = 0 kWh). Above-ground Florida PV (444 kWh/day) is not credited as earth-subsurface utility supply, and the overlapping single-day config/yard-schedule-example.json rehearsal (19 kWh/day) is retained as a cross-check only to avoid double-counting.",
+          "direction": "demand",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json",
+          "status": "derived",
+          "value": 811.933333,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "Declared synthetic training-center workstation and local CourseLab reader electrical load: 24.6 crew-hours/day * 0.15 kW/active learner-hour (150 W average workstation, display, and local reader server share) = 3.69 kWh/day across the 30-day horizon; facility HVAC and ambient lighting are excluded and not imputed.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "tools/settlement_contribution.py; content/courses/*/course.json",
+          "status": "declared_assumption",
+          "value": 3.69,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 6,
+      "demand_total": 982.747419,
+      "derived_count": 5,
+      "has_unassessed_gaps": true,
+      "net": -838.747419,
+      "not_assessed_count": 4,
+      "status": "deficit",
+      "supply_total": 144.0
+    },
+    "floor_area_m2": {
+      "contributors": [
+        {
+          "basis": "aerial-workload-study does not model dispatch console, hangar, or staging floor area; not imputed.",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "SYSTEM_DESIGN.md and config/schematics/ectogenesis_platform_v1.json present conceptual functional architectures with unresolved physical dimensions, and platform-requirements-model emits dimensionless capability worksheets only. Zone floor area is not_assessed and not imputed.",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "SYSTEM_DESIGN.md; examples/platform_requirements_fixture.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "Software-only evidence desk; no physical laboratory, growth-room, or archive floor area is modeled in this repository (never imputed).",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "Bench equipment in src/scene.js and assets/*.glb uses original illustrative artwork in arbitrary scene units without physical room dimensions (docs/LAB_FABRICATION_CONTEXT.md). Bench floor area is not imputed.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/scene.js",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Repository models bench components and synthetic local-offset tracks without a landing-pad, hangar, or charging-bay floor-area sizing fixture; not imputed.",
+          "direction": "demand",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "docs/project-context.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "Miniature 3-level synthetic bunker consumer fixture internal floor area (2.0 m * 1.5 m * 3 levels = 9.0 m2); illustrative only, not sized for 24 residents.",
+          "direction": "supply",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/multilevel-construction-resources.json",
+          "status": "derived",
+          "value": 9.0,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "robots/pocket-pal/profile.json and examples/inert-transfer-variants.json record symbolic workspace classes (mobile_biped_corridor_and_bench) without measured robotics bay floor area m2; not imputed.",
+          "direction": "demand",
+          "repo": "humanoid-robotics",
+          "source_ref": "robots/pocket-pal/profile.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "No dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "research/automated-lab-operating-model.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Synthetic OCE-CTL-01 rectangular yard geofence operating footprint from synthetic-yard.json (16.0 m * 12.0 m = 192 m2). Blocked non-habitable BUNKER-01 internal utility enclosure (12 m2; BG-001..015 UNRESOLVED, constructionBlocked=true, nonHabitable=true) is excluded and never claimed as supplied habitat floor area.",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "examples/missions/synthetic-yard.json",
+          "status": "derived",
+          "value": 192.0,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "organoid-oxygen-lab models microscopic sphere radii (radius_um) only and contains no laboratory architectural floor-area fixture; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "docs/MODEL_CARD.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "regen-workbench does not model physical workstation or lab floor area; habitat space allocation belongs to life-support and construction-yard models and is not imputed.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "AGENTS.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Campus ground floor footprint from config/scenario.json via floridafarm.model: indoor grow-zone footprint (240 m2) + packhouse (80 m2) + citrus screenhouse (300 m2) = 620 m2 (supporting 960 m2 stacked indoor canopy; the separate interval fixture config/florida-elevated-humid-storm.json models 180 m2 lit crop area).",
+          "direction": "demand",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "config/scenario.json",
+          "status": "derived",
+          "value": 620.0,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "uniStemCourseSimulators is a courseware and simulation repository without physical classroom or training-center architectural floor-area sizing; not imputed.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 0,
+      "demand_total": 812.0,
+      "derived_count": 3,
+      "has_unassessed_gaps": true,
+      "net": -803.0,
+      "not_assessed_count": 11,
+      "status": "deficit",
+      "supply_total": 9.0
+    },
+    "food_kcal_per_day": {
+      "contributors": [
+        {
+          "basis": "aerial-workload-study does not model crew caloric food demand; not imputed.",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "habitat_occupancy.py rolls up dimensionless unmet food_kg fields across habitat_occupancy_fixture.json (1 site(s) with explicit undeclared markers) and habitat_farm_water_fixture.json (3 autonomy cases) with no kcal/kg conversion and no resident dietary model in artificial-womb-models. Daily food kcal demand remains not_assessed.",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "examples/habitat_occupancy_fixture.json; examples/habitat_farm_water_fixture.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "Plant base-editing records are abstract-only molecular/method evidence (agronomic_or_field_efficacy_established=false) and model neither dietary demand nor caloric food supply; food production stays in the separate farm zone and is never imputed from sequence-conversion records.",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "Biofabrication tissue-model research bench neither produces nor models caloric food supply or demand; not imputed.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "follow-me-drone-agent does not model crew food calories or agricultural yield; not imputed.",
+          "direction": "demand",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "docs/project-context.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "examples/subsurface-profiles.json tracks dry food mass (2.0 kg/day in earth-underground) without a kcal/kg conversion factor; kcal demand is not imputed.",
+          "direction": "demand",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "humanoid-robotics models robot concepts and inert custody logistics only and does not model resident caloric food demand; not imputed.",
+          "direction": "demand",
+          "repo": "humanoid-robotics",
+          "source_ref": "docs/architecture.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "Repository does not model resident caloric demand or food production (not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "OCE models no crew nutrition or agronomic food yield (agronomic_claim_allowed=false in agriculture-support, nonHabitable=true in BUNKER-01).",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "examples/operations/synthetic-agriculture-support-tasks.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "organoid-oxygen-lab models synthetic organoid oxygen transport only and neither produces nor consumes human dietary calories; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "docs/MODEL_CARD.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "regen-workbench models no crew dietary calories or agricultural yield; food production and caloric demand are outside Research Desk scope and not imputed.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "studies/plant-agriculture-boundary-2026-12-01/plant-agriculture-rollup.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "config/scenario.json models placeholder fresh-mass yields across 6 crops totaling 19948 kg/yr (54.652055 kg/day) via floridafarm.model.crop_rows without kcal/kg or edible-fraction conversion factors; food_kcal_per_day is not imputed.",
+          "direction": "supply",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "config/scenario.json; src/floridafarm/model.py",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident caloric food consumption; food supply and demand are modeled outside the training-center courseware repository.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 0,
+      "demand_total": 0.0,
+      "derived_count": 0,
+      "has_unassessed_gaps": true,
+      "net": 0.0,
+      "not_assessed_count": 14,
+      "status": "no_assessed_values",
+      "supply_total": 0.0
+    },
+    "oxygen_kg_per_day": {
+      "contributors": [
+        {
+          "basis": "aerial-workload-study does not model crew metabolic or cabin oxygen demand; not imputed.",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "Both rolled-up fixtures declare oxygen_makeup_enabled=true/true as synthetic context and track dimensionless atmosphere crossings (habitat_occupancy_fixture.json: 1 active site(s), 1 site(s) with undeclared atmosphere channel; habitat_farm_water_fixture.json: 0 active site(s)), while exchange_fixture.json uses dimensionless stocks only. No dimensional O2 mass flow or clinical/physiological oxygen consumption budget is defined or imputed.",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "examples/habitat_occupancy_fixture.json; examples/habitat_farm_water_fixture.json; examples/exchange_fixture.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "No crew occupancy or growth-chamber gas-exchange rate is modeled in base-editing-evidence; oxygen demand and release stay unassessed (never imputed).",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "Microscale slab/Krogh oxygen models (src/oxygen.js, src/vascular-supply.js, src/oxygen-handoff.js) are uncalibrated synthetic transport idealizations (not_a_calibration: true, not_a_pump_flow: true), and incubator gas-exchange demand is not modeled (docs/LAB_FABRICATION_CONTEXT.md). Room-level oxygen demand is not imputed.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "docs/OXYGEN_HANDOFF.md; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Electric quadcopter model uses LiPo packs (battery_4s1500) and does not model oxygen consumption or crew metabolic O2; not imputed.",
+          "direction": "demand",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "bom/catalog.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "Daily crew metabolic O2 demand from earth-underground atmosphere profile (48 crew person-hours/day * 0.035 kg/person-hour = 1.68 kg/day; fixture module).",
+          "direction": "demand",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/atmosphere-profiles.json",
+          "status": "derived",
+          "value": 1.68,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "Daily oxygen supply from earth-underground atmosphere profile (0.9 kg plant release + 1.4 kg makeup O2 = 2.3 kg/day).",
+          "direction": "supply",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/atmosphere-profiles.json",
+          "status": "derived",
+          "value": 2.3,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "humanoid-robotics models electromechanical robot concepts only and does not model crew metabolic or bay oxygen consumption; atmosphere ledgers remain owned by habitat-resource-sandbox (not imputed).",
+          "direction": "demand",
+          "repo": "humanoid-robotics",
+          "source_ref": "docs/architecture.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "No resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "OCE models non-habitable construction equipment and utility enclosures only (nonHabitable=true, BG-015 UNRESOLVED) and models no crew metabolic O2 demand or atmosphere revitalization.",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "projects/bunker01/construction/quality-gates.csv",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "Derived synthetic organoid batch O2 stoichiometry from examples/oxygen-handoff/handoff.json (sphere R=300 um, michaelis-menten, Vmax=0.02 mol/(m^3*s), Km=0.01 mol/m^3; per-organoid uptake=1.906504e-12 mol/s, effectiveness=0.8429 vs well-mixed upper bound). Scaled across 2 incubators x 10 plates x 96 wells x 1 organoid/well = 1920 organoids (0.2171 mL tissue) using 86400 s/day and M_O2=0.0319988 kg/mol -> 0.00001012 kg/day (10.12 mg/day). Illustrative stoichiometry check only; excludes incubator headspace purge gas, assumes no universal %O2-to-dissolved-mol/m^3 conversion, and is never wet-lab calibration.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "examples/oxygen-handoff/handoff.json",
+          "status": "derived",
+          "value": 1.012e-05,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "regen-workbench curates synthetic habitat atmosphere audits read-only and does not model zone-specific metabolic or wet-lab oxygen demand; not imputed.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "studies/habitat-occupancy-2026-11-27/atmosphere-30-cycles.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "rural-florida-agriculture does not model crop photosynthetic O2 release or canopy CO2/O2 gas exchange; oxygen_kg_per_day is not imputed.",
+          "direction": "supply",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "docs/indoor-simulation.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "uniStemCourseSimulators does not model resident metabolic oxygen consumption; habitat atmosphere ledgers are owned by life-support.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 0,
+      "demand_total": 1.68001,
+      "derived_count": 3,
+      "has_unassessed_gaps": true,
+      "net": 0.61999,
+      "not_assessed_count": 12,
+      "status": "surplus_or_balanced",
+      "supply_total": 2.3
+    },
+    "robot_hours_per_day": {
+      "contributors": [
+        {
+          "basis": "aerial-workload-study attaches inert provenance receipts to humanoid-workspace and OCE humanoid work-package targets (controls_robot=false) without modeling robot operating hours; not imputed.",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "domain_survey_evidence.py",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "config/schematics/ectogenesis_platform_v1.json depicts conceptual robotic servicing with human override, but artificial-womb-models defines no hardware servicing schedule or robot-hours budget. Daily robot hours remain not_assessed.",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "SYSTEM_DESIGN.md; config/schematics/ectogenesis_platform_v1.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "Evidence desk runs read-only software audits and does not allocate or schedule humanoid robot labor hours (never imputed).",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "Synthetic supervised robot-tending estimate linked to estimateDailyPrintRun: 6 prints/day * 5 min/print plate/cartridge transfer + 50% tending duty across 1.569510 h/day active extrusion runtime = 1.284755 h/day. Concept-level assumption only; BG-001..015 and robotics authorization remain unresolved.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "src/settlement-contribution.js; docs/LAB_FABRICATION_CONTEXT.md",
+          "status": "declared_assumption",
+          "value": 1.284755,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "examples/farm-screenhouse-yard-survey.gpx notes shared-yard replay awareness with humanoid-robotics, but follow-me-drone-agent does not allocate robot labor hours; not imputed.",
+          "direction": "demand",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "examples/farm-screenhouse-yard-survey.gpx",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "habitat-resource-sandbox models crew maintenance hours only and does not allocate humanoid robot hours directly; not imputed.",
+          "direction": "demand",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/maintenance-profiles.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "Daily simulation-only robot operating hours supplied across requesting zones: 12 registered Pocket Pal operations * 30 min/60 (0.5 h/cycle) = 6 h/day (fabrication-yard 1.5 h, farm 0.5 h, life-support 1.5 h, bio-lab 2.5 h) plus BF-001 recurring outdoor operating ledger 1.671429 h/day (farm) = 7.671429 h/day; simulation-only, no physical operation authorized.",
+          "direction": "supply",
+          "repo": "humanoid-robotics",
+          "source_ref": "examples/robot-operations-registry.json, examples/operating-cycles-reviewed.json, examples/inert-transfer-sweep-report.json",
+          "status": "derived",
+          "value": 7.671429,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "Desk receipt restricts robot custody scope to evidence_and_inert_barcode_logistics_only and notes robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "analysis/export_desk_receipt.py",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Synthetic daily humanoid-concept material-handoff task window from agriculture-support export (humanoid_tote_handoff_window: 60 min = 1 h/day, role_class=humanoid-concept, simulation_only=true, physical_operation_authorized=false). Blocked one-time BUNKER-01 humanoid packages (RI-015/BW-015, RI-019/BW-019, RI-020/BW-020) are excluded.",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "examples/operations/synthetic-agriculture-support-tasks.json",
+          "status": "derived",
+          "value": 1.0,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "organoid-oxygen-lab does not model robotic liquid-handling or articulated lab-automation hours; not imputed.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "docs/MODEL_CARD.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "Daily supervised plate-handling and brightfield acquisition cadence derived from operations-context plan (BW-001, BW-022): 5 imaging sessions * 4 plates / 4 days (5.0 transfers/day * 6.0 min = 0.5 h/day) + 280 frames (195 dev + 85 held-out) / 4 days (70.0 frames/day * 0.75 min = 0.875 h/day) = 1.375 h/day (synthetic fixture).",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+          "status": "derived",
+          "value": 1.375,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "regen-workbench excludes wet-lab robots and physical actuation (see README.md and inert cross-portfolio custody receipts); robot labor hours are not assessed or imputed.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Mean daily role_class='humanoid-concept' scheduled task duration from 3-day config/machinery-schedule-example.json (90 min / 3 days = 0.5 h/day; single-day dry-yard rehearsal config/yard-schedule-example.json schedules 1.5 h on an active tote-handoff day). Tracked/wheeled OCE machinery hours are kept separate.",
+          "direction": "demand",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "config/machinery-schedule-example.json; config/yard-schedule-example.json",
+          "status": "derived",
+          "value": 0.5,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "uniStemCourseSimulators authors educational robotics and mechatronics lessons only and does not allocate physical humanoid robot operating hours; not imputed.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "content/courses/robotics/course.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 1,
+      "demand_total": 4.159755,
+      "derived_count": 4,
+      "has_unassessed_gaps": true,
+      "net": 3.511674,
+      "not_assessed_count": 9,
+      "status": "surplus_or_balanced",
+      "supply_total": 7.671429
+    },
+    "water_l_per_day": {
+      "contributors": [
+        {
+          "basis": "aerial-workload-study does not model potable, process, or cooling water consumption; not imputed.",
+          "direction": "demand",
+          "repo": "aerial-workload-study",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "Rolled up habitat_occupancy_fixture.json (1 site(s) with undeclared water_l / ledger markers preserved without imputation) and habitat_farm_water_fixture.json (2 separate site rows; farm_water_handoff schema=synthetic-farm-water-handoff/1 reservoir_capacity_l=30.0 report_sha256=null; farm minute clock kept separate and never joined or summed across sites). All water_l, reclaimed_water_l, and unmet_withdrawal_l fields are invented dimensionless software quantities; dimensional daily water demand is not_assessed and never imputed (no clinical or perfusion fluid budget).",
+          "direction": "demand",
+          "repo": "artificial-womb-models",
+          "source_ref": "examples/habitat_occupancy_fixture.json; examples/habitat_farm_water_fixture.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "neonatal-support-research"
+        },
+        {
+          "basis": "Catalog audit only (substitutes_for_environmental_control=false); no irrigation, tissue-culture, or wet-lab water demand is modeled here (never imputed).",
+          "direction": "demand",
+          "repo": "base-editing-evidence",
+          "source_ref": "examples/plant-agriculture-rollup/report.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "gene-editing-evidence"
+        },
+        {
+          "basis": "bioprinting-workbench models no fluid washdown, autoclave/pressure-sterilizer steam, or perfusion/media water balance (docs/LAB_FABRICATION_CONTEXT.md states no flow, pressure, or sterility solver runs; src/hardware-costs.js lists 500 mL/month basal medium without bench utility water consumption). Utility water demand is not imputed.",
+          "direction": "demand",
+          "repo": "bioprinting-workbench",
+          "source_ref": "docs/LAB_FABRICATION_CONTEXT.md; src/hardware-costs.js",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "follow-me-drone-agent models electric quadcopter software and BOM parts only; operational water consumption is not modeled or imputed.",
+          "direction": "demand",
+          "repo": "follow-me-drone-agent",
+          "source_ref": "docs/project-context.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "drone-ops"
+        },
+        {
+          "basis": "Daily bulk habitat water demand from earth-underground profile (2 L/h * 24 h = 48 L/day; single-module synthetic fixture).",
+          "direction": "demand",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 48.0,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "Daily local water collection (0.5 L/h * 24 h = 12 L/day) plus 75% steady-state wastewater recovery on 48 L/day demand (36 L/day) = 48 L/day.",
+          "direction": "supply",
+          "repo": "habitat-resource-sandbox",
+          "source_ref": "examples/subsurface-profiles.json",
+          "status": "derived",
+          "value": 48.0,
+          "zone_id": "life-support"
+        },
+        {
+          "basis": "humanoid-robotics models electromechanical robot concepts and inert logistics custody only and does not model robotics bay process or cooling water; water budgets remain owned by habitat-resource-sandbox and rural-florida-agriculture (not imputed).",
+          "direction": "demand",
+          "repo": "humanoid-robotics",
+          "source_ref": "docs/architecture.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "robotics-bay"
+        },
+        {
+          "basis": "No wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+          "direction": "demand",
+          "repo": "iris-color-without-contacts",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "OCE recurring operating-handoff and BUNKER-01 construction-resource ledgers do not model daily yard water consumption (optional seasonal hydrogen-electrolyzer water sensitivity in synthetic-microgrid.json is not an active daily yard allocation); not imputed.",
+          "direction": "demand",
+          "repo": "open-construction-equipment",
+          "source_ref": "examples/operations/synthetic-operating-handoff.json",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "fabrication-yard"
+        },
+        {
+          "basis": "Declared synthetic bio-lab bench assumption: 2 incubators x 0.5 L/day humidification and aqueous media prep (1 L/day) plus volumetric liquid accounting for 8 channels x 8 runs/day x 3600 s at declared median bound 10 uL/min (0.0384 L/day) = 1.0384 L/day. Pure liquid-volume bookkeeping only; no flow-to-oxygen conversion or pump specification is implied.",
+          "direction": "demand",
+          "repo": "organoid-oxygen-lab",
+          "source_ref": "examples/perfusion-context/fixture.json",
+          "status": "declared_assumption",
+          "value": 1.0384,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+          "direction": "demand",
+          "repo": "organoid-phenotyping",
+          "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "bio-lab"
+        },
+        {
+          "basis": "regen-workbench is a software Research Desk and Docker/MCP sidecar; it models no wet-lab or domestic water consumption and does not impute water demand.",
+          "direction": "demand",
+          "repo": "regen-workbench",
+          "source_ref": "AGENTS.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "medical-research"
+        },
+        {
+          "basis": "Daily net external water demand from config/florida-elevated-humid-storm.json averaged across 3-day config/machinery-schedule-example.json: 576 L/day gross withdrawal minus 408.15 L/day internal power-coupled recovery = 167.85 L/day (150 L/day scheduled makeup, 14.516667 L/day mean storm shortfall). Above-ground Florida rainwater harvest is not credited as earth-subsurface utility supply.",
+          "direction": "demand",
+          "repo": "rural-florida-agriculture",
+          "source_ref": "config/florida-elevated-humid-storm.json; config/machinery-schedule-example.json",
+          "status": "derived",
+          "value": 167.85,
+          "zone_id": "farm"
+        },
+        {
+          "basis": "uniStemCourseSimulators models digital STEM courseware, local study calculators, and virtual bench-practice simulations only; training-center facility water demand is not modeled and not imputed.",
+          "direction": "demand",
+          "repo": "uniStemCourseSimulators",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null,
+          "zone_id": "training-center"
+        }
+      ],
+      "declared_assumption_count": 1,
+      "demand_total": 216.8884,
+      "derived_count": 3,
+      "has_unassessed_gaps": true,
+      "net": -168.8884,
+      "not_assessed_count": 11,
+      "status": "deficit",
+      "supply_total": 48.0
+    }
+  },
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-balance-report/1",
+  "services": {
+    "by_service": {
+      "aerial_inspection": {
+        "needers": [
+          {
+            "counterpart_zone": "drone-ops",
+            "description": "Consumes synthetic aerial survey manifests (follow-me-synthetic-survey-evidence/1) and coverage summaries (follow-me-synthetic-survey-coverage/1) from follow-me-drone-agent to populate provenance and dispatch review queues.",
+            "repo": "aerial-workload-study",
+            "status": "derived",
+            "zone_id": "drone-ops"
+          },
+          {
+            "counterpart_zone": "drone-ops",
+            "description": "Requires aerial optical and telemetry yard/site inspection and work-package schedule comparison support coordinated via compare-bunker-schedule with drone-ops; daily drone flight minutes remain not_assessed.",
+            "repo": "open-construction-equipment",
+            "status": "planned",
+            "zone_id": "fabrication-yard"
+          },
+          {
+            "counterpart_zone": "drone-ops",
+            "description": "Planned autonomous perimeter, roof solar array, and citrus screenhouse optical/telemetry inspection support; flight minutes remain not_assessed.",
+            "repo": "rural-florida-agriculture",
+            "status": "planned",
+            "zone_id": "farm"
+          }
+        ],
+        "provider_zone_declared": "drone-ops",
+        "providers": [
+          {
+            "counterpart_zone": "farm",
+            "description": "Synthetic offline replay of farm screenhouse-yard perimeter and subsurface bunker-corridor aerial optical/telemetry inspection sorties (farm-screenhouse-yard-survey.gpx, bunker-corridor-survey.gpx, and fleet_survey.py); software-fixture bookkeeping only, no real flight.",
+            "repo": "follow-me-drone-agent",
+            "status": "derived",
+            "zone_id": "drone-ops"
+          }
+        ]
+      },
+      "aerial_task_scheduling": {
+        "needers": [
+          {
+            "counterpart_zone": "drone-ops",
+            "description": "Needs aerial workload auditing, sortie dispatch scheduling, and coverage-gap evidence review from aerial-workload-study over exported synthetic-aerial-handoffs/1 and survey evidence manifests.",
+            "repo": "follow-me-drone-agent",
+            "status": "derived",
+            "zone_id": "drone-ops"
+          }
+        ],
+        "provider_zone_declared": "drone-ops",
+        "providers": [
+          {
+            "counterpart_zone": null,
+            "description": "Synthetic aerial handoff auditing (audit.py), multi-domain survey provenance bookkeeping (domain_survey_evidence.py, batch_domain_rollup.py), and settlement aerial-dispatch queue summaries grouped by target zone/domain with fail-closed non-authorization markers.",
+            "repo": "aerial-workload-study",
+            "status": "derived",
+            "zone_id": "drone-ops"
+          }
+        ]
+      },
+      "air_revitalization": {
+        "needers": [
+          {
+            "counterpart_zone": "life-support",
+            "description": "Needs dimensional O2 replenishment and CO2 scrubbing supply from life-support beyond the synthetic oxygen_makeup_enabled context and dimensionless atmosphere crossing markers rolled up from examples/habitat_occupancy_fixture.json.",
+            "repo": "artificial-womb-models",
+            "status": "planned",
+            "zone_id": "neonatal-support-research"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Needs settlement atmosphere oxygen replenishment to balance derived synthetic organoid batch O2 uptake (excludes unmodeled headspace purge gas).",
+            "repo": "organoid-oxygen-lab",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          }
+        ],
+        "provider_zone_declared": "life-support",
+        "providers": [
+          {
+            "counterpart_zone": null,
+            "description": "Synthetic oxygen replenishment and energy-limited CO2 scrubbing ledger from examples/atmosphere-profiles.json.",
+            "repo": "habitat-resource-sandbox",
+            "status": "derived",
+            "zone_id": "life-support"
+          }
+        ]
+      },
+      "crew_training": {
+        "needers": [
+          {
+            "counterpart_zone": "training-center",
+            "description": "Requires operator training for aerial handoff snapshot audits, delayed evidence review queues, skipped-point coverage triage, and human-gate boundaries.",
+            "repo": "aerial-workload-study",
+            "status": "planned",
+            "zone_id": "drone-ops"
+          },
+          {
+            "counterpart_zone": "training-center",
+            "description": "Planned evidence-scope literacy modules separating classical ABE/CBE conversion chemistry, nested cell-count denominators, missing catalog rows vs. source-reported no-signal findings, and linked correction identifiers (including PMID 40275090); no guide design or wet-lab protocol training.",
+            "repo": "base-editing-evidence",
+            "status": "planned",
+            "zone_id": "gene-editing-evidence"
+          },
+          {
+            "counterpart_zone": "training-center",
+            "description": "Requires operator training modules covering habitat outage budgets, water recovery intervals, and settlement balance reconciliation.",
+            "repo": "habitat-resource-sandbox",
+            "status": "planned",
+            "zone_id": "life-support"
+          },
+          {
+            "counterpart_zone": "training-center",
+            "description": "Needs operator supervision training and shared-workspace scheduling exercises grounded in examples/course-scheduling-fixture.json and the uniStem humanoid-workspace lab schedule (link-only boundary preserved).",
+            "repo": "humanoid-robotics",
+            "status": "derived",
+            "zone_id": "robotics-bay"
+          },
+          {
+            "counterpart_zone": "training-center",
+            "description": "Requires interactive simulation training modules covering OCE-CTL-01 manual and supervisory safety boundaries, BUNKER-01 human-gate reviews, and proposed maintenance procedures.",
+            "repo": "open-construction-equipment",
+            "status": "planned",
+            "zone_id": "fabrication-yard"
+          }
+        ],
+        "provider_zone_declared": "training-center",
+        "providers": [
+          {
+            "counterpart_zone": null,
+            "description": "Provides 33 partial, unreviewed, formative-only interactive STEM, habitat, agriculture, construction, bioengineering, and robotics courses (738 authored lessons mapped across all 10 settlement-001 zones), local study calculators, and virtual bench-practice protocols. No academic credit, accreditation, university equivalency, course completion, or operational competency is claimed.",
+            "repo": "uniStemCourseSimulators",
+            "status": "derived",
+            "zone_id": "training-center"
+          }
+        ]
+      },
+      "crop_trait_evidence": {
+        "needers": [
+          {
+            "counterpart_zone": "gene-editing-evidence",
+            "description": "Requires pinned plant/crop base-editing denominator rollups and correction links from base-editing-evidence; currently indexed and bytes_verified in Research Desk (plant-agriculture-boundary, editing-independent-unit-coverage; scientific_review unrecorded).",
+            "repo": "regen-workbench",
+            "status": "evidence_only",
+            "zone_id": "medical-research"
+          },
+          {
+            "counterpart_zone": "gene-editing-evidence",
+            "description": "Link-only cross-map (docs/plant-trait-evidence-linkage.md) to sibling base-editing-evidence plant-stage records (plant-cbe-2017, plant-cbe-offtargets-2019, rice-seedcoat-cbe-2021); evidence only with substitutes_for_environmental_control=false and no sequence/guide/dose.",
+            "repo": "rural-florida-agriculture",
+            "status": "evidence_only",
+            "zone_id": "farm"
+          }
+        ],
+        "provider_zone_declared": "gene-editing-evidence",
+        "providers": [
+          {
+            "counterpart_zone": "farm",
+            "description": "Descriptive crop-trait base-editing evidence handoff from examples/plant-agriculture-rollup/report.json (sha256=33c218d1abbd2c7f30a800bf0a78c8cfe6cb5cb39ebc21b159fbdb97debf8e1e): 3 plant-stage studies (plant-cbe-2017, plant-cbe-offtargets-2019, rice-seedcoat-cbe-2021), 3 observations (reported_count=0, missing_count=3, reported_no_signal=0), 3 plant-addendum entries, 1 linked author-correction identifier (PMID 40275090), and 12 undocumented denominator-gap count fields (0 documented). Evidence-only boundary: descriptive_only=true, confirmatory_claim_allowed=false, agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false.",
+            "repo": "base-editing-evidence",
+            "status": "evidence_only",
+            "zone_id": "gene-editing-evidence"
+          }
+        ]
+      },
+      "equipment_maintenance": {
+        "needers": [
+          {
+            "counterpart_zone": "fabrication-yard",
+            "description": "Needs mechanical, motor/bearing, ESC, and airframe bench inspection and repair support once prototype hardware exists (synthetic planning only).",
+            "repo": "follow-me-drone-agent",
+            "status": "planned",
+            "zone_id": "drone-ops"
+          },
+          {
+            "counterpart_zone": "fabrication-yard",
+            "description": "Requires scrubber, water-treatment, and heat-rejection repair support and spare replenishment.",
+            "repo": "habitat-resource-sandbox",
+            "status": "derived",
+            "zone_id": "life-support"
+          },
+          {
+            "counterpart_zone": "fabrication-yard",
+            "description": "Needs mechanical, electrical, actuator, and powertrain inspection and repair support for Pocket Pal and BF-001 concept platforms once subsystem bench qualification exists.",
+            "repo": "humanoid-robotics",
+            "status": "planned",
+            "zone_id": "robotics-bay"
+          },
+          {
+            "counterpart_zone": "fabrication-yard",
+            "description": "Planned mechanical, hydraulic, and electrical maintenance and spares support for pump skids, dehumidification, packhouse refrigeration, and yard machinery; failure rates and spare masses are not modeled here.",
+            "repo": "rural-florida-agriculture",
+            "status": "planned",
+            "zone_id": "farm"
+          }
+        ],
+        "provider_zone_declared": "fabrication-yard",
+        "providers": [
+          {
+            "counterpart_zone": null,
+            "description": "Proposed non-OEM inspection and repair planning across 20 SVC-001..SVC-020 service intervals and 8 PR-001..PR-008 procedures for OCE-CTL-01 machinery and shared utility/robot rigs (not an OEM schedule; physical servicing unauthorized).",
+            "repo": "open-construction-equipment",
+            "status": "derived",
+            "zone_id": "fabrication-yard"
+          }
+        ]
+      },
+      "evidence_desk": {
+        "needers": [
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Needs reproducible cross-study evidence cataloging and SHA-256 verification via medical-research (aligned with optional read-only wombmodels desk-status discovery; synthetic outputs are never registered as biological assays).",
+            "repo": "artificial-womb-models",
+            "status": "evidence_only",
+            "zone_id": "neonatal-support-research"
+          },
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Needs cross-study Research Desk catalog indexing, SHA-256 byte-custody verification, and availability-status separation via export-desk-receipt (baseevidence-desk-receipt/1) and pinned rollup snapshots; link-only custody without importing external clinical or rejuvenation claims.",
+            "repo": "base-editing-evidence",
+            "status": "evidence_only",
+            "zone_id": "gene-editing-evidence"
+          },
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Needs reproducible cross-study evidence cataloging, SHA-256 verification, and Research Desk publishing (regen-workbench) to keep synthetic workbench outputs separated from published open-access literature.",
+            "repo": "bioprinting-workbench",
+            "status": "evidence_only",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Requires Research Desk cross-study provenance publishing and SHA-256 receipt indexing (regen-workbench) for deterministic iris-color-without-contacts desk receipts (human_intervention_authorized=false, scientific_review=not_established_by_this_tool).",
+            "repo": "iris-color-without-contacts",
+            "status": "evidence_only",
+            "zone_id": "medical-research"
+          },
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Relies on regen-workbench reproducible evidence cataloging, SHA-256 verification, and non-claim provenance tracking across bio-lab artifacts.",
+            "repo": "organoid-oxygen-lab",
+            "status": "evidence_only",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Publishes hash-bound regen-workbench/evaluation-receipt/1 development agreement audits and blinded annotation-pilot packets into regen-workbench ResearchDesk.",
+            "repo": "organoid-phenotyping",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Planned link-only evidence-desk provenance coordination for reproducible cross-study citations and availability-status alignment in bioengineering and regenerative-biology courses.",
+            "repo": "uniStemCourseSimulators",
+            "status": "planned",
+            "zone_id": "training-center"
+          }
+        ],
+        "provider_zone_declared": "medical-research",
+        "providers": [
+          {
+            "counterpart_zone": null,
+            "description": "Cross-study reproducible Research Desk catalog (29/29 available and 29/29 bytes_verified cards, 52/52 pinned artifacts; scientific_review unrecorded), offline SHA-256 receipt and dossier verification, and settlement bio/medical evidence-stream coverage tracking (2/6 indexed and verified, 4 pending Desk curation).",
+            "repo": "regen-workbench",
+            "status": "derived",
+            "zone_id": "medical-research"
+          }
+        ]
+      },
+      "excavation_and_earthworks": {
+        "needers": [
+          {
+            "counterpart_zone": "fabrication-yard",
+            "description": "Requires subsurface excavation and staged bunker build packages tracked via construction_import.py and multilevel_import.py (BG-001..015 unresolved).",
+            "repo": "habitat-resource-sandbox",
+            "status": "derived",
+            "zone_id": "life-support"
+          },
+          {
+            "counterpart_zone": "fabrication-yard",
+            "description": "Coordinates tracked-concept and wheeled-concept dry-yard staging tasks referencing pinned BUNKER-01 manifest assets (BF-001, BF-002, BF-003, BF-006) and work-package identities (BW-004, BW-005, BW-008, BW-009, BW-016); one-time construction energy stays separate (0 kWh added) and BG-001..015 remain UNRESOLVED.",
+            "repo": "rural-florida-agriculture",
+            "status": "derived",
+            "zone_id": "farm"
+          }
+        ],
+        "provider_zone_declared": "fabrication-yard",
+        "providers": [
+          {
+            "counterpart_zone": "life-support",
+            "description": "Synthetic subsurface/site excavation, grading, trenching, and bulk earthmoving quantity/schedule modeling (BUNKER-01 109.5 m3 geometric excavation; constructionAuthorized=false, constructionBlocked=true, BG-001..015 UNRESOLVED, BF-002/BF-003/BF-004 fleet concepts missing; simulation only).",
+            "repo": "open-construction-equipment",
+            "status": "planned",
+            "zone_id": "fabrication-yard"
+          }
+        ]
+      },
+      "fabrication_bay_time": {
+        "needers": [
+          {
+            "counterpart_zone": "fabrication-yard",
+            "description": "Needs shared workshop 3D-printing and fabrication capacity for PETG/PLA airframe, propeller-guard, camera-mount, and tag-enclosure spares plus DIY motor tooling (cad/ and bom/ designs are unprinted and untested).",
+            "repo": "follow-me-drone-agent",
+            "status": "planned",
+            "zone_id": "drone-ops"
+          },
+          {
+            "counterpart_zone": "fabrication-yard",
+            "description": "Needs shared workshop machining, welding, and part fabrication bay capacity for future humanoid robot structural spares, brackets, and inert fixture hardware (Stage 3 fabrication remains blocked; manufacturing_release is false).",
+            "repo": "humanoid-robotics",
+            "status": "planned",
+            "zone_id": "robotics-bay"
+          }
+        ],
+        "provider_zone_declared": "fabrication-yard",
+        "providers": [
+          {
+            "counterpart_zone": null,
+            "description": "Shared workshop machining, welding, and part fabrication capacity covering humanoid robot parts (robotics-bay) and drone airframe/mount parts (drone-ops) as well as OCE-CTL-01 machinery and attachment parts (synthetic simulation-only declaration; fabricationRelease=false, constructionAuthorized=false).",
+            "repo": "open-construction-equipment",
+            "status": "planned",
+            "zone_id": "fabrication-yard"
+          }
+        ]
+      },
+      "food_supply": {
+        "needers": [
+          {
+            "counterpart_zone": "farm",
+            "description": "Requires dry food production to satisfy daily habitat food demand tracked in examples/subsurface-profiles.json.",
+            "repo": "habitat-resource-sandbox",
+            "status": "derived",
+            "zone_id": "life-support"
+          }
+        ],
+        "provider_zone_declared": "farm",
+        "providers": [
+          {
+            "counterpart_zone": "life-support",
+            "description": "Controlled-environment crop production concept totaling 19948 kg/yr (54.652055 kg/day) placeholder fresh mass across 6 crops in config/scenario.json; caloric food_kcal_per_day remains not_assessed and no agronomic or food-safety claim is made.",
+            "repo": "rural-florida-agriculture",
+            "status": "derived",
+            "zone_id": "farm"
+          }
+        ]
+      },
+      "ocular_pharmacology_evidence": {
+        "needers": [
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Requires pinned non-clinical ocular pharmacology and paired-washout audit receipts from iris-color-without-contacts; staged in cross-portfolio receipts and currently pending explicit curation into tools/data/research-progress.json.",
+            "repo": "regen-workbench",
+            "status": "evidence_only",
+            "zone_id": "medical-research"
+          }
+        ],
+        "provider_zone_declared": "medical-research",
+        "providers": [
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Non-clinical ocular pharmacology and iris-pigmentation evidence auditing, pinned paired-washout verification (4 scenarios, 2 outputs, 4 sources, mandatory old_fraction readout, declared-vs-reported coverage verified), and descriptive per-scenario strata auditing (3 scenarios: kt939_thiamidol_ratio_1_50_boundary: 3 evaluable / 1 unevaluable / 2 missing; tpc2_a1_p_ladder_1_05_to_105uM_exploratory: 2 evaluable / 2 unevaluable / 1 missing; paired_washout_qc_and_uncollected_controls: 1 evaluable / 2 unevaluable / 1 missing; no scenario pooling, no Wilson intervals). Synthetic software checks only; no clinical or therapeutic claims.",
+            "repo": "iris-color-without-contacts",
+            "status": "evidence_only",
+            "zone_id": "medical-research"
+          }
+        ]
+      },
+      "organoid_phenotype_readout": {
+        "needers": [
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Needs brightfield and morphological organoid phenotyping metrics and operations-context readouts (organoid-phenotyping) to contextualize printed-construct research plans without claiming biological validation.",
+            "repo": "bioprinting-workbench",
+            "status": "planned",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Consumes organoid-phenotyping organoid-size-interval-handoff/1 radius intervals for illustrative uncalibrated size-sensitivity evaluations and sweeps.",
+            "repo": "organoid-oxygen-lab",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Requires pinned morphological size-interval handoff and phenotyping boundary artifacts from organoid-phenotyping for Desk review; staged in cross-portfolio receipts and currently pending explicit curation into tools/data/research-progress.json.",
+            "repo": "regen-workbench",
+            "status": "evidence_only",
+            "zone_id": "medical-research"
+          }
+        ],
+        "provider_zone_declared": "bio-lab",
+        "providers": [
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Brightfield whole-organoid mask morphology tables, development-only agreement audits, explicit equivalent-radius size-interval handoffs (organoid-size-interval-handoff/1), and synthetic operations-context imaging cadence estimates (2D geometry only; no viability, maturation, diagnostic, or clinical claim).",
+            "repo": "organoid-phenotyping",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          }
+        ]
+      },
+      "oxygen_transport_modeling": {
+        "needers": [
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Needs comparative diffusion-reaction oxygen transport modeling from bio-lab to complement artificial-womb-models's dimensionless two-compartment transport and spatial-delivery fixtures (non-clinical modeling only).",
+            "repo": "artificial-womb-models",
+            "status": "planned",
+            "zone_id": "neonatal-support-research"
+          },
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Needs spherical organoid diffusion-reaction comparison (organoid-oxygen-lab) against exported slab and Krogh planar-limit synthetic-oxygen-profile/1 handoffs; illustrative model-form sensitivity only, never calibration.",
+            "repo": "bioprinting-workbench",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Hands off explicitly calibrated development-only equivalent-radius bounds via organoid-size-interval-handoff/1 to organoid-oxygen-lab for downstream diffusion-reaction sensitivity analysis.",
+            "repo": "organoid-phenotyping",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Requires pinned spherical mesh-convergence and size-sensitivity oxygen-transport receipts from organoid-oxygen-lab for Desk review; staged in cross-portfolio receipts and currently pending explicit curation into tools/data/research-progress.json.",
+            "repo": "regen-workbench",
+            "status": "evidence_only",
+            "zone_id": "medical-research"
+          }
+        ],
+        "provider_zone_declared": "bio-lab",
+        "providers": [
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Provides steady and transient spherical diffusion-reaction oxygen transport models, deterministic synthetic-oxygen-profile/1 handoffs, cross-geometry slab comparisons, and illustrative batch oxygen-uptake stoichiometry calculations.",
+            "repo": "organoid-oxygen-lab",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          }
+        ]
+      },
+      "perfusion_life_support_modeling": {
+        "needers": [
+          {
+            "counterpart_zone": "neonatal-support-research",
+            "description": "Requires pinned dimensionless support-interface consumer summaries and receipts from artificial-womb-models; currently indexed and bytes_verified in Research Desk (habitat-support-interface; scientific_review unrecorded).",
+            "repo": "regen-workbench",
+            "status": "evidence_only",
+            "zone_id": "medical-research"
+          }
+        ],
+        "provider_zone_declared": "neonatal-support-research",
+        "providers": [
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Dimensionless perfusion, exchange, and habitat-occupancy support-interface rollup modeling (synthetic non-clinical research only; bridged 6 sites, 10 autonomy cases, and 10 occupancy cases across habitat_occupancy_fixture.json and habitat_farm_water_fixture.json, preserving 1 missing-channel site(s), 1 undeclared-ledger site(s), and 0 declared channel-uncertainty site(s) without emitting readiness or clinical safety scores).",
+            "repo": "artificial-womb-models",
+            "status": "derived",
+            "zone_id": "neonatal-support-research"
+          }
+        ]
+      },
+      "power_and_water_utilities": {
+        "needers": [
+          {
+            "counterpart_zone": "life-support",
+            "description": "Requires settlement electrical bus and utility support for dispatch workstations and drone-ops coordination; quantitative power and water loads remain not_assessed in this repository.",
+            "repo": "aerial-workload-study",
+            "status": "not_assessed",
+            "zone_id": "drone-ops"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Needs dimensional electrical bus and bulk/recycled water utility coupling from life-support beyond the current dimensionless synthetic-habitat-support-interface-input/1 bookkeeping fixtures; real habitat coupling remains open work.",
+            "repo": "artificial-womb-models",
+            "status": "planned",
+            "zone_id": "neonatal-support-research"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Needs shared settlement electrical bus power (4.701548 kWh/day synthetic bench estimate) and future wet-bench water utility allocation (bench water demand currently not_assessed).",
+            "repo": "bioprinting-workbench",
+            "status": "declared_assumption",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Needs daily electrical utility bus power for 4S 1500 mAh LiPo balance charging (battery_4s1500 and charger_4s_balance in bom/catalog.json); water demand is not_assessed.",
+            "repo": "follow-me-drone-agent",
+            "status": "declared_assumption",
+            "zone_id": "drone-ops"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Needs shared electrical bus charging supply (20.380952 kWh/day modeled recurring demand: 12 kWh/day Pocket Pal + 8.380952 kWh/day BF-001 charger input) coordinated with habitat shared-bus reserve-margin replays; robotics bay water demand remains not_assessed.",
+            "repo": "humanoid-robotics",
+            "status": "derived",
+            "zone_id": "robotics-bay"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Planned habitat utility coordination with life-support for any future owner-authorized study infrastructure; no physical wet-lab or clinical utility demand is currently assessed or authorized.",
+            "repo": "iris-color-without-contacts",
+            "status": "planned",
+            "zone_id": "medical-research"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Requires daily electrical bus supply (8.380952 kWh/day charger input from synthetic-operating-handoff.json) for OCE-CTL-01 battery charging and utility coordination with life-support; daily water demand remains not_assessed.",
+            "repo": "open-construction-equipment",
+            "status": "derived",
+            "zone_id": "fabrication-yard"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Needs electrical bus power and aqueous lab water for declared synthetic incubator heating/control, humidification, and perfusion liquid-volume assumptions.",
+            "repo": "organoid-oxygen-lab",
+            "status": "declared_assumption",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Requires daily electrical bus power for benchtop brightfield microscope and phenotyping compute workstation (2.2475 kWh/day declared assumption; water utility demand remains not_assessed).",
+            "repo": "organoid-phenotyping",
+            "status": "declared_assumption",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Requires continuous shared-bus electrical supply for the CPU-only local Research Desk host and review workstation (1.41 kWh/day declared assumption; water demand not assessed).",
+            "repo": "regen-workbench",
+            "status": "declared_assumption",
+            "zone_id": "medical-research"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Requires 811.933333 kWh/day gross electrical supply and 167.85 L/day net external makeup water (reconcilable via synthetic-farm-water-handoff/2) from life-support utilities.",
+            "repo": "rural-florida-agriculture",
+            "status": "derived",
+            "zone_id": "farm"
+          },
+          {
+            "counterpart_zone": "life-support",
+            "description": "Requires shared electrical bus supply (3.69 kWh/day declared synthetic workstation and local reader assumption) from life-support.",
+            "repo": "uniStemCourseSimulators",
+            "status": "declared_assumption",
+            "zone_id": "training-center"
+          }
+        ],
+        "provider_zone_declared": "life-support",
+        "providers": [
+          {
+            "counterpart_zone": null,
+            "description": "Shared electrical bus and recycled/local water ledger modeled for earth-subsurface and comparative Moon/Mars/underwater/orbital profiles.",
+            "repo": "habitat-resource-sandbox",
+            "status": "derived",
+            "zone_id": "life-support"
+          }
+        ]
+      },
+      "robot_labor": {
+        "needers": [
+          {
+            "counterpart_zone": "robotics-bay",
+            "description": "Needs supervised robot tending (1.284755 h/day synthetic estimate) for enclosed extrusion print-cycle monitoring and cartridge/plate handling; concept-level assumption with BG-001..015 and robotics authorization unresolved.",
+            "repo": "bioprinting-workbench",
+            "status": "declared_assumption",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "robotics-bay",
+            "description": "Requires supervised digital humanoid robot assistance for tagged-tote material handoff (1 h/day window in agriculture-support) and conceptual confined-space tool/valve/sensor tasks (RI-015/BW-015, RI-019/BW-019, RI-020/BW-020; BG-009, BG-010, BG-012 UNRESOLVED).",
+            "repo": "open-construction-equipment",
+            "status": "derived",
+            "zone_id": "fabrication-yard"
+          },
+          {
+            "counterpart_zone": "robotics-bay",
+            "description": "Requires supervised robotic plate retrieval, microscope stage loading/unloading, and brightfield capture cadence (1.375 robot-hours/day in synthetic cadence fixture).",
+            "repo": "organoid-phenotyping",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "robotics-bay",
+            "description": "Requires 0.5 h/day mean supervised humanoid-concept robot labor for dry-yard inert tote-handoff tasks (config/machinery-schedule-example.json; 1.5 h in single-day config/yard-schedule-example.json).",
+            "repo": "rural-florida-agriculture",
+            "status": "derived",
+            "zone_id": "farm"
+          }
+        ],
+        "provider_zone_declared": "robotics-bay",
+        "providers": [
+          {
+            "counterpart_zone": null,
+            "description": "Supervised simulation-only robot labor capacity (7.671429 h/day: 6 h/day Pocket Pal humanoid concept + 1.671429 h/day BF-001 recurring outdoor cycles) mapped across requesting settlement zones (farm, fabrication-yard, bio-lab, life-support) via the per-zone robot_labor allocation view; no physical operation or hardware readiness claimed.",
+            "repo": "humanoid-robotics",
+            "status": "derived",
+            "zone_id": "robotics-bay"
+          }
+        ]
+      },
+      "tissue_model_research": {
+        "needers": [
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Consumes bioprinting-workbench slab/Krogh synthetic-oxygen-profile/1 handoffs for illustrative normalized cross-geometry comparisons (not physical equivalence).",
+            "repo": "organoid-oxygen-lab",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          },
+          {
+            "counterpart_zone": "bio-lab",
+            "description": "Requires pinned inert bioprinting slab/custody receipts and vascular-supply boundary artifacts from bioprinting-workbench for Desk review; staged in cross-portfolio receipts and currently pending explicit curation into tools/data/research-progress.json.",
+            "repo": "regen-workbench",
+            "status": "evidence_only",
+            "zone_id": "medical-research"
+          }
+        ],
+        "provider_zone_declared": "bio-lab",
+        "providers": [
+          {
+            "counterpart_zone": "medical-research",
+            "description": "Provides synthetic bioprinting geometry, Krogh/slab vascular oxygen-supply idealizations (synthetic-oxygen-profile/1), nozzle-shear reference calculations, daily print-run resource estimates, and Research Desk exchange bundles for medical-research review (illustrative only; no biological, viability, or clinical readiness claimed).",
+            "repo": "bioprinting-workbench",
+            "status": "derived",
+            "zone_id": "bio-lab"
+          }
+        ]
+      }
+    },
+    "cross_zone_edges": [
+      {
+        "direction": "needs",
+        "from_repo": "bioprinting-workbench",
+        "from_zone": "bio-lab",
+        "service_id": "evidence_desk",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "bioprinting-workbench",
+        "from_zone": "bio-lab",
+        "service_id": "organoid_phenotype_readout",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "bioprinting-workbench",
+        "from_zone": "bio-lab",
+        "service_id": "oxygen_transport_modeling",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "bioprinting-workbench",
+        "from_zone": "bio-lab",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "bioprinting-workbench",
+        "from_zone": "bio-lab",
+        "service_id": "robot_labor",
+        "to_zone": "robotics-bay"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "bioprinting-workbench",
+        "from_zone": "bio-lab",
+        "service_id": "tissue_model_research",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-oxygen-lab",
+        "from_zone": "bio-lab",
+        "service_id": "air_revitalization",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-oxygen-lab",
+        "from_zone": "bio-lab",
+        "service_id": "evidence_desk",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-oxygen-lab",
+        "from_zone": "bio-lab",
+        "service_id": "organoid_phenotype_readout",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "organoid-oxygen-lab",
+        "from_zone": "bio-lab",
+        "service_id": "oxygen_transport_modeling",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-oxygen-lab",
+        "from_zone": "bio-lab",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-oxygen-lab",
+        "from_zone": "bio-lab",
+        "service_id": "tissue_model_research",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-phenotyping",
+        "from_zone": "bio-lab",
+        "service_id": "evidence_desk",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "organoid-phenotyping",
+        "from_zone": "bio-lab",
+        "service_id": "organoid_phenotype_readout",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-phenotyping",
+        "from_zone": "bio-lab",
+        "service_id": "oxygen_transport_modeling",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-phenotyping",
+        "from_zone": "bio-lab",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "organoid-phenotyping",
+        "from_zone": "bio-lab",
+        "service_id": "robot_labor",
+        "to_zone": "robotics-bay"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "aerial-workload-study",
+        "from_zone": "drone-ops",
+        "service_id": "aerial_inspection",
+        "to_zone": "drone-ops"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "aerial-workload-study",
+        "from_zone": "drone-ops",
+        "service_id": "crew_training",
+        "to_zone": "training-center"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "aerial-workload-study",
+        "from_zone": "drone-ops",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "follow-me-drone-agent",
+        "from_zone": "drone-ops",
+        "service_id": "aerial_inspection",
+        "to_zone": "farm"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "follow-me-drone-agent",
+        "from_zone": "drone-ops",
+        "service_id": "aerial_task_scheduling",
+        "to_zone": "drone-ops"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "follow-me-drone-agent",
+        "from_zone": "drone-ops",
+        "service_id": "equipment_maintenance",
+        "to_zone": "fabrication-yard"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "follow-me-drone-agent",
+        "from_zone": "drone-ops",
+        "service_id": "fabrication_bay_time",
+        "to_zone": "fabrication-yard"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "follow-me-drone-agent",
+        "from_zone": "drone-ops",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "open-construction-equipment",
+        "from_zone": "fabrication-yard",
+        "service_id": "aerial_inspection",
+        "to_zone": "drone-ops"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "open-construction-equipment",
+        "from_zone": "fabrication-yard",
+        "service_id": "crew_training",
+        "to_zone": "training-center"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "open-construction-equipment",
+        "from_zone": "fabrication-yard",
+        "service_id": "excavation_and_earthworks",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "open-construction-equipment",
+        "from_zone": "fabrication-yard",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "open-construction-equipment",
+        "from_zone": "fabrication-yard",
+        "service_id": "robot_labor",
+        "to_zone": "robotics-bay"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "rural-florida-agriculture",
+        "from_zone": "farm",
+        "service_id": "aerial_inspection",
+        "to_zone": "drone-ops"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "rural-florida-agriculture",
+        "from_zone": "farm",
+        "service_id": "crop_trait_evidence",
+        "to_zone": "gene-editing-evidence"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "rural-florida-agriculture",
+        "from_zone": "farm",
+        "service_id": "equipment_maintenance",
+        "to_zone": "fabrication-yard"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "rural-florida-agriculture",
+        "from_zone": "farm",
+        "service_id": "excavation_and_earthworks",
+        "to_zone": "fabrication-yard"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "rural-florida-agriculture",
+        "from_zone": "farm",
+        "service_id": "food_supply",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "rural-florida-agriculture",
+        "from_zone": "farm",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "rural-florida-agriculture",
+        "from_zone": "farm",
+        "service_id": "robot_labor",
+        "to_zone": "robotics-bay"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "base-editing-evidence",
+        "from_zone": "gene-editing-evidence",
+        "service_id": "crew_training",
+        "to_zone": "training-center"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "base-editing-evidence",
+        "from_zone": "gene-editing-evidence",
+        "service_id": "crop_trait_evidence",
+        "to_zone": "farm"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "base-editing-evidence",
+        "from_zone": "gene-editing-evidence",
+        "service_id": "evidence_desk",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "habitat-resource-sandbox",
+        "from_zone": "life-support",
+        "service_id": "crew_training",
+        "to_zone": "training-center"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "habitat-resource-sandbox",
+        "from_zone": "life-support",
+        "service_id": "equipment_maintenance",
+        "to_zone": "fabrication-yard"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "habitat-resource-sandbox",
+        "from_zone": "life-support",
+        "service_id": "excavation_and_earthworks",
+        "to_zone": "fabrication-yard"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "habitat-resource-sandbox",
+        "from_zone": "life-support",
+        "service_id": "food_supply",
+        "to_zone": "farm"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "iris-color-without-contacts",
+        "from_zone": "medical-research",
+        "service_id": "evidence_desk",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "iris-color-without-contacts",
+        "from_zone": "medical-research",
+        "service_id": "ocular_pharmacology_evidence",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "iris-color-without-contacts",
+        "from_zone": "medical-research",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "regen-workbench",
+        "from_zone": "medical-research",
+        "service_id": "crop_trait_evidence",
+        "to_zone": "gene-editing-evidence"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "regen-workbench",
+        "from_zone": "medical-research",
+        "service_id": "ocular_pharmacology_evidence",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "regen-workbench",
+        "from_zone": "medical-research",
+        "service_id": "organoid_phenotype_readout",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "regen-workbench",
+        "from_zone": "medical-research",
+        "service_id": "oxygen_transport_modeling",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "regen-workbench",
+        "from_zone": "medical-research",
+        "service_id": "perfusion_life_support_modeling",
+        "to_zone": "neonatal-support-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "regen-workbench",
+        "from_zone": "medical-research",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "regen-workbench",
+        "from_zone": "medical-research",
+        "service_id": "tissue_model_research",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "artificial-womb-models",
+        "from_zone": "neonatal-support-research",
+        "service_id": "air_revitalization",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "artificial-womb-models",
+        "from_zone": "neonatal-support-research",
+        "service_id": "evidence_desk",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "artificial-womb-models",
+        "from_zone": "neonatal-support-research",
+        "service_id": "oxygen_transport_modeling",
+        "to_zone": "bio-lab"
+      },
+      {
+        "direction": "provides",
+        "from_repo": "artificial-womb-models",
+        "from_zone": "neonatal-support-research",
+        "service_id": "perfusion_life_support_modeling",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "artificial-womb-models",
+        "from_zone": "neonatal-support-research",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "humanoid-robotics",
+        "from_zone": "robotics-bay",
+        "service_id": "crew_training",
+        "to_zone": "training-center"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "humanoid-robotics",
+        "from_zone": "robotics-bay",
+        "service_id": "equipment_maintenance",
+        "to_zone": "fabrication-yard"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "humanoid-robotics",
+        "from_zone": "robotics-bay",
+        "service_id": "fabrication_bay_time",
+        "to_zone": "fabrication-yard"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "humanoid-robotics",
+        "from_zone": "robotics-bay",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "uniStemCourseSimulators",
+        "from_zone": "training-center",
+        "service_id": "evidence_desk",
+        "to_zone": "medical-research"
+      },
+      {
+        "direction": "needs",
+        "from_repo": "uniStemCourseSimulators",
+        "from_zone": "training-center",
+        "service_id": "power_and_water_utilities",
+        "to_zone": "life-support"
+      }
+    ],
+    "unmet_needs": [],
+    "unused_provides": []
+  },
+  "sustainability": "not_assessed",
+  "synthetic": true,
+  "zones_covered": [
+    "bio-lab",
+    "drone-ops",
+    "fabrication-yard",
+    "farm",
+    "gene-editing-evidence",
+    "life-support",
+    "medical-research",
+    "neonatal-support-research",
+    "robotics-bay",
+    "training-center"
+  ],
+  "zones_without_contribution": []
+}

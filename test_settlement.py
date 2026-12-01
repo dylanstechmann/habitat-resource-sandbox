@@ -7,6 +7,7 @@ import csv
 import io
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,13 +17,9 @@ import settlement
 
 REPO_ROOT = Path(__file__).resolve().parent
 SCENARIO_PATH = REPO_ROOT / "examples" / "settlement-001" / "scenario.json"
-HABITAT_CONTRIB_PATH = (
-    REPO_ROOT
-    / "examples"
-    / "settlement-001"
-    / "contributions"
-    / "habitat-resource-sandbox.json"
-)
+CONTRIBUTIONS_DIR = REPO_ROOT / "examples" / "settlement-001" / "contributions"
+BALANCE_DIR = REPO_ROOT / "examples" / "settlement-001" / "balance"
+HABITAT_CONTRIB_PATH = CONTRIBUTIONS_DIR / "habitat-resource-sandbox.json"
 TEST_FIXTURES_DIR = REPO_ROOT / "examples" / "settlement-001" / "test-fixtures"
 
 PINNED_SCENARIO_SHA256 = (
@@ -34,6 +31,80 @@ PINNED_HABITAT_CONTRIB_SHA256 = (
     "b8803899267bc7228a7383fed7626eb8e0ee61ce07899972cf74b059059e3e81"
 )
 PINNED_HABITAT_CONTRIB_BYTES = 7598
+
+PINNED_CONTRIBUTIONS = {
+    "aerial-workload-study": (
+        "a3739f8d3668e39cf8e2f393772cc5158e0959f2aee1b7cd921ddefd9734af5b",
+        7408,
+    ),
+    "artificial-womb-models": (
+        "ceb2d955c49c32d6a346d26715bfd22744e2947ce6799ed0f86464675a0eab14",
+        10752,
+    ),
+    "base-editing-evidence": (
+        "39baae989ebdc2617e89de03667bbea865b2cdc29aa22edc8e953013c1a98031",
+        8484,
+    ),
+    "bioprinting-workbench": (
+        "386c15016ca5c5c75fc56021ab6cf10c99fe2c5b30675c04ccb9985c12bccbe8",
+        10026,
+    ),
+    "follow-me-drone-agent": (
+        "f4084af57268009d4eb9cc74be972e99b291c9b9a6c780da657b5e4225f45f2b",
+        8404,
+    ),
+    "habitat-resource-sandbox": (
+        PINNED_HABITAT_CONTRIB_SHA256,
+        PINNED_HABITAT_CONTRIB_BYTES,
+    ),
+    "humanoid-robotics": (
+        "1cc00f5c613f776061736ba26a16925565142b673b617b6878c73fb8436d3e61",
+        9305,
+    ),
+    "iris-color-without-contacts": (
+        "f23e60018ba012f42a732e27c2ae696347ec5ee9264747f6f732c360fd4de793",
+        7594,
+    ),
+    "open-construction-equipment": (
+        "12ecab632b3105eb03a3e8ae3d1952c0a1f88811522ba7bb356bd9d53c7c939d",
+        10197,
+    ),
+    "organoid-oxygen-lab": (
+        "ee0a1e9b5aab2c6e8302c6554d0819276bbcd5d9d8efb17473789939a56ad2b3",
+        8038,
+    ),
+    "organoid-phenotyping": (
+        "7b62d3f03cce337d95a2cbecb16f27cbdfe628090af308c2156f8532c1a5b172",
+        8366,
+    ),
+    "regen-workbench": (
+        "d44da09bf3ebc6291b437c8daa4632021b94ddb799e4478367f9882a0bc33435",
+        10057,
+    ),
+    "rural-florida-agriculture": (
+        "d410f7d9ae16c4f06f499b00e09a5e3ea6a214766dcae6cf7287bd357be8208c",
+        10908,
+    ),
+    "uniStemCourseSimulators": (
+        "1bdfdeba1080934a0c42df7090ee28809a0f5496128a38c64aadd08d0cec53f3",
+        7931,
+    ),
+}
+
+PINNED_BALANCE_FILES = {
+    "balance-report.json": (
+        "738b3e269be66335c4808309abc289da21cbb8b15ed03d208cdf08b0543756e8",
+        138831,
+    ),
+    "balance-report.md": (
+        "b7966ef19718fcc2232c57a8f5d60a287810037f0356ff60141e67fe1dd9ce8d",
+        24684,
+    ),
+    "balance.csv": (
+        "1f316d2cb7da83cb782042406801cd2b065cad6a9f2cc16baf88fc4cb5bbc594",
+        690,
+    ),
+}
 
 
 class SettlementTests(unittest.TestCase):
@@ -211,6 +282,17 @@ class SettlementTests(unittest.TestCase):
             self.assertEqual(report["contribution_count"], 2)
             self.assertEqual(report["zones_covered"], ["farm", "life-support"])
             self.assertEqual(len(report["zones_without_contribution"]), 8)
+            self.assertEqual(
+                report["participation"]["operational"],
+                ["habitat-resource-sandbox", "rural-florida-agriculture"],
+            )
+            self.assertEqual(
+                report["participation"]["evidence_or_dimensionless_only"],
+                [],
+            )
+            for rec in report["contributions"]:
+                self.assertEqual(rec["participation_class"], "operational")
+                self.assertGreaterEqual(rec["numeric_resource_entries"], 1)
 
             # Electricity deficit: 100 supply - 120 demand = -20
             elec = report["resources"]["electricity_kwh_per_day"]
@@ -251,10 +333,134 @@ class SettlementTests(unittest.TestCase):
 
             # Markdown contains required sections
             md = (out1 / "balance-report.md").read_text(encoding="utf-8")
+            self.assertIn("## Participation classes", md)
             self.assertIn("## Net deficits", md)
             self.assertIn("## `not_assessed` gaps", md)
             self.assertIn("### Unmet service needs", md)
             self.assertIn("## Next integration steps", md)
+
+    def test_participation_class_separates_evidence_only_fixture(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cdir = Path(tmp) / "contribs"
+            cdir.mkdir()
+            for src in TEST_FIXTURES_DIR.glob("*.json"):
+                shutil.copyfile(src, cdir / src.name)
+
+            iris_fixture = {
+                "schema": "settlement-contribution/1",
+                "scenario_id": "settlement-001",
+                "scenario_sha256": self.scenario_sha,
+                "repo": "iris-color-without-contacts",
+                "zone_id": "medical-research",
+                "site": "earth-subsurface",
+                "synthetic": True,
+                "resources": [
+                    {
+                        "resource": r,
+                        "direction": "demand",
+                        "value": None,
+                        "status": "not_assessed",
+                        "basis": "Evidence-only fixture; physical resources not modeled.",
+                        "source_ref": "test-fixture",
+                    }
+                    for r in self.scenario["resources"]
+                ],
+                "services": [
+                    {
+                        "service_id": "ocular_pharmacology_evidence",
+                        "direction": "provides",
+                        "counterpart_zone": "medical-research",
+                        "status": "evidence_only",
+                        "description": "Synthetic ocular evidence fixture.",
+                    }
+                ],
+                "dependencies": [
+                    {"on_repo": "habitat-resource-sandbox", "reason": "Synthetic test dependency."}
+                ],
+                "gates": ["Synthetic evidence-only gate."],
+                "generated_by": "synthetic-test-fixture",
+            }
+            (cdir / "sample-iris.json").write_bytes(
+                settlement.canonical_json_bytes(iris_fixture)
+            )
+
+            report, md, _ = settlement.compute_balance(SCENARIO_PATH, cdir)
+            self.assertEqual(
+                report["participation"]["operational"],
+                ["habitat-resource-sandbox", "rural-florida-agriculture"],
+            )
+            self.assertEqual(
+                report["participation"]["evidence_or_dimensionless_only"],
+                ["iris-color-without-contacts"],
+            )
+            by_repo = {c["repo"]: c for c in report["contributions"]}
+            self.assertEqual(
+                by_repo["iris-color-without-contacts"]["participation_class"],
+                "evidence_or_dimensionless_only",
+            )
+            self.assertEqual(
+                by_repo["iris-color-without-contacts"]["numeric_resource_entries"], 0
+            )
+            self.assertIn("## Participation classes", md)
+            self.assertIn("evidence/dimensionless-only: `iris-color-without-contacts`", md)
+
+    def test_fourteen_repo_contributions_and_committed_balance_pinned(self) -> None:
+        files = sorted(CONTRIBUTIONS_DIR.glob("*.json"))
+        self.assertEqual(len(files), 14)
+        for repo, (exp_sha, exp_bytes) in sorted(PINNED_CONTRIBUTIONS.items()):
+            path = CONTRIBUTIONS_DIR / f"{repo}.json"
+            raw = path.read_bytes()
+            self.assertEqual(len(raw), exp_bytes, repo)
+            self.assertEqual(settlement.sha256_bytes(raw), exp_sha, repo)
+            obj, _ = settlement.load_strict_json(path)
+            self.assertEqual(
+                settlement.validate_contribution(obj, self.scenario, self.scenario_sha),
+                [],
+                repo,
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "balance"
+            res = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    str(REPO_ROOT / "settlement.py"),
+                    "balance",
+                    str(SCENARIO_PATH),
+                    str(CONTRIBUTIONS_DIR),
+                    "--out",
+                    str(out),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+            for fname, (exp_sha, exp_bytes) in sorted(PINNED_BALANCE_FILES.items()):
+                committed = (BALANCE_DIR / fname).read_bytes()
+                rebuilt = (out / fname).read_bytes()
+                self.assertEqual(rebuilt, committed, f"{fname} diverged from committed bytes")
+                self.assertEqual(len(committed), exp_bytes, fname)
+                self.assertEqual(settlement.sha256_bytes(committed), exp_sha, fname)
+
+        report = json.loads((BALANCE_DIR / "balance-report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["contribution_count"], 14)
+        self.assertEqual(report["zones_without_contribution"], [])
+        self.assertEqual(report["repos_without_contribution"], [])
+        self.assertEqual(report["sustainability"], "not_assessed")
+        self.assertEqual(report["services"]["unmet_needs"], [])
+        self.assertEqual(report["services"]["unused_provides"], [])
+        self.assertEqual(
+            report["participation"]["evidence_or_dimensionless_only"],
+            [
+                "artificial-womb-models",
+                "base-editing-evidence",
+                "iris-color-without-contacts",
+            ],
+        )
+        self.assertEqual(len(report["participation"]["operational"]), 11)
 
     def test_symlink_out_guard_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

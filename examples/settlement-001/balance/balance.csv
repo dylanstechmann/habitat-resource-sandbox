@@ -1,0 +1,10 @@
+resource,supply_total,demand_total,net,derived_count,declared_assumption_count,not_assessed_count,status,has_unassessed_gaps
+electricity_kwh_per_day,144,982.747419,-838.747419,5,6,4,deficit,true
+water_l_per_day,48,216.8884,-168.8884,3,1,11,deficit,true
+floor_area_m2,9,812,-803,3,0,11,deficit,true
+crew_hours_per_day,0,42.791191,-42.791191,5,4,5,deficit,true
+robot_hours_per_day,7.671429,4.159755,3.511674,4,1,9,surplus_or_balanced,true
+drone_flight_minutes_per_day,1.5,180,-178.5,2,0,12,deficit,true
+oxygen_kg_per_day,2.3,1.68001,0.61999,3,0,12,surplus_or_balanced,true
+consumables_kg_per_day,0,0.023543,-0.023543,1,0,13,deficit,true
+food_kcal_per_day,0,0,0,0,0,14,no_assessed_values,true

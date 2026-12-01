@@ -1,0 +1,155 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Electrical bus supply for microscope/imaging workstation and canonical settlement-001 scenario and balance ledger."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised robotic plate transfer and brightfield imaging stage-tending labor (robot_hours_per_day demand)."
+    },
+    {
+      "on_repo": "organoid-oxygen-lab",
+      "reason": "Downstream oxygen diffusion-reaction sensitivity modeling consuming explicitly calibrated organoid-size-interval-handoff/1 bounds."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "ResearchDesk evidence desk and hash-verified import of development-only agreement receipts and annotation-pilot review packets."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Link-only operations_context work-package references (BW-001..BW-022) and pinned BUNKER-01 component manifest SHA-256; BG-001..015 remain UNRESOLVED."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Link-only wet-lab measurement and cell-culture traceability alignment (docs/COURSE_ALIGNMENT.md); no competency or training-completion claim."
+    }
+  ],
+  "gates": [
+    "Owner review and approval of synthetic settlement-001 scenario and imaging cadence fixture derivations pending.",
+    "BG-001..015 remain UNRESOLVED (human authority required; operations_context.human_review_required=true, operations_context.fabrication_release=false).",
+    "Sustainability remains not_assessed across all modeled sites.",
+    "No biological, diagnostic, viability, maturation, regenerative-potency, or clinical readiness is claimed; mask outputs describe supplied 2D geometry only.",
+    "Microscope and workstation power draws are synthetic declared_assumption parameters (no physical power measurements); unmodeled resources remain not_assessed and are never imputed.",
+    "Frozen biological-unit splits, explicit missing/failed/pending_annotation accounting, and accepted-mask review ledger gates remain required; no real Bonn masks have been accepted."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m organoidphenotyping.settlement emit-settlement-contribution --scenario examples/settlement-001/scenario.json --cadence examples/settlement-001/imaging-cadence-plan.json --out examples/settlement-001/contribution.json",
+  "repo": "organoid-phenotyping",
+  "resources": [
+    {
+      "basis": "Daily microscope (0.7275 kWh/day: 1.375 h active at 0.2 kW + 22.625 h standby at 0.02 kW) plus imaging/phenotyping compute workstation (1.52 kWh/day: 1.6 h active [0.35 h pipeline + 1.25 h QC desk] at 0.25 kW + 22.4 h standby at 0.05 kW) = 2.2475 kWh/day using explicitly parameterized synthetic power assumptions (no physical power measurement).",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+      "status": "declared_assumption",
+      "value": 2.2475
+    },
+    {
+      "basis": "organoid-phenotyping models brightfield mask measurements, provenance ledgers, and imaging cadence only; wet-lab wash/media water demand is not modeled and never imputed.",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "organoid-phenotyping computes 2D microscopy mask geometry (area_pixels, area_um2) and does not model laboratory room or bench floor area; not imputed.",
+      "direction": "demand",
+      "resource": "floor_area_m2",
+      "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Daily human QC review and operations audit derived from cadence fixture: 15 primary + 5 concealed-repeat QC tasks / 4 days (5.0 tasks/day * 12.0 min/task = 1.0 h/day) plus 15.0 min/day (0.25 h/day) operations-context audit (human_review_required=true) = 1.25 h/day (synthetic fixture).",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+      "status": "derived",
+      "value": 1.25
+    },
+    {
+      "basis": "Daily supervised plate-handling and brightfield acquisition cadence derived from operations-context plan (BW-001, BW-022): 5 imaging sessions * 4 plates / 4 days (5.0 transfers/day * 6.0 min = 0.5 h/day) + 280 frames (195 dev + 85 held-out) / 4 days (70.0 frames/day * 0.75 min = 0.875 h/day) = 1.375 h/day (synthetic fixture).",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+      "status": "derived",
+      "value": 1.375
+    },
+    {
+      "basis": "Indoor benchtop microscopy phenotyping does not schedule aerial drone flights; not imputed.",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "export-oxygen-size-interval hands off explicitly calibrated 2D equivalent-radius intervals to organoid-oxygen-lab and states that 2D mask geometry does not measure 3D volume or biological oxygen uptake; not imputed.",
+      "direction": "demand",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "src/organoidphenotyping/oxygen_size_export.py",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Multi-well plate, culture-media, and reagent masses are outside organoid-phenotyping's mask-measurement scope; not imputed.",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "organoid-phenotyping does not model crew nutrition or caloric food demand; not imputed.",
+      "direction": "demand",
+      "resource": "food_kcal_per_day",
+      "source_ref": "docs/LAB_OPERATIONS_CONTEXT.md",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Brightfield whole-organoid mask morphology tables, development-only agreement audits, explicit equivalent-radius size-interval handoffs (organoid-size-interval-handoff/1), and synthetic operations-context imaging cadence estimates (2D geometry only; no viability, maturation, diagnostic, or clinical claim).",
+      "direction": "provides",
+      "service_id": "organoid_phenotype_readout",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "robotics-bay",
+      "description": "Requires supervised robotic plate retrieval, microscope stage loading/unloading, and brightfield capture cadence (1.375 robot-hours/day in synthetic cadence fixture).",
+      "direction": "needs",
+      "service_id": "robot_labor",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Requires daily electrical bus power for benchtop brightfield microscope and phenotyping compute workstation (2.2475 kWh/day declared assumption; water utility demand remains not_assessed).",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "declared_assumption"
+    },
+    {
+      "counterpart_zone": "bio-lab",
+      "description": "Hands off explicitly calibrated development-only equivalent-radius bounds via organoid-size-interval-handoff/1 to organoid-oxygen-lab for downstream diffusion-reaction sensitivity analysis.",
+      "direction": "needs",
+      "service_id": "oxygen_transport_modeling",
+      "status": "derived"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Publishes hash-bound regen-workbench/evaluation-receipt/1 development agreement audits and blinded annotation-pilot packets into regen-workbench ResearchDesk.",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "derived"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "bio-lab"
+}

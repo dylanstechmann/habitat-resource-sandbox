@@ -826,17 +826,43 @@ def compute_balance(
     # Sort contributions deterministically by repo name
     loaded.sort(key=lambda item: item[2]["repo"])
 
-    contrib_records = [
-        {
-            "bytes": len(raw),
-            "filename": path.name,
-            "repo": obj["repo"],
-            "sha256": sha256_bytes(raw),
-            "site": obj["site"],
-            "zone_id": obj["zone_id"],
-        }
-        for path, raw, obj in loaded
-    ]
+    contrib_records: list[dict[str, Any]] = []
+    for path, raw, obj in loaded:
+        numeric_entries = sum(
+            1 for r in obj["resources"] if r["status"] != "not_assessed"
+        )
+        pclass = (
+            "operational" if numeric_entries >= 1 else "evidence_or_dimensionless_only"
+        )
+        contrib_records.append(
+            {
+                "bytes": len(raw),
+                "filename": path.name,
+                "numeric_resource_entries": numeric_entries,
+                "participation_class": pclass,
+                "repo": obj["repo"],
+                "sha256": sha256_bytes(raw),
+                "site": obj["site"],
+                "zone_id": obj["zone_id"],
+            }
+        )
+
+    participation = {
+        "evidence_or_dimensionless_only": sorted(
+            rec["repo"]
+            for rec in contrib_records
+            if rec["participation_class"] == "evidence_or_dimensionless_only"
+        ),
+        "note": (
+            "Evidence-only or dimensionless-model repositories emit every physical resource "
+            "as not_assessed by design; their not_assessed entries are not operational data gaps."
+        ),
+        "operational": sorted(
+            rec["repo"]
+            for rec in contrib_records
+            if rec["participation_class"] == "operational"
+        ),
+    }
 
     all_zones = [z["zone_id"] for z in scenario["zones"]]
     all_declared_repos = sorted(r for z in scenario["zones"] for r in z["repos"])
@@ -997,6 +1023,7 @@ def compute_balance(
             "Values with status 'not_assessed' are never imputed into numeric sums and are counted explicitly per resource.",
             "BG-001..015 remain UNRESOLVED and sustainability remains 'not_assessed'.",
         ],
+        "participation": participation,
         "population": scenario["population"],
         "repos_without_contribution": repos_without,
         "resources": resources_report,
@@ -1071,6 +1098,25 @@ def render_balance_markdown(report: dict[str, Any], scenario: dict[str, Any]) ->
         ),
         f"- **Sustainability:** `{report['sustainability']}`",
         "",
+        "## Participation classes",
+        "",
+        f"- **Operational ({len(report['participation']['operational'])}):** "
+        + (
+            ", ".join(f"`{r}`" for r in report["participation"]["operational"])
+            if report["participation"]["operational"]
+            else "_none_"
+        ),
+        f"- **Evidence or dimensionless only ({len(report['participation']['evidence_or_dimensionless_only'])}):** "
+        + (
+            ", ".join(
+                f"`{r}`" for r in report["participation"]["evidence_or_dimensionless_only"]
+            )
+            if report["participation"]["evidence_or_dimensionless_only"]
+            else "_none_"
+        ),
+        "",
+        f"> {report['participation']['note']}",
+        "",
         "## Resource balance",
         "",
         "| Resource | Supply | Demand | Net | Derived | Assumed | `not_assessed` | Status |",
@@ -1115,6 +1161,7 @@ def render_balance_markdown(report: dict[str, Any], scenario: dict[str, Any]) ->
             )
 
     # not_assessed gaps
+    evidence_set = set(report["participation"]["evidence_or_dimensionless_only"])
     gaps = [
         (r, report["resources"][r])
         for r in scenario["resources"]
@@ -1128,9 +1175,13 @@ def render_balance_markdown(report: dict[str, Any], scenario: dict[str, Any]) ->
             repos = sorted(
                 {c["repo"] for c in entry["contributors"] if c["status"] == "not_assessed"}
             )
+            op_repos = [r for r in repos if r not in evidence_set]
+            ev_repos = [r for r in repos if r in evidence_set]
+            op_str = ", ".join(f"`{r}`" for r in op_repos) if op_repos else "_none_"
+            ev_str = ", ".join(f"`{r}`" for r in ev_repos) if ev_repos else "_none_"
             lines.append(
                 f"- **`{res_name}`** ({entry['not_assessed_count']} entries): "
-                + ", ".join(f"`{r}`" for r in repos)
+                f"operational: {op_str}; evidence/dimensionless-only: {ev_str}"
             )
 
     # Service matrix
@@ -1196,13 +1247,17 @@ def render_balance_markdown(report: dict[str, Any], scenario: dict[str, Any]) ->
         ]
         if no_val:
             step_items.append(
-                f"Add first-pass quantitative fixtures for fully unassessed resources ({', '.join(no_val)}) "
-                "or keep them explicitly gated pending owner-supplied conversion factors."
+                f"Add first-pass quantitative fixtures in operational repositories for fully "
+                f"unassessed resources ({', '.join(no_val)}) or keep them explicitly gated "
+                "pending owner-supplied conversion factors (evidence/dimensionless-only repositories "
+                "remain `not_assessed` by design)."
             )
         else:
             step_items.append(
-                "Reduce remaining `not_assessed` resource entries where sibling repos add grounded "
-                "physical or operational fixtures (without imputing missing unit conversions)."
+                "Reduce remaining `not_assessed` resource entries in operational repositories "
+                "where grounded physical or operational fixtures are added (without imputing "
+                "missing unit conversions; evidence/dimensionless-only repositories remain "
+                "`not_assessed` by design)."
             )
     if svcs["unmet_needs"]:
         step_items.append(
