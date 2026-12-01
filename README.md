@@ -592,6 +592,12 @@ contract additively to a 7-site comparative matrix (`earth-subsurface`,
 `satellite-platform`, and `sky-island`, while keeping integrated `deep-space-ship`
 deferred). See [the settlement-002 multi-site notes](docs/settlement-002.md).
 
+`settlement_operations.py` and `examples/settlement-003/scenario.json` add the
+weekly operations-and-longevity contract (`settlement-operations-scenario/1` and
+`operations-contribution/1`) across 9 sites (adding `earth-surface-rural-florida`
+and `exploratory_deferred` `deep-space-ship`) and 15 repositories. See
+[the settlement-003 operations & longevity notes](docs/settlement-003.md).
+
 ## Browser 3D Walkthrough
 
 `godot/` contains a pure-text Godot `4.7.2-stable` (`gl_compatibility`,
