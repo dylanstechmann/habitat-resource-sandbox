@@ -1,0 +1,58 @@
+{
+  "schema": "synthetic-habitat-resources/1",
+  "scenarios": [
+    {
+      "id": "sky-island",
+      "step_hours": 4,
+      "initial_energy_kwh": 10,
+      "energy_capacity_kwh": 20,
+      "initial_water_l": 20,
+      "water_capacity_l": 60,
+      "recovery_fraction": 0.25,
+      "steps": [
+        {
+          "event": "invented wind-generation window with condensation",
+          "supply_kw": 5,
+          "load_kw": 3,
+          "import_l_per_hour": 5,
+          "demand_l_per_hour": 5
+        },
+        {
+          "event": "invented wind-generation window with light condensation",
+          "supply_kw": 4,
+          "load_kw": 3,
+          "import_l_per_hour": 2,
+          "demand_l_per_hour": 5
+        },
+        {
+          "event": "wind-generation interruption begins with light condensation",
+          "supply_kw": 0,
+          "load_kw": 3,
+          "import_l_per_hour": 1,
+          "demand_l_per_hour": 5
+        },
+        {
+          "event": "wind-generation interruption continues without condensation",
+          "supply_kw": 0,
+          "load_kw": 3,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 5
+        },
+        {
+          "event": "invented wind-generation window returns with condensation",
+          "supply_kw": 4,
+          "load_kw": 3,
+          "import_l_per_hour": 4,
+          "demand_l_per_hour": 5
+        },
+        {
+          "event": "reduced wind-generation window with condensation",
+          "supply_kw": 2,
+          "load_kw": 3,
+          "import_l_per_hour": 3,
+          "demand_l_per_hour": 5
+        }
+      ]
+    }
+  ]
+}

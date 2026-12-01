@@ -39,6 +39,19 @@ class InterruptionTests(unittest.TestCase):
         self.assertEqual(run["final_water_l"], previous["water_l"]["end"])
         self.assertEqual(run["water_pending_recovery_l"], previous["recovered_for_next_l"])
 
+    def test_low_priority_orbital_fixture_balances_both_ledgers(self):
+        path = Path(__file__).parent / "examples/orbital-resource-exploration.json"
+        command = [sys.executable, str(path.parents[1] / "habitat.py"), str(path),
+                   "--scenario", "orbital-resource-exploration", "--reserve"]
+        report = json.loads(subprocess.check_output(command, text=True))
+        run, = report["runs"]
+        self.assertEqual(report["data_kind"], "synthetic")
+        self.assertEqual(run["duration_hours"], 24)
+        self.assertEqual(run["unmet_energy_kwh"], 12)
+        self.assertEqual(run["unmet_water_l"], 87)
+        self.assertEqual(run["first_shortfall_hour"], 6)
+        self.assert_conserved(run)
+
     def test_interruption_preserves_original_and_balances_both_ledgers(self):
         scenario = self.scenarios["desert-underground"]
         original = simulate(scenario)

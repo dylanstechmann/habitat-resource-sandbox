@@ -2,6 +2,41 @@
 
 An AI-assisted hobby and learning prototype inspired by the closed-loop living premise of *Silo*. The model compares power and water shortages during four synthetic disruptions. Each example covers 24 hours. Supply, demand, storage and recovery inputs are editable in `scenarios.json`.
 
+## Simulation roadmap
+
+Earth, Moon and Mars subsurface scenarios have first priority for integrated
+simulations. The underwater and spacecraft scenarios are lower-priority,
+independent experiments. Both run locally with Python's standard library and
+editable JSON inputs.
+
+```sh
+python3 -B habitat.py scenarios.json --scenario underwater --reserve
+python3 -B habitat.py examples/orbital-resource-exploration.json --scenario orbital-resource-exploration --reserve
+```
+
+The underwater scenario explores the loss of surface utility feeds. The
+orbital example explores how invented power windows and a resupply increment
+affect electricity and water stocks. See [the exploration and handoff notes](docs/spaceship-scope.md)
+for the assumptions, how to vary them, and the evidence needed before
+integrating a new scenario. ISS-like stations, satellite platforms, deep-space
+ships and sky islands remain possible areas to explore.
+
+Standalone invented ledgers now cover the rest of the orbital/sky-island
+family: an ISS-like station (interrupted external power windows plus
+resupply), a satellite platform (sun/eclipse windows) and a sky island
+(wind-generation interruption plus condensation). They are lower-priority,
+standalone replays with pinned outputs; the integrated deep-space variant
+stays deferred pending the five physical ledgers recorded in
+[the deep-space boundary fixture](examples/spaceship-concept-boundary.json).
+`test_low_priority_scenarios.py` pins each stdout report, and
+[the exploration notes](docs/spaceship-scope.md) record the digests.
+
+```sh
+python3 -B habitat.py examples/iss-like-station-resource-exploration.json --scenario iss-like-station --reserve
+python3 -B habitat.py examples/satellite-platform-resource-exploration.json --scenario satellite-platform --reserve
+python3 -B habitat.py examples/sky-island-resource-exploration.json --scenario sky-island --reserve
+```
+
 ## Underground habitat autonomy
 
 How long can a subsurface habitat meet demand if deliveries stop? Run the
@@ -388,12 +423,11 @@ allowance never enter recurring site demand and do not authorize occupancy.
 `examples/multilevel-bunker-profiles.json` is a shared-bus profile for a
 three-level concept inspired by *Silo* fiction. The level labels
 (farm/lighting, life-support/machinery, reserves/storage) are invented
-bookkeeping, not architecture. Earth, Moon and Mars remain the priority sites;
-a spaceship variant is deferred because the repository has no spacecraft,
-propulsion, radiation, microgravity or thermal-vacuum model. See
-[the spaceship deferred-scope boundary](docs/spaceship-scope.md) and its
-machine-readable fixture `examples/spaceship-concept-boundary.json`
-(`synthetic-habitat-spaceship-scope/1`).
+bookkeeping, not architecture. Earth, Moon and Mars remain the priority sites.
+The integrated deep-space variant is deferred in the pinned
+`examples/spaceship-concept-boundary.json` fixture. The standalone orbital
+resource ledger is available for lower-priority experiments. See
+[the exploration and handoff notes](docs/spaceship-scope.md).
 
 ```bash
 python3 site_comparison.py --days 30 \

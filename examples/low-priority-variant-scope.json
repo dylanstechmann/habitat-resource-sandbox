@@ -1,0 +1,61 @@
+{
+  "schema": "synthetic-habitat-low-priority-scope/1",
+  "status": "standalone_ledger_only",
+  "priority_deployments": [
+    "earth-underground",
+    "moon-subsurface",
+    "mars-subsurface"
+  ],
+  "integrated_deferred_boundary": "examples/spaceship-concept-boundary.json",
+  "simulation_ready_definition": "A variant is simulation_ready only for its standalone habitat.py ledger replay; that replay is a synthetic bookkeeping exercise and does not authorize site comparison, shared-bus dispatch, support-interface export or any habitability claim.",
+  "variants": [
+    {
+      "id": "orbital-resource-exploration",
+      "fixture": "examples/orbital-resource-exploration.json",
+      "simulation_ready": true,
+      "simulation_scope": "standalone_ledger_replay_only",
+      "may_enter_site_comparison": false,
+      "may_enter_shared_bus_dispatch": false,
+      "may_export_support_interface": false
+    },
+    {
+      "id": "iss-like-station",
+      "fixture": "examples/iss-like-station-resource-exploration.json",
+      "simulation_ready": true,
+      "simulation_scope": "standalone_ledger_replay_only",
+      "may_enter_site_comparison": false,
+      "may_enter_shared_bus_dispatch": false,
+      "may_export_support_interface": false
+    },
+    {
+      "id": "satellite-platform",
+      "fixture": "examples/satellite-platform-resource-exploration.json",
+      "simulation_ready": true,
+      "simulation_scope": "standalone_ledger_replay_only",
+      "may_enter_site_comparison": false,
+      "may_enter_shared_bus_dispatch": false,
+      "may_export_support_interface": false
+    },
+    {
+      "id": "sky-island",
+      "fixture": "examples/sky-island-resource-exploration.json",
+      "simulation_ready": true,
+      "simulation_scope": "standalone_ledger_replay_only",
+      "may_enter_site_comparison": false,
+      "may_enter_shared_bus_dispatch": false,
+      "may_export_support_interface": false
+    }
+  ],
+  "deferred_integrated_variant": {
+    "id": "ship-deep-space",
+    "fixture": "examples/spaceship-concept-boundary.json",
+    "simulation_ready": false,
+    "may_enter_site_comparison": false,
+    "may_enter_shared_bus_dispatch": false,
+    "may_export_support_interface": false
+  },
+  "scope": {
+    "status": "standalone_fixture_scope_only",
+    "note": "Machine-readable scope declaration for lower-priority orbital, station, satellite and sky-island standalone ledgers. Not a spacecraft design, mission study, safety case or habitability assessment; sustainability remains not_assessed."
+  }
+}

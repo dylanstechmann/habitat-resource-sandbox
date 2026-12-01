@@ -1,0 +1,58 @@
+{
+  "schema": "synthetic-habitat-resources/1",
+  "scenarios": [
+    {
+      "id": "iss-like-station",
+      "step_hours": 4,
+      "initial_energy_kwh": 10,
+      "energy_capacity_kwh": 20,
+      "initial_water_l": 30,
+      "water_capacity_l": 80,
+      "recovery_fraction": 0.4,
+      "steps": [
+        {
+          "event": "invented external power window with water resupply",
+          "supply_kw": 8,
+          "load_kw": 4,
+          "import_l_per_hour": 10,
+          "demand_l_per_hour": 6
+        },
+        {
+          "event": "invented external power window",
+          "supply_kw": 6,
+          "load_kw": 4,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 6
+        },
+        {
+          "event": "external power interruption begins",
+          "supply_kw": 0,
+          "load_kw": 4,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 6
+        },
+        {
+          "event": "external power interruption continues",
+          "supply_kw": 0,
+          "load_kw": 4,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 6
+        },
+        {
+          "event": "invented external power window with water resupply",
+          "supply_kw": 7,
+          "load_kw": 4,
+          "import_l_per_hour": 8,
+          "demand_l_per_hour": 6
+        },
+        {
+          "event": "invented external power window",
+          "supply_kw": 5,
+          "load_kw": 4,
+          "import_l_per_hour": 0,
+          "demand_l_per_hour": 6
+        }
+      ]
+    }
+  ]
+}
