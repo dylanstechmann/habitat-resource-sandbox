@@ -592,10 +592,26 @@ contract additively to a 7-site comparative matrix (`earth-subsurface`,
 `satellite-platform`, and `sky-island`, while keeping integrated `deep-space-ship`
 deferred). See [the settlement-002 multi-site notes](docs/settlement-002.md).
 
-`settlement_operations.py` and `examples/settlement-003/scenario.json` add the
-weekly operations-and-longevity contract (`settlement-operations-scenario/1` and
-`operations-contribution/1`) across 9 sites (adding `earth-surface-rural-florida`
-and `exploratory_deferred` `deep-space-ship`) and 15 repositories. See
+`settlement_operations.py`, `settlement_operations_allocator.py`, and
+`examples/settlement-003/scenario.json` add the weekly operations-and-longevity
+contract (`settlement-operations-scenario/1`, `operations-contribution/1`, and
+`settlement-operations-allocation/1`) across 9 sites (adding
+`earth-surface-rural-florida` and `exploratory_deferred` `deep-space-ship`) and
+15 repositories. Run the deterministic Phase 3 allocation engine and byte-exact
+drift check with:
+
+```sh
+python3 -B settlement_operations_allocator.py allocate \
+  --scenario examples/settlement-003/scenario.json \
+  --contributions examples/settlement-003/contributions \
+  --base-balance examples/settlement-002/balance/multisite-balance.json \
+  --out-dir examples/settlement-003/allocation
+python3 -B settlement_operations_allocator.py check
+```
+
+Outputs live under `examples/settlement-003/allocation/` (`allocation.json`,
+`allocation.md`, `task-assignments.csv`, `site-summary.csv`,
+`humanoid-gaps.csv`, `longevity-coverage.csv`). See
 [the settlement-003 operations & longevity notes](docs/settlement-003.md).
 
 - **Partial deep-space physical ledgers (`deep_space_ledgers.py`):** implements

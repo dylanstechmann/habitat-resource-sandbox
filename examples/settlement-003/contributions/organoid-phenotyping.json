@@ -1,0 +1,180 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-003 9-site operations scenario, shared skill/safety/hallmark vocabularies, and crewed bio-lab site context."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised S1 robotic assistance for brightfield organoid plate and sealed microgravity optical-cassette imaging stage operation."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Link-only operations_context work-package references (BW-001, BW-022) and pinned BUNKER-01 component manifest digest; BG-001..015 remain UNRESOLVED."
+    },
+    {
+      "on_repo": "organoid-oxygen-lab",
+      "reason": "Downstream diffusion-reaction oxygen transport modeling consuming calibrated organoid-size-interval-handoff/1 size intervals."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "ResearchDesk evidence cataloging for development-only agreement receipts, annotation-pilot review packets, and hash-bound settlement artifacts."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Link-only laboratory measurement and cell-culture traceability reference (docs/COURSE_ALIGNMENT.md); no wet-lab competency or protocol readiness claimed."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations and longevity contribution for organoid-phenotyping (zone bio-lab). All weekly imaging, QC review, and culture media-exchange task hours and longevity links are synthetic and illustrative; this package measures supplied 2D organoid masks and workflow provenance only. BG-001..015 remain UNRESOLVED (operations_context.human_review_required=true, operations_context.fabrication_release=false), sustainability remains not_assessed, and deep-space-ship remains exploratory_deferred. No wet-lab protocol, biological, viability, maturation, senescence-assay, regenerative-potency, hardware qualification, or clinical readiness is claimed.",
+  "gates": [
+    "Owner review and approval of synthetic settlement-003 operations and longevity contribution pending (AI-assisted personal hobby and learning prototype).",
+    "BG-001..015 remain UNRESOLVED (human authority required; operations_context.human_review_required=true, operations_context.fabrication_release=false).",
+    "Sustainability remains not_assessed across all 9 settlement-003 sites; integrated deep-space-ship remains exploratory_deferred.",
+    "Morphological image-analysis and synthetic fixture scope only: supplied 2D mask geometry and provenance ledgers do not establish cell identity, viability, senescence state, stem-cell exhaustion, maturation, regenerative potency, or clinical readiness.",
+    "No wet-lab protocol or hardware qualification is claimed; culture media-exchange hours are synthetic declared_assumption placeholders, and orbital-station sealed microgravity optical-cassette handling remains unqualified.",
+    "Frozen biological-unit splits, explicit missing/failed/pending_annotation accounting, and accepted-mask review ledger gates remain required; no real Bonn Figure 4 masks have been accepted."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m organoidphenotyping.settlement_003 emit-settlement-003 --scenario examples/settlement-003/scenario.json --cadence examples/settlement-001/imaging-cadence-plan.json --out examples/settlement-003/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "in_vitro_models",
+      "description": "In-silico brightfield whole-organoid mask morphology measurement (2D area, shape descriptors, cross-sectional summaries, and reviewed tracked-object growth trajectories) supporting organoid growth and senescence-related morphological QC; measures supplied 2D mask geometry and provenance only, with no viability, senescence-marker, maturation, regenerative-potency, or clinical claim.",
+      "evidence_level": "in_silico_model",
+      "hallmarks": [
+        "cellular_senescence",
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "organoid-phenotyping:brightfield-morphology-trajectory-qc",
+      "source_ref": "src/organoidphenotyping/core.py"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Synthetic fixture and development-only QC workflow pairing uncertainty-bounded 2D equivalent-radius size-interval handoffs (organoid-size-interval-handoff/1 for downstream oxygen-transport modeling) with concealed-repeat mask agreement audits and hash-bound review ledgers for longitudinal organoid growth and senescence tracking; synthetic/illustrative only and establishes no wet-lab protocol or biological effect.",
+      "evidence_level": "synthetic_fixture",
+      "hallmarks": [
+        "cellular_senescence",
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "organoid-phenotyping:uncertainty-bounded-size-interval-and-cadence-qc",
+      "source_ref": "src/organoidphenotyping/oxygen_size_export.py"
+    }
+  ],
+  "longevity_note": "organoid-phenotyping provides in-silico brightfield 2D mask morphology measurement, concealed-repeat annotation agreement audits, hash-bound review ledgers, and calibrated 2D size-interval exports supporting in-vitro organoid growth and senescence-tracking workflows; mask geometry alone does not measure cellular senescence, stem-cell exhaustion, viability, maturation, or clinical outcomes, and all settlement-003 quantities and links are synthetic/illustrative only.",
+  "repo": "organoid-phenotyping",
+  "scenario_id": "settlement-003",
+  "scenario_sha256": "c5ec0463af9f6ed752ff8cb39713ca837bd8c80b98f7d0114fa46f3c4c8219c6",
+  "schema": "operations-contribution/1",
+  "tasks": [
+    {
+      "hours_per_week": "9.625",
+      "longevity_hallmarks": [
+        "cellular_senescence",
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "instrument_operation"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-subsurface"
+      ],
+      "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+      "status": "derived",
+      "task_id": "organoid-phenotyping:brightfield-organoid-imaging-earth-subsurface",
+      "title": "Brightfield organoid imaging and plate stage capture (1.0x baseline benchtop cadence)",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "4.8125",
+      "longevity_hallmarks": [
+        "cellular_senescence",
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "instrument_operation"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "examples/settlement-002/contribution.json",
+      "status": "derived",
+      "task_id": "organoid-phenotyping:brightfield-organoid-imaging-limited-envelope",
+      "title": "Brightfield organoid imaging and compact/sealed-cassette capture (0.5x limited-envelope cadence)",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "3.5",
+      "longevity_hallmarks": [
+        "cellular_senescence",
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "liquid_handling",
+        "sterile_technique"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "docs/COURSE_ALIGNMENT.md",
+      "status": "declared_assumption",
+      "task_id": "organoid-phenotyping:culture-media-exchange",
+      "title": "Organoid culture media exchange and aseptic plate/cassette upkeep (synthetic declared assumption)",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "8.75",
+      "longevity_hallmarks": [
+        "cellular_senescence",
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-subsurface"
+      ],
+      "source_ref": "examples/settlement-001/imaging-cadence-plan.json",
+      "status": "derived",
+      "task_id": "organoid-phenotyping:mask-qc-provenance-audit-earth-subsurface",
+      "title": "Manual mask annotation QC, concealed-repeat audit, and hash-bound custody review (1.0x baseline cadence)",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "5.25",
+      "longevity_hallmarks": [
+        "cellular_senescence",
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "examples/settlement-002/contribution.json",
+      "status": "derived",
+      "task_id": "organoid-phenotyping:mask-qc-provenance-audit-limited-envelope",
+      "title": "Manual mask annotation QC, concealed-repeat audit, and hash-bound custody review (0.5x limited-envelope cadence)",
+      "zone_id": "bio-lab"
+    }
+  ],
+  "zone_id": "bio-lab"
+}

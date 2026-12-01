@@ -1,0 +1,301 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "aerial-workload-study",
+      "reason": "Aerial crop-scouting workload budgeting and coverage-gap auditing across wet and dry seasons."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Link-only plant-stage trait evidence cross-map (docs/plant-trait-evidence-linkage.md; evidence only, substitutes_for_environmental_control=false, no agronomic claim)."
+    },
+    {
+      "on_repo": "follow-me-drone-agent",
+      "reason": "Supervised S1 autonomous aerial crop_scouting flights over the rural Florida parcel, citrus screenhouse, and drainage perimeter."
+    },
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Crew capacity pools (including 80 h/wk terrestrial field-site crew on earth-surface-rural-florida and crewed habitat pools), power, and water-loop utilities alignment."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised S1/S2 robotic assistance for parcel and controlled-environment planting_harvesting and irrigation_maintenance tasks."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Construction equipment (CTL-01 / BF-001..008 concepts) for earthmoving_bulk, grading, trenching, lifting_heavy, and material_transport Florida parcel tasks plus fabrication-bay spares."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Operator safety, storm-mode checklist, and controlled-environment agriculture procedure training simulations."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations contribution for rural-florida-agriculture (farm zone) under settlement-003. All rural Florida parcel task hours, seasonal wet/dry multipliers, and 6-site controlled-environment agriculture (CEA) weekly task hours are synthetic and illustrative (declared_assumption). BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, and deep-space-ship remains exploratory_deferred. No agronomic, food-security, food-safety, yield, nutritional, storm-certification, sustainability, physical, construction, or habitation readiness is claimed.",
+  "gates": [
+    "Owner review and approval of synthetic settlement-003 Florida parcel task catalog and farm operations contribution pending (AI-assisted personal hobby and learning prototype).",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionAuthorized=false, physical_operation_authorized=false).",
+    "Sustainability remains not_assessed across all 9 settlement-003 sites and farm fixtures.",
+    "Integrated deep-space-ship remains exploratory_deferred; uncrewed satellite-platform hosts no farm module and receives zero farm operations tasks.",
+    "All Florida parcel weekly hours, wet-season (Jun-Sep) and dry-season (Oct-May) multipliers, and 6-site CEA task hours are synthetic illustrative declared_assumption placeholders; no agronomic, food-security, food-safety, storm-certification, or sustainability readiness is claimed.",
+    "Plant trait evidence linkage (docs/plant-trait-evidence-linkage.md) remains evidence-only with substitutes_for_environmental_control=false."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m floridafarm emit-settlement-003 --out examples/settlement-003/operations-contribution.json --tasks-out examples/settlement-003/farm-operations-tasks.json",
+  "longevity_links": [],
+  "longevity_note": "rural-florida-agriculture models synthetic rural Florida parcel operations and controlled-environment agriculture (CEA) crop workflows that support baseline fresh-produce nutrition rather than direct biological aging-hallmark interventions; longevity evidence, experimental models, and hallmark-targeted work live in the bio-lab, gene-editing-evidence, medical-research, neonatal-support-research, and training-center repositories. Plant trait-evidence references (docs/plant-trait-evidence-linkage.md) remain link-only and non-clinical.",
+  "repo": "rural-florida-agriculture",
+  "scenario_id": "settlement-003",
+  "scenario_sha256": "c5ec0463af9f6ed752ff8cb39713ca837bd8c80b98f7d0114fa46f3c4c8219c6",
+  "schema": "operations-contribution/1",
+  "tasks": [
+    {
+      "hours_per_week": "3",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "irrigation_maintenance"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-underwater"
+      ],
+      "source_ref": "config/florida-elevated-humid-storm.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:cea-compact-half-irrigation-maintenance",
+      "title": "Compact 2-zone controlled-environment farm irrigation-loop maintenance",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "6",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "planting_harvesting"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-underwater"
+      ],
+      "source_ref": "examples/settlement-002/contribution.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:cea-compact-half-planting-harvesting",
+      "title": "Compact 2-zone controlled-environment farm seeding, pruning, and harvesting",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "1.5",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "irrigation_maintenance"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "config/florida-elevated-humid-storm.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:cea-compact-quarter-irrigation-maintenance",
+      "title": "Compact 1-zone controlled-environment farm irrigation-loop maintenance",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "3",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "planting_harvesting"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "examples/settlement-002/contribution.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:cea-compact-quarter-planting-harvesting",
+      "title": "Compact 1-zone controlled-environment farm seeding, pruning, and harvesting",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "6",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "irrigation_maintenance"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-subsurface",
+        "mars-subsurface",
+        "moon-subsurface"
+      ],
+      "source_ref": "config/florida-elevated-humid-storm.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:cea-full-irrigation-maintenance",
+      "title": "Controlled-environment 4-zone farm nutrient and recirculation irrigation maintenance",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "12",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "planting_harvesting"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-subsurface",
+        "mars-subsurface",
+        "moon-subsurface"
+      ],
+      "source_ref": "examples/settlement-002/contribution.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:cea-full-planting-harvesting",
+      "title": "Controlled-environment 4-zone farm seeding, pruning, and harvesting",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "material_transport",
+        "trenching"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-fencing-post-holes",
+      "title": "Florida parcel perimeter fencing and post-hole installation",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "lifting_heavy",
+        "material_transport"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-hurricane-prep-debris-clearance",
+      "title": "Florida parcel hurricane prep, strap checks, and post-storm debris clearance",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "irrigation_maintenance"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-irrigation-line-maintenance",
+      "title": "Florida parcel irrigation line flushing, emitter, and valve maintenance",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "3",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "trenching"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-irrigation-trenching",
+      "title": "Florida parcel irrigation header and lateral trenching",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "earthmoving_bulk"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-palmetto-scrub-clearing",
+      "title": "Florida parcel palmetto and scrub clearing",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "10",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "planting_harvesting"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-planting-harvesting",
+      "title": "Florida parcel and screenhouse planting, pruning, and harvesting",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "grading"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-raised-bed-shaping",
+      "title": "Florida parcel raised-bed and drainage-swale grading",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "earthmoving_bulk",
+        "grading"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-retention-pond-ditch-maintenance",
+      "title": "Florida parcel retention pond and drainage ditch maintenance",
+      "zone_id": "farm"
+    },
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "crop_scouting"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-weekly-crop-scouting",
+      "title": "Florida parcel weekly aerial and canopy crop scouting",
+      "zone_id": "farm"
+    }
+  ],
+  "zone_id": "farm"
+}

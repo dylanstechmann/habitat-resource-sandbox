@@ -1,0 +1,137 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-003 operations scenario contract, crew capacity baselines across crewed bio-lab sites, and Phase 3 cross-zone allocation."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised S1 benchtop tending assistance for printer prep, nozzle cleaning, and construct imaging (subject to unresolved BG-001..015 gates; bioink handling remains S3 crew-only)."
+    },
+    {
+      "on_repo": "open-perfusion-rig",
+      "reason": "Shared bio-lab zone software-only syringe-pusher bounds reference; no fluid path or sterility validation is claimed."
+    },
+    {
+      "on_repo": "organoid-oxygen-lab",
+      "reason": "Cross-model comparison of exported synthetic-oxygen-profile/1 slab and Krogh planar-limit handoffs against spherical diffusion-reaction profiles (model-form comparison only)."
+    },
+    {
+      "on_repo": "organoid-phenotyping",
+      "reason": "Shared bio-lab zone optical and morphological phenotyping context alongside printed construct imaging."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Evidence-catalog provenance verification and boundary separation between synthetic bioprinting outputs and published literature."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations contribution for bioprinting-workbench (zone bio-lab). All weekly lab task hours, safety-class assignments, and Krogh/slab longevity links are synthetic, illustrative, and evidence-only. BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, and deep-space-ship remains exploratory_deferred. No biological validation, sterility, wet-lab protocol, or physical fabrication readiness is claimed.",
+  "gates": [
+    "BG-001..015 remain UNRESOLVED (human authority required; no robotics, fabrication, or construction release authorized).",
+    "Sustainability remains not_assessed across all 9 settlement-003 sites.",
+    "Integrated deep-space-ship remains exploratory_deferred pending the five physical ledgers in habitat-resource-sandbox examples/spaceship-concept-boundary.json.",
+    "All weekly bio-lab task hours, safety-class assignments, and Krogh/slab longevity links are synthetic illustrative R0 declared assumptions or evidence-only references; no biological validation, sterility, wet-lab protocol, or physical fabrication readiness is claimed.",
+    "Owner review and approval of synthetic settlement-003 operations contribution pending (AI-assisted personal hobby and learning prototype)."
+  ],
+  "generated_by": "node scripts/emit-settlement-003.mjs --out examples/settlement-003/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "tissue_engineering",
+      "description": "Synthetic in-silico Krogh-cylinder (src/vascular-supply.js) and 1D/3D slab oxygen-diffusion (src/oxygen.js, src/oxygen-handoff.js) plus construct filament-geometry and laminar capillary nozzle-shear (src/nozzle-shear.js) models illustrating mass-transport spacing constraints for tissue-engineering scaffolds. Purely synthetic model arithmetic; not biologically calibrated.",
+      "evidence_level": "in_silico_model",
+      "hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "bioprinting-workbench:krogh-slab-vascular-diffusion-model",
+      "source_ref": "src/vascular-supply.js"
+    },
+    {
+      "approach": "tissue_engineering",
+      "description": "Cited open-access literature context on the 100-200 micrometer oxygen diffusion teaching band, extrusion channel resolution limits (100-300 micrometer channels versus 10-50 micrometer capillaries), and construct-scale modeling boundaries (docs/VASCULAR_SUPPLY.md, src/vascular-supply.js). Evidence-only reference context; no biological or organismal outcome is claimed.",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "bioprinting-workbench:vascular-diffusion-construct-literature",
+      "source_ref": "docs/VASCULAR_SUPPLY.md"
+    }
+  ],
+  "longevity_note": "Non-clinical scope note: bioprinting-workbench models synthetic Krogh-cylinder and 1D/3D slab vascular oxygen-diffusion profiles, construct filament geometry, and laminar capillary nozzle shear alongside cited open-access diffusion-limit literature context only. No biological calibration, sterility, wet-lab protocol, or physical fabrication readiness is claimed.",
+  "repo": "bioprinting-workbench",
+  "scenario_id": "settlement-003",
+  "scenario_sha256": "c5ec0463af9f6ed752ff8cb39713ca837bd8c80b98f7d0114fa46f3c4c8219c6",
+  "schema": "operations-contribution/1",
+  "tasks": [
+    {
+      "hours_per_week": "6",
+      "longevity_hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "sterile_technique"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "src/procedure.js",
+      "status": "declared_assumption",
+      "task_id": "bioprinting-workbench:bioink-handling",
+      "title": "Aseptic bioink preparation, cartridge loading, and laminar-hood handling",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "instrument_operation"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+      "status": "declared_assumption",
+      "task_id": "bioprinting-workbench:printed-construct-imaging",
+      "title": "Inverted-microscope imaging and geometry QC of printed constructs",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "5",
+      "longevity_hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "fine_manipulation_bench"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "src/settlement-multisite.js",
+      "status": "declared_assumption",
+      "task_id": "bioprinting-workbench:printer-prep-nozzle-cleaning",
+      "title": "Bioprinter stage prep, cartridge seating, and nozzle cleaning",
+      "zone_id": "bio-lab"
+    }
+  ],
+  "zone_id": "bio-lab"
+}

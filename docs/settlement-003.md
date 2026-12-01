@@ -125,6 +125,60 @@ Unknown keys are rejected at every object level.
   that `habitat-resource-sandbox` models synthetic life-support utilities rather
   than biological aging hallmarks.
 
+## Phase 3 Allocation Engine (`settlement_operations_allocator.py`)
+
+To keep the vendorable contract validator `settlement_operations.py` completely
+byte-identical across all 15 contributing repositories (SHA-256
+`fb45a5010c0db2917913efa9fc7dfab8d63b81b9a0612ff7718751b9122ec402`), the Phase 3
+hub allocation engine lives in the pure-stdlib sibling module
+`settlement_operations_allocator.py`. The `allocate` subcommand in
+`settlement_operations.py` intentionally remains a Phase 1 stub (exits `2`).
+
+`settlement_operations_allocator.py` validates `examples/settlement-003/scenario.json`,
+all **15** `operations-contribution/1` files in
+`examples/settlement-003/contributions/`, and the `settlement-002` baseline
+ledger (`examples/settlement-002/balance/multisite-balance.json`), then runs a
+deterministic `Decimal` allocation across all **235** expanded `(task, site)`
+units (`740.501` h/wk total synthetic demand: `292.8135` h/wk automated,
+`447.6875` h/wk crew, `0` h/wk unallocated; overall automation fraction
+`0.395426`) and emits 6 deterministic UTF-8 LF artifacts into
+`examples/settlement-003/allocation/`:
+
+- `allocation.json` (`settlement-operations-allocation/1`, canonical sorted JSON)
+- `allocation.md` (summary report with per-site, humanoid-gap, crosscheck, and longevity tables)
+- `task-assignments.csv` (235 `(site_id, task_id)` rows sorted by `site_id, task_id`)
+- `site-summary.csv` (9 sites in `scenario.json` order)
+- `humanoid-gaps.csv` (6 ranked missing humanoid prerequisite skills on `<= S2_human_in_loop` tasks)
+- `longevity-coverage.csv` (12 López-Otín et al. 2023 hallmarks in canonical order)
+
+### Key Synthetic Phase 3 Findings (Agent-Run; Owner Review Pending)
+
+- **Per-site automation:** ranges from `0.313125` (`moon-subsurface`) to
+  `0.669617` (`earth-surface-rural-florida`, where `construction_equipment`
+  covers `23` of `24` h/wk) and `1` (`satellite-platform`, 2 uncrewed
+  microgravity tasks totaling `4` h/wk handled by the R0 orbital humanoid
+  concept). `deep-space-ship` remains `exploratory_deferred` (`0` tasks).
+- **`settlement-002` baseline crosscheck:** allocated weekly `humanoid` hours
+  exceed the `settlement-002` net robot surplus (`robot_hours_per_day.net × 7`)
+  at **`earth-subsurface`** (`27.25` vs `24.581718` h/wk) and
+  **`orbital-station`** (`15.5` vs `13.219472` h/wk); the other 5
+  `settlement-002` sites stay `within_settlement_002_surplus`, while
+  `earth-surface-rural-florida` and `deep-space-ship` carry `no_baseline`.
+- **Ranked humanoid skill gaps (`<= S2_human_in_loop`, `330.1875` unique h/wk;
+  multi-skill tasks list each missing prerequisite skill):**
+  1. `instrument_operation` (`152.1875` h/wk, 7 sites, 8 tasks, 5 longevity-linked)
+  2. `liquid_handling` (`81` h/wk, 6 sites, 3 tasks, 2 longevity-linked)
+  3. `planting_harvesting` (`58` h/wk, 7 sites, 4 tasks, 0 longevity-linked)
+  4. `data_review_evidence` (`35` h/wk, 6 sites, 2 tasks, 2 longevity-linked)
+  5. `irrigation_maintenance` (`28` h/wk, 7 sites, 4 tasks, 0 longevity-linked)
+  6. `sterile_technique` (`21` h/wk, 6 sites, 1 task, 1 longevity-linked)
+- **Longevity hallmarks coverage (López-Otín et al. 2023):** `11/12` covered by
+  at least one `longevity_link` (`uncovered_hallmarks`: `dysbiosis`); `7/12`
+  covered by non-educational research/modeling repos
+  (`research_uncovered_hallmarks`: `telomere_attrition`,
+  `loss_of_proteostasis`, `disabled_macroautophagy`, `chronic_inflammation`,
+  `dysbiosis`).
+
 ## CLI Commands
 
 ```sh
@@ -140,7 +194,14 @@ python3 -B settlement_operations.py emit-habitat \
 
 # Verify scenario validity, byte-exact habitat contribution, and source_refs
 python3 -B settlement_operations.py check
-```
 
-The `allocate` subcommand is stubbed in Phase 1 (exits `2` with
-`Not implemented yet (scheduled for Phase 3)`).
+# Run the Phase 3 allocation engine across all 15 contributions and emit all 6 outputs
+python3 -B settlement_operations_allocator.py allocate \
+  --scenario examples/settlement-003/scenario.json \
+  --contributions examples/settlement-003/contributions \
+  --base-balance examples/settlement-002/balance/multisite-balance.json \
+  --out-dir examples/settlement-003/allocation
+
+# Validate all 15 contributions, re-allocate into a temp dir, and verify byte-exact outputs
+python3 -B settlement_operations_allocator.py check
+```

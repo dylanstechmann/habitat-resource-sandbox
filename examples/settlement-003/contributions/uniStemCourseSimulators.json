@@ -1,0 +1,166 @@
+{
+  "capabilities": [
+    {
+      "capability_id": "uniStemCourseSimulators:instructor-crew",
+      "hours_per_week": "12",
+      "max_safety_class": "S3_crew_judgement_only",
+      "performer_class": "crew",
+      "readiness": "R0",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "skills": [
+        "teaching_training"
+      ],
+      "source_ref": "tools/settlement_operations.py",
+      "status": "declared_assumption"
+    }
+  ],
+  "dependencies": [
+    {
+      "on_repo": "artificial-womb-models",
+      "reason": "Link-only hobby and learning perfusion/neonatal-support educational reference cited from Geroscience & Regenerative Biology (no clinical or wet-lab protocol import)."
+    },
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Electrical power for local CourseLab workstations, upstream settlement-003 scenario contract/allocator, and cross-site habitat life-support reference parameters."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Link-only R0-R5 fabrication-readiness and construction safety-gate context informing educational materials and habitat construction coursework."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Link-only hobby and learning regenerative-biology reference desk aligned with Geroscience & Regenerative Biology appraisal modules (no clinical or wet-lab protocol import)."
+    },
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Terrestrial field-site (earth-surface-rural-florida) farm operations reference scenarios for educational agriculture and outage-accounting coursework."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations and longevity curriculum contribution for uniStemCourseSimulators (training-center). All task hours, instructor-crew capacities, and educational hallmark links are synthetic and illustrative (R0 declared assumptions / literature_evidence_only). Every course package remains partial, unreviewed, and formative-only (workload.estimated_total_hours = null in all 33 manifests); no academic credit, accreditation, university equivalency, course completion, or operational competency is claimed. BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, and deep-space-ship remains exploratory_deferred. No clinical, wet-lab protocol, therapeutic, habitation, life-support, agronomic, fabrication, or construction readiness is claimed.",
+  "gates": [
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true).",
+    "Sustainability remains not_assessed across all 9 settlement-003 sites.",
+    "Integrated deep-space-ship remains exploratory_deferred pending the five physical ledgers in examples/spaceship-concept-boundary.json (upstream habitat-resource-sandbox).",
+    "All 33 course packages in uniStemCourseSimulators remain partial, unreviewed, and formative-only (workload.estimated_total_hours = null in all manifests); no academic credit, accreditation, university equivalency, course completion, or operational competency is claimed.",
+    "Instructor-crew capacity (12 h/wk, limited strictly to teaching_training) and weekly training/validation task hours are synthetic illustrative R0 declared assumptions; uncrewed satellite-platform and exploratory_deferred deep-space-ship carry no onsite training tasks or instructor-crew allocation.",
+    "Geroscience longevity links are educational literature appraisal only (education_training / literature_evidence_only) covering 11 of 12 López-Otín et al. (2023) hallmarks (dysbiosis omitted as unauthored in the Phase 2 baseline manifest); no clinical, wet-lab protocol, therapeutic, or human-aging intervention readiness is claimed.",
+    "Owner review and approval of synthetic settlement-003 operations and longevity contribution pending (AI-assisted personal hobby and learning prototype)."
+  ],
+  "generated_by": "python3 -B tools/settlement_operations.py emit-settlement-003 --out examples/settlement-003/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "education_training",
+      "description": "Geroscience & Regenerative Biology (partial, unreviewed, formative-only course) teaches mechanism appraisal, synthetic-data quantitative checks, and translational caution across 11 of the 12 López-Otín et al. (2023) hallmarks of aging: genomic instability (Module 9), telomere attrition (Modules 18-19), epigenetic alterations (Module 8), loss of proteostasis (Module 10), disabled macroautophagy (Module 10), deregulated nutrient sensing (Module 11), mitochondrial dysfunction (Module 10), cellular senescence (Modules 2 and 6), stem-cell exhaustion (Modules 3 and 7), altered intercellular communication (Modules 1-3 and 7: SASP, niche, parabiosis/blood-exchange and circulating factors), and chronic inflammation (Modules 2 and 7). Dysbiosis (microbiome) is not covered in the Phase 2 baseline manifest and is intentionally omitted. Link-only primary literature references only; no clinical, therapeutic, or human-aging intervention claim is made.",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "altered_intercellular_communication",
+        "cellular_senescence",
+        "chronic_inflammation",
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy",
+        "epigenetic_alterations",
+        "genomic_instability",
+        "loss_of_proteostasis",
+        "mitochondrial_dysfunction",
+        "stem_cell_exhaustion",
+        "telomere_attrition"
+      ],
+      "link_id": "uniStemCourseSimulators:geroscience-hallmarks-curriculum",
+      "source_ref": "content/courses/geroscience/course.json"
+    }
+  ],
+  "longevity_note": "uniStemCourseSimulators contributes educational literature appraisal and synthetic-data quantitative exercises (education_training / literature_evidence_only) via content/courses/geroscience/course.json covering 11 of the 12 López-Otín et al. (2023) hallmarks of aging. Dysbiosis (microbiome) is not covered in the Phase 2 baseline course manifest and is intentionally omitted. The course remains partial, unreviewed, and formative-only and makes no clinical, wet-lab protocol, therapeutic, or human-aging intervention claims.",
+  "repo": "uniStemCourseSimulators",
+  "scenario_id": "settlement-003",
+  "scenario_sha256": "c5ec0463af9f6ed752ff8cb39713ca837bd8c80b98f7d0114fa46f3c4c8219c6",
+  "schema": "operations-contribution/1",
+  "tasks": [
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "tools/validate_content.py",
+      "status": "declared_assumption",
+      "task_id": "uniStemCourseSimulators:catalog-and-lab-validator-checks",
+      "title": "Course catalog & lab validator checks",
+      "zone_id": "training-center"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "teaching_training"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "content/courses/agriculture-construction-habitats/course.json",
+      "status": "declared_assumption",
+      "task_id": "uniStemCourseSimulators:crew-stem-habitat-operations-training",
+      "title": "Crew STEM, habitat & operations simulator training",
+      "zone_id": "training-center"
+    },
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "cellular_senescence",
+        "chronic_inflammation",
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy",
+        "epigenetic_alterations",
+        "genomic_instability",
+        "loss_of_proteostasis",
+        "mitochondrial_dysfunction",
+        "stem_cell_exhaustion",
+        "telomere_attrition"
+      ],
+      "required_skills": [
+        "teaching_training"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "content/courses/geroscience/course.json",
+      "status": "declared_assumption",
+      "task_id": "uniStemCourseSimulators:geroscience-curriculum-evidence-training",
+      "title": "Geroscience & regenerative biology evidence-appraisal training",
+      "zone_id": "training-center"
+    }
+  ],
+  "zone_id": "training-center"
+}

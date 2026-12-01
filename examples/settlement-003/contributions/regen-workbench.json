@@ -1,0 +1,198 @@
+{
+  "capabilities": [
+    {
+      "capability_id": "regen-workbench:evidence-desk-agent",
+      "hours_per_week": "40",
+      "max_safety_class": "S0_software_only",
+      "performer_class": "software_agent",
+      "readiness": "software",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "satellite-platform",
+        "sky-island"
+      ],
+      "skills": [
+        "data_review_evidence",
+        "scheduling_planning"
+      ],
+      "source_ref": "tools/research_progress.py",
+      "status": "declared_assumption"
+    }
+  ],
+  "dependencies": [
+    {
+      "on_repo": "artificial-womb-models",
+      "reason": "Pinned dimensionless support-interface consumer summary and receipt curated in Research Desk card habitat-support-interface."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Pinned genome-editing denominator-coverage domain rollup (editing-independent-unit-coverage) and plant-agriculture boundary rollup (plant-agriculture-boundary) verified in the Research Desk catalog."
+    },
+    {
+      "on_repo": "bioprinting-workbench",
+      "reason": "Sibling settlement-desk-handoff/1 packets and inert bioprinting custody receipts verified by tools/bioprint_exchange.py and tools/settlement_multisite.py pending explicit Desk curation."
+    },
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-003 scenario contract, crew capacity baseline for S3_crew_judgement_only Research Desk governance review across crewed sites and earth-surface-rural-florida, and curated synthetic habitat Desk cards."
+    },
+    {
+      "on_repo": "iris-color-without-contacts",
+      "reason": "Sibling settlement-desk-handoff/1 packets and non-clinical paired-washout ocular pharmacology receipts pending explicit Desk curation."
+    },
+    {
+      "on_repo": "organoid-oxygen-lab",
+      "reason": "Sibling settlement-desk-handoff/1 packets and spherical oxygen-transport mesh-convergence receipts pending explicit Desk curation."
+    },
+    {
+      "on_repo": "organoid-phenotyping",
+      "reason": "Sibling settlement-desk-handoff/1 packets and morphological size-interval handoff artifacts pending explicit Desk curation."
+    },
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Terrestrial field-site context (earth-surface-rural-florida) and cross-portfolio storm-sequence / farm-boundary intake receipts audited read-only by the Research Desk."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations and longevity contribution for regen-workbench (zone_id: medical-research, evidence_desk provider). All weekly task hours, software-agent capacities, and longevity links are synthetic, illustrative, or literature-evidence-only cataloging and verification records. BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, deep-space-ship remains exploratory_deferred, scientific_review remains unrecorded_in_catalog / not_established_by_this_tool, and confirmatory_claim_allowed remains false. No clinical, therapeutic, regenerative, anti-aging, wet-lab protocol, habitation, life-support, agronomic, fabrication, or construction readiness is claimed.",
+  "gates": [
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true).",
+    "Sustainability remains not_assessed across all 9 settlement-003 sites and Research Desk artifacts.",
+    "Integrated deep-space-ship remains exploratory_deferred pending the five physical ledgers in habitat-resource-sandbox/examples/spaceship-concept-boundary.json and is excluded from active Research Desk capabilities and tasks.",
+    "Research Desk SHA-256 byte verification and artifact availability (29/29 available, 29/29 bytes_verified, 52/52 pinned artifacts) do not establish scientific_review (always unrecorded_in_catalog / not_established_by_this_tool) or confirmatory claims (confirmatory_claim_allowed=false).",
+    "Cross-study evidence curation and governance sign-off remain S3_crew_judgement_only; regen-workbench:evidence-desk-agent is bounded to S0_software_only verification and scheduling assistance.",
+    "All longevity_links are strictly literature_evidence_only cataloging and reanalysis records; no clinical, therapeutic, regenerative, anti-aging, or wet-lab protocol readiness is claimed (AI-assisted personal hobby and learning prototype).",
+    "Owner review and approval of synthetic settlement-003 operations tasks, software-agent capacity assumptions, and longevity-hallmark coverage mapping pending."
+  ],
+  "generated_by": "python3 -B tools/settlement_operations_contribution.py emit-settlement-003 --out examples/settlement-003/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "in_vitro_models",
+      "description": "Frozen-evaluation plan freeze, holdout-access ledger, and prospective receipt binding around the GSE160356 endothelial senescence signature check (claim state exploratory_only; scientific_review not_established_by_this_tool; 3 libraries per condition with passage confounded and CDKN1A not rising; no SenMayo validation or therapeutic claim).",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "cellular_senescence"
+      ],
+      "link_id": "regen-workbench:longevity-cellular-senescence-endothelial",
+      "source_ref": "studies/senescence-endothelial-challenge/README.md"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "Pinned Research Desk reanalysis (card rapamycin-source-selectivity) of primary DL001 versus rapamycin mTORC1/mTORC2 selectivity workbooks (PC3 AlphaLISA and mouse tissue phospho-S6/phospho-AKT readouts) and male reproductive-protection evidence gaps; establishes no fertility-sparing replacement, human regimen, or aging-function equivalence.",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "deregulated_nutrient_sensing"
+      ],
+      "link_id": "regen-workbench:longevity-deregulated-nutrient-sensing-rapamycin",
+      "source_ref": "studies/checklist-translation-2026-10-19/rapamycin/REPORT.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Donor-, experiment-, and duration-matched re-analysis of GSE165177 maturation-phase transient reprogramming (OSKM) four-collagen transcripts checked against GSE113957 adult fibroblasts (paired with BROAD_AGE_STATE_CHALLENGE.md showing weak broad age-opposing signal); limited marker-only expression reanalysis, not an epigenetic clock or organism-level rejuvenation claim.",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "epigenetic_alterations"
+      ],
+      "link_id": "regen-workbench:longevity-epigenetic-transient-reprogramming",
+      "source_ref": "studies/aging-state-2026-10-11/AGING_REPROGRAMMING_PAIRED_ANALYSIS.md"
+    },
+    {
+      "approach": "gene_editing",
+      "description": "Pinned Research Desk denominator-coverage audit (card editing-independent-unit-coverage) across 54 genome-editing observations including the progeria-mice-2021 aging-model study (companion to single-patient CPS1 and somatic-mutation supplementary-table descriptive audits); human benefit, ordinary-aging repair thresholds, and rejuvenation remain unassessed.",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "genomic_instability"
+      ],
+      "link_id": "regen-workbench:longevity-genomic-instability-editing-denominators",
+      "source_ref": "studies/independent-unit-coverage-2026-11-29/SUMMARY.md"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "Pinned Research Desk analytical eligibility audit (card motsc-parent-assay-eligibility) of MOTS-c ELISA versus LC/MS signal separation, K14Q steady-state calibration, and adipose-MSC metabolic-activation versus repair-function counterexample; zero administered-parent PK datasets qualify and no therapeutic or delivery claim is made.",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "mitochondrial_dysfunction"
+      ],
+      "link_id": "regen-workbench:longevity-mitochondrial-motsc-assay-eligibility",
+      "source_ref": "studies/checklist-function-2026-10-19/motsc/REPORT.md"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "Pinned Research Desk source audit (card ss31-exposure-material) of SS-31 (elamipretide) FDA parent-versus-metabolite PK, conditional clearance and oral material bounds, and ARPE-19 TMRM / HK-2 ATP cellular endpoint tradeoffs; no oral bioavailability, intracellular exposure proof, or human rejuvenation claim.",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "mitochondrial_dysfunction"
+      ],
+      "link_id": "regen-workbench:longevity-mitochondrial-ss31-exposure-audit",
+      "source_ref": "studies/checklist-mechanisms-2026-10-19/ss31/REPORT.md"
+    }
+  ],
+  "longevity_note": "Longevity links cover only the 5 hallmarks backed by existing completed pinned Research Desk or frozen-evaluation literature re-analyses in regen-workbench (cellular_senescence, deregulated_nutrient_sensing, epigenetic_alterations, genomic_instability, mitochondrial_dysfunction), all strictly literature_evidence_only with scientific_review unrecorded and no clinical, therapeutic, or rejuvenation claim. Hallmarks without dedicated completed evidence files in regen-workbench (altered_intercellular_communication, chronic_inflammation, disabled_macroautophagy, dysbiosis, loss_of_proteostasis, stem_cell_exhaustion, telomere_attrition) are intentionally omitted so cross-portfolio gap roadmaps stay accurate.",
+  "repo": "regen-workbench",
+  "scenario_id": "settlement-003",
+  "scenario_sha256": "c5ec0463af9f6ed752ff8cb39713ca837bd8c80b98f7d0114fa46f3c4c8219c6",
+  "schema": "operations-contribution/1",
+  "tasks": [
+    {
+      "hours_per_week": "3",
+      "longevity_hallmarks": [
+        "cellular_senescence",
+        "deregulated_nutrient_sensing",
+        "epigenetic_alterations",
+        "genomic_instability",
+        "mitochondrial_dysfunction"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "tools/research_progress.py",
+      "status": "declared_assumption",
+      "task_id": "regen-workbench:desk-sha256-pin-verification",
+      "title": "Weekly Research Desk SHA-256 byte-pin, artifact availability, and sibling handoff verification (29/29 cards, 52/52 pinned artifacts)",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [
+        "cellular_senescence",
+        "deregulated_nutrient_sensing",
+        "epigenetic_alterations",
+        "genomic_instability",
+        "mitochondrial_dysfunction"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "tools/data/research-progress.json",
+      "status": "declared_assumption",
+      "task_id": "regen-workbench:evidence-desk-curation-governance",
+      "title": "Cross-study Research Desk evidence curation, boundary audit, and human governance review",
+      "zone_id": "medical-research"
+    }
+  ],
+  "zone_id": "medical-research"
+}
