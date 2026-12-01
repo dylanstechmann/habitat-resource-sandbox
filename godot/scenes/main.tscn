@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data_loader.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/bunker_builder.gd" id="2_bunker"]
+[ext_resource type="Script" path="res://scripts/camera_controller.gd" id="3_camera"]
+[ext_resource type="Script" path="res://scripts/walkthrough_hud.gd" id="4_hud"]
+
+[node name="Main" type="Node3D"]
+
+[node name="DataLoader" type="Node" parent="."]
+script = ExtResource("1_data")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+
+[node name="BunkerBuilder" type="Node3D" parent="."]
+script = ExtResource("2_bunker")
+
+[node name="CameraController" type="Node3D" parent="."]
+script = ExtResource("3_camera")
+
+[node name="Camera3D" type="Camera3D" parent="CameraController"]
+current = true
+fov = 52.0
+far = 250.0
+
+[node name="WalkthroughHUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")

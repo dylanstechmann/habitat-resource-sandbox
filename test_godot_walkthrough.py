@@ -7,7 +7,9 @@ import csv
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -357,6 +359,152 @@ class GodotWalkthroughTests(unittest.TestCase):
             )
             self.assertNotEqual(proc_link.returncode, 0)
             self.assertIn("symlink", proc_link.stderr.lower())
+
+    @staticmethod
+    def _parse_godot_cfg(path: Path) -> dict[str, dict[str, str]]:
+        sections: dict[str, dict[str, str]] = {"": {}}
+        current = ""
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith(";"):
+                continue
+            if line.startswith("[") and line.endswith("]"):
+                current = line[1:-1].strip()
+                sections.setdefault(current, {})
+                continue
+            if "=" in line:
+                key, value = line.split("=", 1)
+                sections[current][key.strip()] = value.strip()
+        return sections
+
+    def test_godot_project_and_web_export_preset_enforce_single_threaded_compatibility(self) -> None:
+        godot_dir = ROOT / "godot"
+        project_path = godot_dir / "project.godot"
+        presets_path = godot_dir / "export_presets.cfg"
+        main_scene_path = godot_dir / "scenes" / "main.tscn"
+
+        for path in (project_path, presets_path, main_scene_path):
+            self.assertTrue(path.is_file(), f"Missing Godot project file: {path}")
+            self.assertFalse(path.is_symlink(), f"Godot file must not be a symlink: {path}")
+
+        proj = self._parse_godot_cfg(project_path)
+        self.assertEqual(proj[""].get("config_version"), "5")
+        self.assertEqual(proj["application"].get("run/main_scene"), '"res://scenes/main.tscn"')
+        self.assertEqual(
+            proj["application"].get("config/features"),
+            'PackedStringArray("4.7", "GL Compatibility")',
+        )
+        self.assertEqual(proj["display"].get("window/size/viewport_width"), "1280")
+        self.assertEqual(proj["display"].get("window/size/viewport_height"), "720")
+        self.assertEqual(proj["display"].get("window/stretch/mode"), '"canvas_items"')
+        self.assertEqual(proj["rendering"].get("renderer/rendering_method"), '"gl_compatibility"')
+        self.assertEqual(proj["rendering"].get("renderer/rendering_method.mobile"), '"gl_compatibility"')
+
+        icon_val = proj["application"].get("config/icon")
+        if icon_val is not None:
+            icon_rel = icon_val.strip('"').removeprefix("res://")
+            self.assertTrue((godot_dir / icon_rel).is_file(), f"Missing configured icon: {icon_val}")
+
+        presets = self._parse_godot_cfg(presets_path)
+        self.assertEqual(presets["preset.0"].get("name"), '"Web"')
+        self.assertEqual(presets["preset.0"].get("platform"), '"Web"')
+        self.assertEqual(presets["preset.0"].get("runnable"), "true")
+        self.assertEqual(presets["preset.0"].get("export_filter"), '"all_resources"')
+        self.assertEqual(presets["preset.0"].get("include_filter"), '"data/*.json"')
+        self.assertEqual(presets["preset.0"].get("export_path"), '"../builds/godot-web/index.html"')
+
+        opts = presets["preset.0.options"]
+        self.assertEqual(opts.get("variant/thread_support"), "false")
+        self.assertEqual(opts.get("vram_texture_compression/for_desktop"), "false")
+        self.assertEqual(opts.get("vram_texture_compression/for_mobile"), "false")
+
+        tscn_text = main_scene_path.read_text(encoding="utf-8")
+        res_refs = sorted(set(re.findall(r'path="(res://[^"]+)"', tscn_text)))
+        gd_refs = [ref for ref in res_refs if ref.endswith(".gd")]
+        expected_gd = [
+            "res://scripts/bunker_builder.gd",
+            "res://scripts/camera_controller.gd",
+            "res://scripts/data_loader.gd",
+            "res://scripts/walkthrough_hud.gd",
+        ]
+        for gd_ref in expected_gd:
+            self.assertIn(gd_ref, gd_refs, f"main.tscn must reference {gd_ref}")
+
+        for res_ref in res_refs:
+            rel = res_ref.removeprefix("res://")
+            target = godot_dir / rel
+            self.assertTrue(target.is_file(), f"Missing resource referenced in main.tscn: {res_ref}")
+            self.assertFalse(target.is_symlink(), f"Referenced resource must not be symlink: {res_ref}")
+
+        for gd_file in (godot_dir / "scripts").glob("*.gd"):
+            src = gd_file.read_text(encoding="utf-8")
+            if "JavaScriptBridge" in src:
+                self.assertIn('OS.has_feature("web")', src, f"{gd_file} must guard JavaScriptBridge with OS.has_feature(\"web\")")
+
+    def test_godot_tools_lockfile_pins_4_7_2_sha256(self) -> None:
+        lock_path = ROOT / "godot" / "tools.lock.json"
+        install_sh = ROOT / "tools" / "install_godot.sh"
+        export_sh = ROOT / "tools" / "export_web.sh"
+        verify_cjs = ROOT / "tools" / "verify_godot_web.cjs"
+        workflow_yml = ROOT / ".github" / "workflows" / "godot-web.yml"
+        doc_md = ROOT / "docs" / "godot-walkthrough.md"
+
+        for path in (lock_path, install_sh, export_sh, verify_cjs, workflow_yml, doc_md):
+            self.assertTrue(path.is_file(), f"Missing file: {path}")
+            self.assertFalse(path.is_symlink(), f"Must not be symlink: {path}")
+
+        self.assertTrue(os.access(install_sh, os.X_OK), "tools/install_godot.sh must be executable")
+        self.assertTrue(os.access(export_sh, os.X_OK), "tools/export_web.sh must be executable")
+
+        lock = json.loads(lock_path.read_text(encoding="utf-8"))
+        self.assertEqual(lock.get("release_tag"), "4.7.2-stable")
+        self.assertEqual(lock.get("template_dir_name"), "4.7.2.stable")
+
+        linux_art = lock["artifacts"]["linux_x86_64"]
+        tpl_art = lock["artifacts"]["export_templates"]
+        expected_linux_sha = "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+        expected_tpl_sha = "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011"
+        self.assertEqual(linux_art["sha256"], expected_linux_sha)
+        self.assertEqual(tpl_art["sha256"], expected_tpl_sha)
+        self.assertTrue(linux_art["url"].startswith("https://github.com/godotengine/godot/releases/download/4.7.2-stable/"))
+        self.assertTrue(tpl_art["url"].startswith("https://github.com/godotengine/godot/releases/download/4.7.2-stable/"))
+        self.assertEqual(
+            tpl_art["extract_entries"],
+            [
+                "templates/web_nothreads_release.zip",
+                "templates/web_nothreads_debug.zip",
+                "templates/version.txt",
+            ],
+        )
+
+        with tempfile.TemporaryDirectory() as tmp_cache:
+            dry_proc = subprocess.run(
+                ["bash", str(install_sh), "--dry-run", "--cache-dir", tmp_cache],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(dry_proc.returncode, 0, dry_proc.stderr)
+            self.assertIn("4.7.2-stable", dry_proc.stdout)
+            self.assertIn(expected_linux_sha, dry_proc.stdout)
+            self.assertIn(expected_tpl_sha, dry_proc.stdout)
+
+            chk_proc = subprocess.run(
+                ["bash", str(install_sh), "--check", "--cache-dir", tmp_cache],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertNotEqual(chk_proc.returncode, 0)
+
+        gitignore_lines = {line.strip() for line in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()}
+        self.assertIn("builds/godot-web/", gitignore_lines)
+        self.assertIn("godot/.godot/", gitignore_lines)
+
+        readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("docs/godot-walkthrough.md", readme_text)
 
 
 if __name__ == "__main__":

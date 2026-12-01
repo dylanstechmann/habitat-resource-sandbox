@@ -1,0 +1,60 @@
+name: Godot 4.7.2 Web Export
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "godot/**"
+      - "godot_export.py"
+      - "test_godot_walkthrough.py"
+      - "tools/install_godot.sh"
+      - "tools/export_web.sh"
+      - "tools/verify_godot_web.cjs"
+      - ".github/workflows/godot-web.yml"
+  pull_request:
+    paths:
+      - "godot/**"
+      - "godot_export.py"
+      - "test_godot_walkthrough.py"
+      - "tools/install_godot.sh"
+      - "tools/export_web.sh"
+      - "tools/verify_godot_web.cjs"
+      - ".github/workflows/godot-web.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify walkthrough JSON and offline Godot assertions
+        run: |
+          python3 -B godot_export.py --check
+          python3 -B -m unittest test_godot_walkthrough.py -v
+
+      - name: Cache Godot 4.7.2-stable and web_nothreads templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/godot/4.7.2-stable
+            ~/.local/share/godot/export_templates/4.7.2.stable
+          key: godot-4.7.2-${{ hashFiles('godot/tools.lock.json') }}
+
+      - name: Install pinned Godot 4.7.2-stable (SHA-256 verified)
+        run: bash tools/install_godot.sh
+
+      - name: Export single-threaded WebAssembly bundle
+        run: bash tools/export_web.sh
+
+      - name: Upload WebAssembly walkthrough bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: habitat-godot-web
+          path: builds/godot-web/
+          if-no-files-found: error
