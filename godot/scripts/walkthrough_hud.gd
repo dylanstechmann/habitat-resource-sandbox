@@ -255,7 +255,7 @@ func _build_ui() -> void:
 	left_panel.anchor_top = 0.0
 	left_panel.anchor_bottom = 1.0
 	left_panel.offset_left = 8
-	left_panel.offset_right = 314
+	left_panel.offset_right = 304
 	left_panel.offset_top = 104
 	left_panel.offset_bottom = -42
 	left_panel.add_theme_stylebox_override(
@@ -271,7 +271,7 @@ func _build_ui() -> void:
 
 	var left_vb := VBoxContainer.new()
 	left_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left_vb.add_theme_constant_override("separation", 6)
+	left_vb.add_theme_constant_override("separation", 5)
 	left_scroll.add_child(left_vb)
 
 	var zones_title := Label.new()
@@ -282,7 +282,7 @@ func _build_ui() -> void:
 
 	var zone_list_vb := VBoxContainer.new()
 	zone_list_vb.name = "ZoneButtonList"
-	zone_list_vb.add_theme_constant_override("separation", 3)
+	zone_list_vb.add_theme_constant_override("separation", 2)
 	left_vb.add_child(zone_list_vb)
 
 	var sep_l := HSeparator.new()
@@ -308,7 +308,7 @@ func _build_ui() -> void:
 	right_panel.anchor_right = 1.0
 	right_panel.anchor_top = 0.0
 	right_panel.anchor_bottom = 1.0
-	right_panel.offset_left = -362
+	right_panel.offset_left = -336
 	right_panel.offset_right = -8
 	right_panel.offset_top = 104
 	right_panel.offset_bottom = -42
@@ -343,8 +343,8 @@ func _build_ui() -> void:
 
 	_resource_grid = GridContainer.new()
 	_resource_grid.columns = 4
-	_resource_grid.add_theme_constant_override("h_separation", 8)
-	_resource_grid.add_theme_constant_override("v_separation", 4)
+	_resource_grid.add_theme_constant_override("h_separation", 6)
+	_resource_grid.add_theme_constant_override("v_separation", 3)
 	_resource_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right_vb.add_child(_resource_grid)
 
@@ -388,7 +388,7 @@ func _build_ui() -> void:
 	_metadata_overlay.add_child(center)
 
 	var modal_panel := PanelContainer.new()
-	modal_panel.custom_minimum_size = Vector2(720, 480)
+	modal_panel.custom_minimum_size = Vector2(780, 560)
 	modal_panel.add_theme_stylebox_override(
 		"panel",
 		_make_panel_style(Color(0.07, 0.10, 0.17, 0.98), Color(0.88, 0.66, 0.24, 0.95), 2, 8)
@@ -444,6 +444,20 @@ func _populate_initial_controls() -> void:
 	for child in zone_list_vb.get_children():
 		child.queue_free()
 
+	var btn_normal := StyleBoxFlat.new()
+	btn_normal.bg_color = Color(0.11, 0.16, 0.24, 0.88)
+	btn_normal.border_color = Color(0.22, 0.32, 0.45, 0.70)
+	btn_normal.set_border_width_all(1)
+	btn_normal.set_corner_radius_all(4)
+	btn_normal.content_margin_left = 6
+	btn_normal.content_margin_right = 6
+	btn_normal.content_margin_top = 2
+	btn_normal.content_margin_bottom = 2
+
+	var btn_hover := btn_normal.duplicate() as StyleBoxFlat
+	btn_hover.bg_color = Color(0.16, 0.23, 0.34, 0.95)
+	btn_hover.border_color = Color(0.42, 0.60, 0.80, 0.90)
+
 	var zones := _data_loader.get_zones()
 	for z_entry in zones:
 		var zone: Dictionary = z_entry
@@ -455,6 +469,9 @@ func _populate_initial_controls() -> void:
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.text = title
 		btn.add_theme_font_size_override("font_size", 11)
+		btn.add_theme_stylebox_override("normal", btn_normal)
+		btn.add_theme_stylebox_override("hover", btn_hover)
+		btn.add_theme_stylebox_override("pressed", btn_hover)
 		btn.pressed.connect(_on_zone_button_pressed.bind(zid))
 		zone_list_vb.add_child(btn)
 		_zone_buttons[zid] = btn
@@ -473,10 +490,10 @@ func _populate_bunker_metadata() -> void:
 	var deferred := _data_loader.get_deferred_sites()
 
 	var lines: Array = []
-	lines.append("[b]Fixture Kind:[/b] %s  |  [b]Internal (m):[/b] %s  |  [b]Levels:[/b] %s" % [
+	lines.append("[b]Fixture Kind:[/b] %s  |  [b]Internal (m):[/b] %s  |  [b]Levels:[/b] %d" % [
 		str(bunker.get("fixture_kind", "")),
 		str(bunker.get("internal_m", [])),
-		str(bunker.get("level_count", 3)),
+		int(bunker.get("level_count", 3)),
 	])
 	lines.append("[b]Invariants:[/b] habitable=%s, non_habitable=%s, construction_blocked=%s, construction_authorized=%s, physical_validation_performed=%s, habitat_daily_operating_demand_included=%s, sustainability=%s" % [
 		str(bunker.get("habitable", false)),
@@ -487,10 +504,8 @@ func _populate_bunker_metadata() -> void:
 		str(bunker.get("habitat_daily_operating_demand_included", false)),
 		str(bunker.get("sustainability", "not_assessed")),
 	])
-	lines.append("")
 	lines.append("[b]Diorama Scale Note:[/b] %s" % str(bunker.get("diorama_scale_note", "")))
 	lines.append("[b]Bookkeeping Note:[/b] %s" % str(bunker.get("bookkeeping_note", "")))
-	lines.append("")
 	lines.append("[b]Bookkeeping Levels (from docs/multi-level-bunker.md):[/b]")
 	for lvl_var in bunker.get("bookkeeping_levels", []):
 		if typeof(lvl_var) == TYPE_DICTIONARY:
@@ -501,7 +516,6 @@ func _populate_bunker_metadata() -> void:
 				str(lvl.get("what_label_is_not", "")),
 			])
 
-	lines.append("")
 	lines.append("[b]Embedded Miniature Fixture (%s):[/b]" % str(fixture.get("exportId", "")))
 	lines.append("  • Gross concrete volume (synthetic arithmetic only): %s m3" % str(conc.get("grossVolume_m3", 0.0)))
 	lines.append("  • Construction energy modeled-only subtotal: %s kWh (projectEnergyEstimateAvailable=%s; unknown fleets=%s, unknown work packages=%s)" % [
@@ -511,7 +525,6 @@ func _populate_bunker_metadata() -> void:
 		str(ce.get("unknownWorkPackageIds", [])),
 	])
 	lines.append("  • Vertical transport energy modeled-only total: %s kWh (excluded from construction subtotal)" % str(vte.get("modeledOnlyTotal_kWh", 0.0)))
-	lines.append("")
 	lines.append("[b]Human Authority Gates:[/b] resolved=%d, unresolved=%d (all_unresolved=%s)" % [
 		int(gates.get("resolved_count", 0)),
 		int(gates.get("unresolved_count", 15)),
@@ -527,7 +540,6 @@ func _populate_bunker_metadata() -> void:
 			str(d0.get("reason", "")),
 		])
 
-	lines.append("")
 	lines.append("[b]Honesty Notice:[/b] %s" % str(_data_loader.scene_data.get("honesty_notice", "")))
 	_metadata_text.text = "\n".join(PackedStringArray(lines))
 
@@ -580,7 +592,7 @@ func set_metadata_open(open: bool) -> void:
 func _refresh_site_panel(site: Dictionary) -> void:
 	var app_counts: Dictionary = site.get("applicability_counts", {})
 	var sum_counts: Dictionary = site.get("summary_counts", {})
-	_site_header_label.text = "%s (%s)\nTier: %s  |  Gravity: %s g\nAtm: %s  |  Resupply: %s\nPrimary Bottleneck: %s\nRepos (App/Lim/NA): %d / %d / %d  |  Res (Surp/Def/Unass): %d / %d / %d" % [
+	_site_header_label.text = "%s (%s)\nTier: %s  |  Gravity: %s g\nAtm: %s  |  Resupply: %s\nPrimary Bottleneck: %s\nRepos (App/Lim/NA): %d/%d/%d  |  Res (S/D/U): %d/%d/%d" % [
 		str(site.get("title", "")),
 		_active_site_id,
 		str(site.get("tier", "")),
@@ -707,12 +719,12 @@ func _refresh_zone_detail() -> void:
 	lines.append("[b]%s[/b] ([code]%s[/code])" % [str(zone.get("title", "")), _selected_zone_id])
 	lines.append("[color=%s][b]Status: %s[/b][/color]  |  App: %s" % [color_hex, vstatus, str(zstate.get("applicability", ""))])
 	lines.append("[i]%s[/i]" % str(zstate.get("visual_status_reason", "")))
-	lines.append("[b]Class:[/b] %s" % str(zone.get("participation_class", "")))
-	lines.append("[b]Repos:[/b] %s" % _join_str_list(repos))
-	lines.append("[b]Entries:[/b] assessed=%d, not_assessed=%d" % [
+	lines.append("[b]Class:[/b] %s  |  [b]Entries:[/b] %d assessed, %d unassessed" % [
+		str(zone.get("participation_class", "")),
 		int(zstate.get("assessed_entry_count", 0)),
 		int(zstate.get("not_assessed_entry_count", 0)),
 	])
+	lines.append("[b]Repos:[/b] %s" % _join_str_list(repos))
 
 	if not supplied.is_empty():
 		lines.append("[b]Supplied here:[/b]")

@@ -524,6 +524,9 @@ class GodotWalkthroughTests(unittest.TestCase):
         self.assertIn("--enable-unsafe-swiftshader", verify_src)
         self.assertIn("/favicon.ico", verify_src)
         self.assertIn("204", verify_src)
+        self.assertIn("'Content-Length'", verify_src)
+        self.assertIn("'no-cache'", verify_src)
+        self.assertNotIn("'no-store'", verify_src)
 
         gitignore_lines = {line.strip() for line in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()}
         self.assertIn("builds/godot-web/", gitignore_lines)

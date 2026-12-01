@@ -121,7 +121,7 @@ function startPlainHttpServer(distDir) {
       }
       if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) {
         if (urlPath === '/favicon.ico') {
-          res.writeHead(204, { 'Cache-Control': 'no-store' });
+          res.writeHead(204, { 'Cache-Control': 'no-cache' });
           res.end();
           return;
         }
@@ -130,10 +130,14 @@ function startPlainHttpServer(distDir) {
         return;
       }
       const ext = path.extname(candidate).toLowerCase();
-      // Deliberately serve plain HTTP WITHOUT Cross-Origin-Opener-Policy or Cross-Origin-Embedder-Policy
+      const stat = fs.statSync(candidate);
+      // Deliberately serve plain HTTP WITHOUT Cross-Origin-Opener-Policy or Cross-Origin-Embedder-Policy.
+      // Use Cache-Control: no-cache (not no-store) with explicit Content-Length so Chromium does not
+      // emit net::ERR_ABORTED when Godot's Preloader clones the streaming index.wasm Response.
       res.writeHead(200, {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-        'Cache-Control': 'no-store',
+        'Content-Length': stat.size,
+        'Cache-Control': 'no-cache',
       });
       fs.createReadStream(candidate).pipe(res);
     });

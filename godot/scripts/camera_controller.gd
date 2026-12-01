@@ -5,14 +5,14 @@ extends Node3D
 signal zone_clicked(zone_id: String)
 signal mode_changed(mode_name: String)
 
-const DEFAULT_ORBIT_TARGET := Vector3(0.0, 2.2, 0.0)
-const DEFAULT_ORBIT_YAW := 0.35
-const DEFAULT_ORBIT_PITCH := -0.48
-const DEFAULT_ORBIT_DIST := 36.0
+const DEFAULT_ORBIT_TARGET := Vector3(0.8, 1.6, -0.3)
+const DEFAULT_ORBIT_YAW := 0.50
+const DEFAULT_ORBIT_PITCH := -0.60
+const DEFAULT_ORBIT_DIST := 51.0
 
-const DEFAULT_WALK_POS := Vector3(4.5, 2.0, 10.5)
-const DEFAULT_WALK_YAW := 0.38
-const DEFAULT_WALK_PITCH := -0.08
+const DEFAULT_WALK_POS := Vector3(10.0, 2.5, 18.0)
+const DEFAULT_WALK_YAW := 0.41
+const DEFAULT_WALK_PITCH := 0.07
 const WALK_EYE_HEIGHT := 2.0
 const WALK_SPEED := 8.5
 const WALK_MAX_RADIUS := 22.5

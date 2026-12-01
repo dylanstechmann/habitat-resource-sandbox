@@ -255,15 +255,18 @@ func _add_label(
 	text: String,
 	pos: Vector3,
 	color: Color = Color(0.95, 0.97, 1.0, 1.0),
-	font_size: int = 34
+	font_size: int = 34,
+	pixel_size: float = 0.014,
+	h_align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER
 ) -> Label3D:
 	var label := Label3D.new()
 	label.name = label_name
 	label.text = text
 	label.position = pos
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.horizontal_alignment = h_align
 	label.font_size = font_size
-	label.pixel_size = 0.016
+	label.pixel_size = pixel_size
 	label.outline_size = 8
 	label.modulate = color
 	label.outline_modulate = Color(0.04, 0.06, 0.09, 0.95)
@@ -350,7 +353,7 @@ func _build_bunker_core(bunker_core: Dictionary) -> void:
 		var label_text := "L%d" % (idx + 1)
 		if idx < levels.size() and typeof(levels[idx]) == TYPE_DICTIONARY:
 			var lvl_dict: Dictionary = levels[idx]
-			label_text = "L%d: %s (Bookkeeping)" % [
+			label_text = "L%d: %s\n(bookkeeping)" % [
 				int(lvl_dict.get("level_index", idx + 1)),
 				str(lvl_dict.get("label", "")),
 			]
@@ -372,7 +375,16 @@ func _build_bunker_core(bunker_core: Dictionary) -> void:
 			_add_box(core, "ReserveRackB", Vector3(0.95, 0.85, 0.85), Vector3(0.85, y_base + 0.60, 0.45), crate_mat)
 			_add_cylinder(core, "ReserveTank", 0.40, 0.40, 1.25, Vector3(0.25, y_base + 0.80, -0.75), mach_mat, 16)
 
-		_add_label(core, "LevelLabel_%d" % (idx + 1), label_text, Vector3(width * 0.5 + 1.8, y_base + 1.1, 0.9), Color(0.94, 0.96, 1.0, 1.0), 28)
+		_add_label(
+			core,
+			"LevelLabel_%d" % (idx + 1),
+			label_text,
+			Vector3(width * 0.5 + 0.40, y_base + 1.10, 0.35),
+			Color(0.94, 0.96, 1.0, 1.0),
+			28,
+			0.0095,
+			HORIZONTAL_ALIGNMENT_LEFT
+		)
 
 	# Roof slab on top of Level 3
 	_add_box(core, "RoofSlab", Vector3(width + 0.3, 0.24, depth + 0.3), Vector3(0.0, total_h + 0.12, 0.0), concrete_mat)
@@ -380,9 +392,10 @@ func _build_bunker_core(bunker_core: Dictionary) -> void:
 		core,
 		"BunkerCoreBanner",
 		"BUNKER-01 MINIATURE FIXTURE\nNON-METRIC / BG-001..015 UNRESOLVED",
-		Vector3(0.0, total_h + 1.35, 0.0),
+		Vector3(0.0, total_h + 1.55, 0.0),
 		Color(1.0, 0.84, 0.38, 1.0),
-		32
+		28,
+		0.011
 	)
 
 
@@ -438,9 +451,10 @@ func _build_zone_ring(zones: Array) -> void:
 			bay,
 			"ZoneLabel",
 			"%s\n[...]" % title,
-			Vector3(0.0, 3.15, 0.0),
+			Vector3(0.0, 3.05, 0.0),
 			Color(0.95, 0.97, 1.0, 1.0),
-			30
+			32,
+			0.010
 		)
 
 		# Clickable collision body for 3D raycast picking
