@@ -120,6 +120,11 @@ function startPlainHttpServer(distDir) {
         return;
       }
       if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) {
+        if (urlPath === '/favicon.ico') {
+          res.writeHead(204, { 'Cache-Control': 'no-store' });
+          res.end();
+          return;
+        }
         res.writeHead(404, { 'Content-Type': 'text/plain' });
         res.end('Not found');
         return;
@@ -277,6 +282,7 @@ async function main() {
         '--disable-dev-shm-usage',
         '--use-gl=angle',
         '--use-angle=swiftshader',
+        '--enable-unsafe-swiftshader',
         '--enable-webgl',
         '--ignore-gpu-blocklist',
       ],

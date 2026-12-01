@@ -22,10 +22,18 @@ EOF
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --cache-dir)
+      if [[ $# -lt 2 ]]; then
+        echo "ERROR: --cache-dir requires a directory argument" >&2
+        exit 2
+      fi
       CACHE_BASE="$2"
       shift 2
       ;;
     --out-dir)
+      if [[ $# -lt 2 ]]; then
+        echo "ERROR: --out-dir requires a directory argument" >&2
+        exit 2
+      fi
       OUT_DIR="$2"
       shift 2
       ;;
@@ -40,6 +48,8 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
+
+CACHE_BASE="$(python3 -B -c 'import os, sys; print(os.path.abspath(sys.argv[1]))' "${CACHE_BASE}")"
 
 python3 -B "${REPO_ROOT}/godot_export.py" --check
 

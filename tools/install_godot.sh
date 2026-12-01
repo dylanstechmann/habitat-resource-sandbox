@@ -53,6 +53,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+CACHE_BASE="$(python3 -B -c 'import os, sys; print(os.path.abspath(sys.argv[1]))' "${CACHE_BASE}")"
+
 if [[ ! -f "${LOCK_FILE}" ]]; then
   echo "ERROR: Missing lockfile: ${LOCK_FILE}" >&2
   exit 2

@@ -631,11 +631,18 @@ func _refresh_site_panel(site: Dictionary) -> void:
 
 	var diag: Dictionary = site.get("scaling_diagnostic", {})
 	_scaling_label.text = "* Unassessed contributor gaps retained as null (never imputed).\nDiagnostic single-module ceiling ratio: elec=%s, water=%s, floor=%s modules. %s" % [
-		str(diag.get("electricity_modules_needed", "-")),
-		str(diag.get("water_modules_needed", "-")),
-		str(diag.get("floor_modules_needed", "-")),
+		_diag_val(diag, "electricity_modules_needed"),
+		_diag_val(diag, "water_modules_needed"),
+		_diag_val(diag, "floor_modules_needed"),
 		str(diag.get("note", "")),
 	]
+
+
+func _diag_val(diag: Dictionary, key: String) -> String:
+	var val: Variant = diag.get(key, null)
+	if val == null:
+		return "not_assessed"
+	return str(val)
 
 
 func _add_grid_cell(text: String, color: Color, _highlight: bool, expand_left: bool) -> void:
@@ -813,9 +820,8 @@ func _sync_web_bridge(register_callbacks: bool) -> void:
 	)
 
 	if register_callbacks:
-		var bridge_obj: Variant = JavaScriptBridge.eval("window.__HABITAT_WALKTHROUGH__", true)
-		if bridge_obj != null and bridge_obj is JavaScriptObject:
-			var js_obj := bridge_obj as JavaScriptObject
+		var js_obj: JavaScriptObject = JavaScriptBridge.get_interface("__HABITAT_WALKTHROUGH__")
+		if js_obj != null:
 			var cb_site := JavaScriptBridge.create_callback(_on_js_select_site)
 			var cb_zone := JavaScriptBridge.create_callback(_on_js_select_zone)
 			var cb_mode := JavaScriptBridge.create_callback(_on_js_set_camera_mode)

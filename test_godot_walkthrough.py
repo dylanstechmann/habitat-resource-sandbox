@@ -417,6 +417,10 @@ class GodotWalkthroughTests(unittest.TestCase):
         self.assertEqual(opts.get("variant/thread_support"), "false")
         self.assertEqual(opts.get("vram_texture_compression/for_desktop"), "false")
         self.assertEqual(opts.get("vram_texture_compression/for_mobile"), "false")
+        self.assertEqual(opts.get("html/export_icon"), "false")
+        head_inc = opts.get("html/head_include", "")
+        self.assertIn("icon", head_inc)
+        self.assertIn("data:,", head_inc)
 
         tscn_text = main_scene_path.read_text(encoding="utf-8")
         res_refs = sorted(set(re.findall(r'path="(res://[^"]+)"', tscn_text)))
@@ -440,6 +444,12 @@ class GodotWalkthroughTests(unittest.TestCase):
             src = gd_file.read_text(encoding="utf-8")
             if "JavaScriptBridge" in src:
                 self.assertIn('OS.has_feature("web")', src, f"{gd_file} must guard JavaScriptBridge with OS.has_feature(\"web\")")
+                self.assertIn("JavaScriptBridge.get_interface(", src, f"{gd_file} must retrieve bridge via JavaScriptBridge.get_interface()")
+                self.assertNotIn(
+                    'JavaScriptBridge.eval("window.__HABITAT_WALKTHROUGH__"',
+                    src,
+                    f"{gd_file} must not rely on JavaScriptBridge.eval() return value for bridge callbacks",
+                )
 
     def test_godot_tools_lockfile_pins_4_7_2_sha256(self) -> None:
         lock_path = ROOT / "godot" / "tools.lock.json"
@@ -498,6 +508,22 @@ class GodotWalkthroughTests(unittest.TestCase):
                 check=False,
             )
             self.assertNotEqual(chk_proc.returncode, 0)
+
+        rel_dry = subprocess.run(
+            ["bash", str(install_sh), "--dry-run", "--cache-dir", "./tmp-rel-cache"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(rel_dry.returncode, 0, rel_dry.stderr)
+        self.assertIn(f"Cache dir:     {ROOT / 'tmp-rel-cache' / '4.7.2-stable'}", rel_dry.stdout)
+        self.assertFalse((ROOT / "tmp-rel-cache").exists(), "--dry-run must not create cache directory")
+
+        verify_src = verify_cjs.read_text(encoding="utf-8")
+        self.assertIn("--enable-unsafe-swiftshader", verify_src)
+        self.assertIn("/favicon.ico", verify_src)
+        self.assertIn("204", verify_src)
 
         gitignore_lines = {line.strip() for line in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()}
         self.assertIn("builds/godot-web/", gitignore_lines)

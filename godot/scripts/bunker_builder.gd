@@ -408,7 +408,7 @@ func _build_zone_ring(zones: Array) -> void:
 
 		# Radial walkway connecting plaza edge (4.5) to bay edge (radius - 2.3)
 		var walk_start := 4.5
-		var walk_end := max(walk_start + 1.0, radius - 2.3)
+		var walk_end := maxf(walk_start + 1.0, radius - 2.3)
 		var walk_len := walk_end - walk_start
 		var walk_mid := (walk_start + walk_end) * 0.5
 		var walkway := _add_box(
