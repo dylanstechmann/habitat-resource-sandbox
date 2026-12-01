@@ -598,6 +598,16 @@ weekly operations-and-longevity contract (`settlement-operations-scenario/1` and
 and `exploratory_deferred` `deep-space-ship`) and 15 repositories. See
 [the settlement-003 operations & longevity notes](docs/settlement-003.md).
 
+- **Partial deep-space physical ledgers (`deep_space_ledgers.py`):** implements
+  2 of the 5 missing physical ledgers from `examples/spaceship-concept-boundary.json`
+  (`deep_space_radiator_sink` via exact CODATA Stefan–Boltzmann radiative heat
+  rejection and `zero_local_isru_collection` with identically zero transit ISRU
+  and tanked water/O₂ reserve-day sensitivities) in
+  `examples/deep-space-ship-ledgers.json` (`deep-space-ship-ledgers/1`), while
+  keeping `deep-space-ship` explicitly deferred (`simulation_ready: false`,
+  `habitability_assessed: false`, `sustainability: "not_assessed"`). See
+  [the deep-space physical ledgers notes](docs/deep-space-ledgers.md).
+
 ## Browser 3D Walkthrough
 
 `godot/` contains a pure-text Godot `4.7.2-stable` (`gl_compatibility`,

@@ -1,0 +1,315 @@
+{
+  "boundary_ref": "examples/spaceship-concept-boundary.json",
+  "boundary_sha256": "5ffe222f2f3343e3e4473f19df1f0007c89e319fa5b9a50ce6b675526c5e7cbb",
+  "comparison_boundary": {
+    "may_enter_shared_bus_dispatch": false,
+    "may_enter_site_comparison": false,
+    "may_export_support_interface": false
+  },
+  "deferred_ledger_gaps": [
+    {
+      "category": "mass_and_propulsion",
+      "id": "tanked_propellant_and_consumable_resupply_mass",
+      "required_before_simulation": true,
+      "status": "not_implemented",
+      "summary": "Launch/wet/dry mass accounting tying tanked oxygen, water, food, spares and propellant reserves to delta-v budgets and discrete docking resupply windows."
+    },
+    {
+      "category": "eclss_fluid_mechanics",
+      "id": "microgravity_fluid_and_ventilation_separation",
+      "required_before_simulation": true,
+      "status": "not_implemented",
+      "summary": "Microgravity two-phase fluid handling, condensate/wastewater phase separation, forced cabin air mixing to prevent CO2 pocketing, and hydroponic root-zone delivery."
+    },
+    {
+      "category": "radiation_and_structure",
+      "id": "radiation_shielding_and_dose_budget",
+      "required_before_simulation": true,
+      "status": "not_implemented",
+      "summary": "Galactic cosmic ray and solar particle event shielding mass (without planetary overburden), storm-shelter volume, and cumulative crew/electronics dose limits."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning prototype providing 2 of 5 synthetic, illustrative physical ledgers (deep_space_radiator_sink and zero_local_isru_collection) referenced against examples/spaceship-concept-boundary.json. Three required physical ledgers remain unimplemented (tanked_propellant_and_consumable_resupply_mass, microgravity_fluid_and_ventilation_separation, and radiation_shielding_and_dose_budget). Deep-space transit remains explicitly DEFERRED (simulation_ready=false, habitability_assessed=false, sustainability=not_assessed). Not a spacecraft design, mission study, thermal-vacuum qualification, ECLSS sizing, safety case, or habitability assessment.",
+  "generated_by": "python3 -B deep_space_ledgers.py emit --out examples/deep-space-ship-ledgers.json",
+  "habitability_assessed": false,
+  "implemented_ledgers": [
+    "deep_space_radiator_sink",
+    "zero_local_isru_collection"
+  ],
+  "ledgers": {
+    "deep_space_radiator_sink": {
+      "albedo_and_view_factor_note": "Unobstructed deep space has a cosmic microwave background temperature of ~2.7 K (2.725 K), which is an idealized upper bound for heat rejection (view factor F = 1.0, zero absorbed solar or planetary flux). Practical spacecraft radiators face finite view factors to structural surfaces and stray solar heating during deep-space cruise (modeled here via a primary declared effective sink temperature T_sink = 50 K), while sunlit or near-planet operations add direct solar flux and planetary albedo/infrared backloading that push effective T_sink into the 200-240 K range. Because Stefan-Boltzmann flux scales as (T_r^4 - T_sink^4), a 50 m^2 radiator sized against 15.65 kW at T_sink = 50 K (A_req = 45.95 m^2) drops below load at T_sink = 200 K (A_req = 59.34 m^2). Area A represents effective single-sided radiating area (for an unobstructed double-sided panel, physical panel area is A / 2).",
+      "category": "thermal",
+      "declared_parameters": {
+        "emissivity": 0.85,
+        "emissivity_status": "declared_assumption",
+        "nominal_radiator_area_m2": 50.0,
+        "nominal_radiator_area_status": "declared_assumption",
+        "primary_sink_temperature_k": 50.0,
+        "primary_sink_temperature_status": "declared_assumption",
+        "radiator_temperature_c": 16.85,
+        "radiator_temperature_k": 290.0,
+        "radiator_temperature_status": "declared_assumption"
+      },
+      "formula": "Q = emissivity * sigma * A * (T_r^4 - T_sink^4); A_req = Q_load / (emissivity * sigma * (T_r^4 - T_sink^4))",
+      "heat_load_reference": {
+        "crew_heat_kw_per_person": 0.1,
+        "crew_metabolic_heat_kw": 2.4,
+        "crew_metabolic_heat_w": 2400.0,
+        "habitat_base_electrical_kw": 4.0,
+        "habitat_base_electrical_kwh_per_day": 96.0,
+        "habitat_base_plus_crew_heat_load_kw": 6.4,
+        "habitat_base_plus_crew_heat_load_w": 6400.0,
+        "orbital_station_electrical_demand_kw": 13.251524,
+        "orbital_station_electrical_demand_kwh_per_day": 318.036569,
+        "orbital_station_electrical_demand_w": 13251.523708,
+        "primary_heat_load_basis": "Steady-state first-law dissipation of settlement-002 orbital-station total electrical demand (318.036569 kWh/day / 24 h = 13.251524 kW across all modeled zones) plus 24-resident crew metabolic heat (24 * 0.1 kW = 2.4 kW from examples/thermal-profiles.json) = 15.651524 kW. The habitat-base-only + 24-crew load (4.0 + 2.4 = 6.4 kW) is also reported alongside.",
+        "primary_heat_load_kw": 15.651524,
+        "primary_heat_load_w": 15651.523708,
+        "residents": 24,
+        "source_refs": [
+          "examples/settlement-002/balance/multisite-balance.json",
+          "examples/thermal-profiles.json",
+          "examples/iss-like-station-resource-exploration.json"
+        ]
+      },
+      "id": "deep_space_radiator_sink",
+      "planetary_conduction_w": 0,
+      "primary_case": {
+        "case_id": "deep_space_cruise_nominal",
+        "habitat_base_plus_crew_required_area_m2": 18.790627,
+        "net_radiative_flux_w_per_m2": 340.595349,
+        "nominal_margin_kw": 1.378244,
+        "nominal_margin_w": 1378.24374,
+        "nominal_rejected_kw": 17.029767,
+        "nominal_rejected_w": 17029.767448,
+        "note": "Primary declared deep-space cruise effective sink accounting for finite structural view factor and hull backloading.",
+        "required_area_m2": 45.953428,
+        "sink_temperature_k": 50.0,
+        "sufficient_at_nominal_area": true
+      },
+      "sink_temperature_sensitivity": [
+        {
+          "case_id": "cmb_ideal_deep_space",
+          "habitat_base_plus_crew_required_area_m2": 18.774022,
+          "net_radiative_flux_w_per_m2": 340.896585,
+          "nominal_margin_kw": 1.393306,
+          "nominal_margin_w": 1393.305544,
+          "nominal_rejected_kw": 17.044829,
+          "nominal_rejected_w": 17044.829252,
+          "note": "Ideal unobstructed cosmic microwave background limit (view factor = 1.0, zero solar/planetary flux).",
+          "required_area_m2": 45.91282,
+          "sink_temperature_k": 2.7,
+          "sufficient_at_nominal_area": true
+        },
+        {
+          "case_id": "deep_space_cruise_nominal",
+          "habitat_base_plus_crew_required_area_m2": 18.790627,
+          "net_radiative_flux_w_per_m2": 340.595349,
+          "nominal_margin_kw": 1.378244,
+          "nominal_margin_w": 1378.24374,
+          "nominal_rejected_kw": 17.029767,
+          "nominal_rejected_w": 17029.767448,
+          "note": "Primary declared deep-space cruise effective sink accounting for finite structural view factor and hull backloading.",
+          "required_area_m2": 45.953428,
+          "sink_temperature_k": 50.0,
+          "sufficient_at_nominal_area": true
+        },
+        {
+          "case_id": "sunlit_near_planet_conservative",
+          "habitat_base_plus_crew_required_area_m2": 24.26269,
+          "net_radiative_flux_w_per_m2": 263.779496,
+          "nominal_margin_kw": -2.462549,
+          "nominal_margin_w": -2462.548933,
+          "nominal_rejected_kw": 13.188975,
+          "nominal_rejected_w": 13188.974775,
+          "note": "Conservative sunlit / near-planet effective sink bound incorporating solar irradiance and planetary albedo/IR backload.",
+          "required_area_m2": 59.335634,
+          "sink_temperature_k": 200.0,
+          "sufficient_at_nominal_area": false
+        },
+        {
+          "case_id": "warm_planetary_high_beta_stress",
+          "habitat_base_plus_crew_required_area_m2": 35.361737,
+          "net_radiative_flux_w_per_m2": 180.986585,
+          "nominal_margin_kw": -6.602194,
+          "nominal_margin_w": -6602.194437,
+          "nominal_rejected_kw": 9.049329,
+          "nominal_rejected_w": 9049.329271,
+          "note": "Severe near-planet / high-beta thermal-environment stress case illustrating T^4 rejection-flux compression.",
+          "required_area_m2": 86.478916,
+          "sink_temperature_k": 240.0,
+          "sufficient_at_nominal_area": false
+        }
+      ],
+      "status": "implemented_synthetic_ledger",
+      "stefan_boltzmann_codata_source": "CODATA 2018/2022 exact SI definition (2 * pi^5 * k_B^4 / (15 * h^3 * c^2))",
+      "stefan_boltzmann_sigma_exact_str": "5.670374419e-8",
+      "stefan_boltzmann_sigma_w_per_m2_k4": 5.670374419e-08,
+      "unmodeled_exclusions": [
+        "Two-sided radiator view-factor geometry matrices, fin efficiency, and fluid-loop temperature drop along radiator panels.",
+        "Thermal-control loop pumping power, heat-exchanger effectiveness, working-fluid freeze protection, and turndown control.",
+        "Transient orbital eclipse/sunlight cycling, coating optical degradation (alpha_s/epsilon aging), and micrometeoroid radiator-tube redundancy."
+      ]
+    },
+    "zero_local_isru_collection": {
+      "category": "resource_supply",
+      "declared_tank_reserves": {
+        "mass_budget_boundary_note": "Declared tanked water (12000 L / 12000 kg) and oxygen (2400 kg) are synthetic consumable stocks only; tank structural dry mass, cryogenic boil-off, food/spares mass, docking resupply windows, and delta-v rocket-equation mass penalties remain unmodeled in tanked_propellant_and_consumable_resupply_mass.",
+        "status": "declared_assumption",
+        "tanked_o2_kg": 2400.0,
+        "tanked_water_kg": 12000.0,
+        "tanked_water_l": 12000.0,
+        "water_density_kg_per_l": 1.0
+      },
+      "demand_reference": {
+        "o2_demand_basis": "Derived from examples/atmosphere-profiles.json crew_o2_kg_per_person_hour (0.035 kg/(person*h) * 24 h/day = 0.84 kg/(resident*day), reconciling exactly with settlement-002 earth-subsurface 2-crew single-module demand of 1.68 kg/day), scaled to 24 settlement-002 residents = 20.16 kg/day.",
+        "o2_kg_per_day_24_residents": 20.16,
+        "o2_kg_per_person_hour": 0.035,
+        "o2_kg_per_resident_day": 0.84,
+        "o2_single_module_2crew_reference_kg_per_day": 1.68,
+        "orbital_organoid_o2_note": "Organoid batch O2 uptake on settlement-002 orbital-station (5.06e-6 kg/day) is <0.00003% of 24-resident metabolic O2 demand and is excluded from the rounded metabolic baseline.",
+        "residents": 24,
+        "source_refs": [
+          "examples/settlement-002/balance/multisite-balance.json",
+          "examples/atmosphere-profiles.json",
+          "examples/subsurface-profiles.json",
+          "examples/iss-like-station-resource-exploration.json"
+        ],
+        "water_demand_basis": "Derived from settlement-002 orbital-station multi-zone total water demand (186.4817 L/day across 24 residents = 7.770071 L/(resident*day): 144.0 L/day habitat from examples/iss-like-station-resource-exploration.json + 41.9625 L/day compact orbital hydroponics + 0.5192 L/day bio-lab). The habitat-only subset (144.0 L/day = 6.0 L/(resident*day)) and earth-subsurface total (216.8884 L/day = 9.037017 L/(resident*day)) are retained alongside.",
+        "water_l_per_day_24_residents_earth_subsurface_ref": 216.8884,
+        "water_l_per_day_24_residents_habitat_only": 144.0,
+        "water_l_per_day_24_residents_total": 186.4817,
+        "water_l_per_resident_day_earth_subsurface_ref": 9.037017,
+        "water_l_per_resident_day_habitat_only": 6.0,
+        "water_l_per_resident_day_total": 7.770071
+      },
+      "id": "zero_local_isru_collection",
+      "local_o2_kg_per_hour": 0,
+      "local_regolith_kg_per_hour": 0,
+      "local_water_l_per_hour": 0,
+      "o2_reserve_sensitivity": [
+        {
+          "case_id": "zero_recovery_open_loop",
+          "net_o2_drawdown_kg_per_day": 20.16,
+          "note": "Conservative open-loop bound with zero CO2-to-O2 chemical or bioregenerative recovery.",
+          "recovery_fraction": 0.0,
+          "reserve_days": 119.047619
+        },
+        {
+          "case_id": "partial_sabatier_50pct",
+          "net_o2_drawdown_kg_per_day": 10.08,
+          "note": "Illustrative 50% O2 recovery via CO2 reduction + water electrolysis (hydrogen mass balance and power penalties unmodeled).",
+          "recovery_fraction": 0.5,
+          "reserve_days": 238.095238
+        },
+        {
+          "case_id": "high_closure_85pct_sensitivity",
+          "net_o2_drawdown_kg_per_day": 3.024,
+          "note": "Illustrative 85% closed-loop O2 recovery upper sensitivity bound (unverified hardware/bioregenerative closure).",
+          "recovery_fraction": 0.85,
+          "reserve_days": 793.650794
+        }
+      ],
+      "planetary_baseline_comparison": {
+        "earth_subsurface_local_water_l_per_hour": 0.5,
+        "mars_subsurface_local_water_l_per_hour": 0.5,
+        "moon_subsurface_local_water_l_per_hour": 0.25,
+        "source_ref": "examples/subsurface-profiles.json"
+      },
+      "primary_reserve_summary": {
+        "conservative_open_loop": {
+          "limiting_consumable": "water",
+          "o2_recovery_fraction": 0.0,
+          "o2_reserve_days": 119.047619,
+          "transit_endurance_bound_days": 64.349478,
+          "water_recovery_fraction": 0.0,
+          "water_reserve_days": 64.349478
+        },
+        "declared_nominal_partial_closure": {
+          "limiting_consumable": "oxygen",
+          "o2_recovery_fraction": 0.5,
+          "o2_reserve_days": 238.095238,
+          "transit_endurance_bound_days": 238.095238,
+          "water_recovery_fraction": 0.75,
+          "water_reserve_days": 257.397911
+        },
+        "water_75pct_open_loop_o2": {
+          "limiting_consumable": "oxygen",
+          "o2_recovery_fraction": 0.0,
+          "o2_reserve_days": 119.047619,
+          "transit_endurance_bound_days": 119.047619,
+          "water_recovery_fraction": 0.75,
+          "water_reserve_days": 257.397911
+        }
+      },
+      "status": "implemented_synthetic_ledger",
+      "transit_invariant_note": "During deep-space transit there is no planetary groundwater, ice, atmosphere, or regolith; local_water_l_per_hour, local_o2_kg_per_hour, and local_regolith_kg_per_hour are identically zero (== 0). All net water and oxygen losses must be met strictly from pre-loaded tanked reserves.",
+      "unmodeled_exclusions": [
+        "Launch/wet/dry mass coupling, cryogenic O2 boil-off, tankage structural mass fraction, and rocket-equation propellant penalties (deferred to tanked_propellant_and_consumable_resupply_mass).",
+        "Microgravity phase separation, rotary distillation, urine brine recovery limits, and cabin CO2/O2 mixing fans (deferred to microgravity_fluid_and_ventilation_separation).",
+        "Food dry-mass water hydration balance, cabin airlock/leakage gas losses, nitrogen/inert-gas makeup, and EVA consumables."
+      ],
+      "water_reserve_sensitivity": [
+        {
+          "case_id": "zero_recovery_conservative",
+          "habitat_only_net_drawdown_l_per_day": 144.0,
+          "habitat_only_reserve_days": 83.333333,
+          "net_water_drawdown_l_per_day": 186.4817,
+          "note": "Conservative open-loop blowdown bound with zero water recycling.",
+          "recovery_fraction": 0.0,
+          "reserve_days": 64.349478
+        },
+        {
+          "case_id": "orbital_fixture_40pct_recovery",
+          "habitat_only_net_drawdown_l_per_day": 86.4,
+          "habitat_only_reserve_days": 138.888889,
+          "net_water_drawdown_l_per_day": 111.88902,
+          "note": "Matches recovery_fraction = 0.40 in examples/iss-like-station-resource-exploration.json.",
+          "recovery_fraction": 0.4,
+          "reserve_days": 107.24913
+        },
+        {
+          "case_id": "subsurface_fixture_75pct_recovery",
+          "habitat_only_net_drawdown_l_per_day": 36.0,
+          "habitat_only_reserve_days": 333.333333,
+          "net_water_drawdown_l_per_day": 46.620425,
+          "note": "Matches recovery_fraction = 0.75 in examples/subsurface-profiles.json and examples/wastewater-recycling.json.",
+          "recovery_fraction": 0.75,
+          "reserve_days": 257.397911
+        },
+        {
+          "case_id": "high_closure_90pct_sensitivity",
+          "habitat_only_net_drawdown_l_per_day": 14.4,
+          "habitat_only_reserve_days": 833.333333,
+          "net_water_drawdown_l_per_day": 18.64817,
+          "note": "Illustrative 90% microgravity condensate+urine recovery sensitivity (two-phase separation remains unmodeled).",
+          "recovery_fraction": 0.9,
+          "reserve_days": 643.494777
+        }
+      ]
+    }
+  },
+  "ledgers_present": 2,
+  "ledgers_total_required": 5,
+  "schema": "deep-space-ship-ledgers/1",
+  "simulation_ready": false,
+  "site_id": "deep-space-ship",
+  "source_pins": {
+    "examples/atmosphere-profiles.json": "39324d20edfd92911bdeccd3e84b272a72e1bf3bc19de583de34ec4ba86d72c6",
+    "examples/iss-like-station-resource-exploration.json": "11a7bbf1edb10ca565c07ac63a71d2a0ca0f9535fb1cd0221abf7ac68f48e6d8",
+    "examples/settlement-002/balance/multisite-balance.json": "4fe6768685526a8d5005e8c58a54e7e8ad267840a3a6e5f7844d7a89258eb736",
+    "examples/spaceship-concept-boundary.json": "5ffe222f2f3343e3e4473f19df1f0007c89e319fa5b9a50ce6b675526c5e7cbb",
+    "examples/subsurface-profiles.json": "f976c576ce1c665d397d9cb3ab2359f70cb14a8d3d83bc4ba1c2ea66acd2be5f",
+    "examples/thermal-profiles.json": "5218e4bdf1fa0a8ed60fc74c00b4542b54b65accdb66c5b781ff2dd21c1441ec"
+  },
+  "status": "partial_physical_ledgers_deferred",
+  "still_missing": [
+    "tanked_propellant_and_consumable_resupply_mass",
+    "microgravity_fluid_and_ventilation_separation",
+    "radiation_shielding_and_dose_budget"
+  ],
+  "sustainability": "not_assessed",
+  "synthetic": true,
+  "variant_id": "ship-deep-space"
+}
