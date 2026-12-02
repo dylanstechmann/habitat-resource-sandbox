@@ -624,19 +624,32 @@ Outputs live under `examples/settlement-003/allocation/` (`allocation.json`,
   `habitability_assessed: false`, `sustainability: "not_assessed"`). See
   [the deep-space physical ledgers notes](docs/deep-space-ledgers.md).
 
-- **`settlement-004` 5/5 deep-space ledgers & 20-repo contract
-  (`deep_space_ledgers_v2.py`, `settlement_004_contract.py`):** completes all
-  5/5 synthetic deep-space physical ledgers (`deep-space-ship-ledgers/2` in
+- **`settlement-004` 5/5 deep-space ledgers, 20-repo contract & Phase 3 hub
+  allocator (`deep_space_ledgers_v2.py`, `settlement_004_contract.py`,
+  `settlement_004_allocator.py`):** completes all 5/5 synthetic deep-space
+  physical ledgers (`deep-space-ship-ledgers/2` in
   `examples/settlement-004/deep-space-ship-ledgers-v2.{json,csv}`, adding
   Tsiolkovsky propellant/resupply mass, microgravity ventilation/separation, and
   illustrative shielding/dose-budget bookkeeping with `physical_flight_ready:
-  false`, `habitability_assessed: false`, `sustainability: "not_assessed"`) and
+  false`, `habitability_assessed: false`, `sustainability: "not_assessed"`),
   publishes the 20-repository `settlement-operations-scenario/2` /
-  `operations-contribution/2` hub contract (`examples/settlement-004/scenario.json`,
-  adding 5 longevity repositories in `medical-research`, `evidence_depth`
-  grading, and `comparative_transit_ledger` `deep-space-ship` tasks while
-  keeping `BG-001..015` UNRESOLVED). See
-  [the settlement-004 notes](docs/settlement-004.md).
+  `operations-contribution/2` hub contract (`examples/settlement-004/scenario.json`),
+  and runs the deterministic Phase 3 hub allocation, 12-hallmark
+  `evidence_depth` matrix (`12/12` research-covered, `0` E4 claims, `7/12`
+  thin-evidence flagged), and simulation-only counterfactual `CAP-INC` replay
+  (`examples/settlement-004/allocation/`, 7 UTF-8 LF artifacts; `BG-001..015`
+  remain UNRESOLVED). Run and byte-verify with:
+
+```sh
+python3 -B settlement_004_allocator.py allocate \
+  --scenario examples/settlement-004/scenario.json \
+  --contributions examples/settlement-004/contributions \
+  --base-balance examples/settlement-002/balance/multisite-balance.json \
+  --out-dir examples/settlement-004/allocation
+python3 -B settlement_004_allocator.py check
+```
+
+  See [the settlement-004 notes](docs/settlement-004.md).
 
 ## Browser 3D Walkthrough
 

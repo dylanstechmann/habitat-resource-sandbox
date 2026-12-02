@@ -1,0 +1,141 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "geroscience-compound-atlas",
+      "reason": "Citation-audit provenance discipline counterparty (medical-research zone) aligning base-editing-evidence's Europe PMC SHA-256 receipt verification (verify-receipts) and source-to-claim scope boundaries with geroscience-compound-atlas's identifier-audit and hash-pinned evidence-review discipline (keeping historical or unverified grades separate from audited claim support); no external compound scores, protocols, or aging-reversal claims are imported."
+    },
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Provides the canonical settlement-operations-scenario/2 9-site / 20-repo contract (sha256=a6294aebab8d506ac3039c3cfb3256060952581cf8ce54d9908264246b12846b), the 5/5 comparative synthetic transit ledgers (habitat-resource-sandbox/examples/settlement-004/deep-space-ship-ledgers-v2.json bounded by habitat-resource-sandbox/examples/spaceship-concept-boundary.json), and crew performer capacities required for S3_crew_judgement_only evidence adjudication across the 8 crewed sites (7 active sites plus comparative_transit_ledger deep-space-ship); physical_flight_ready=false and habitability_assessed=false."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Cross-study Research Desk (medical-research zone) counterparty for SHA-256 provenance receipt custody (export-desk-receipt / baseevidence-desk-receipt/1) and link-only evidence indexing; no external clinical or rejuvenation claims are imported."
+    },
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Cross-repo link-only crop-trait evidence boundary handoff consumer (farm zone, covering terrestrial field site earth-surface-rural-florida and controlled-environment habitat farms across the 7 farm sites, excluding deep-space-ship and satellite-platform) referencing examples/plant-agriculture-rollup/report.json and examples/settlement-002/site-evidence-gaps.json; agronomic, irrigation, environmental-control, and field-release domains remain strictly separate (agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false)."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "STEM training-center counterparty tracking shared literature citation identifiers (including linked author-correction PMID 40275090 for plant-cbe-2017) and evidence-scope literacy boundaries as link-only references; no guide-design or wet-lab protocol training."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations and longevity contribution for base-editing-evidence (settlement-004, zone gene-editing-evidence). Literature and evidence auditing ONLY: all weekly task hours are synthetic and illustrative, capabilities stays empty ([]), longevity links remain literature_evidence_only with explicit evidence_depth grades, BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false. deep-space-ship is included only as comparative_transit_ledger evidence-review bookkeeping (bounded by habitat-resource-sandbox/examples/spaceship-concept-boundary.json) and excluded from crop-trait boundary audits. No owner laboratory work or personal source verification is implied, and no wet-lab DNA-editing protocol, guide design, therapeutic, clinical, or agronomic release claim is made.",
+  "gates": [
+    "Owner review and approval of synthetic settlement-004 operations contribution pending (AI-assisted personal hobby and learning project; no owner laboratory work or personal source verification implied).",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true); sustainability remains not_assessed across all 9 settlement-004 sites; deep-space-ship enters comparative_transit_ledger bookkeeping via 5/5 synthetic ledgers in habitat-resource-sandbox/examples/settlement-004/deep-space-ship-ledgers-v2.json bounded by habitat-resource-sandbox/examples/spaceship-concept-boundary.json with physical_flight_ready=false and habitability_assessed=false.",
+    "Literature and evidence auditing ONLY: no guide design, wet-lab DNA-editing protocol, transformation procedure, dosing instruction, therapeutic claim, clinical readiness, or agronomic field-release claim is emitted.",
+    "All weekly task hours (hours_per_week) are synthetic illustrative assumptions for operations-scheduling modeling only; base-editing-evidence contributes capabilities=[] and relies on external crew (S3_crew_judgement_only) and software-agent or crew (S0_software_only) performer capacity.",
+    "Cross-repo crop-trait evidence handoff to rural-florida-agriculture (scoped to the 7 terrestrial and habitat farm sites including earth-surface-rural-florida, excluding deep-space-ship and satellite-platform) stays link-only with agronomic_or_field_efficacy_established=false, substitutes_for_environmental_control=false, guide_design_or_protocol_provided=false, 0/3 plant observations with documented independent-unit counts, 12 undocumented addendum denominator-gap fields, and linked unfetched author-correction identifier PMID 40275090 (DOI 10.1038/s41587-025-02671-3).",
+    "Cross-repo alignment with geroscience-compound-atlas (medical-research) stays restricted to citation-audit provenance discipline and explicit source-to-claim separation; no external compound rankings, protocols, or aging-reversal claims are imported.",
+    "Longevity links under genomic_instability remain literature_evidence_only with explicit evidence_depth grades: E3_in_vivo_model covers audited monogenic in-vivo/human-precedent records without generalizing to ordinary aging, while E1_in_vitro_or_correlative covers the observational somatic-mutation aging scope boundary rejecting extrapolation from monogenic rescue to aging reversal.",
+    "Uncrewed satellite-platform is excluded from all base-editing-evidence tasks; comparative_transit_ledger deep-space-ship is included in automated-variant-offtarget-audit and human-evidence-adjudication-signoff only and excluded from crop-trait-evidence-boundary-audit."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m baseevidence.cli emit-settlement-004 --scenario examples/settlement-004/scenario.json --out examples/settlement-004/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "gene_editing",
+      "description": "Somatic mutation burden literature boundary separating observational human cohorts quantifying distributed age-acquired somatic mutation accumulation (clonal hematopoiesis and adult stem-cell mutation accumulation) and in-silico/cell-level conversion directions from monogenic disease-rescue precedents (progeria mouse laminopathy, CPS1, RDEB, KCNJ13, VERVE-102, YOLT-101, BEACON). Explicitly rejects extrapolation from monogenic rescue to ordinary-aging reversal; no guide design, wet-lab DNA-editing protocol, therapeutic, or clinical readiness claim.",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "genomic_instability"
+      ],
+      "link_id": "base-editing-evidence:somatic-mutation-aging-scope-boundary",
+      "source_ref": "CORRECTION_SCOPE.md"
+    },
+    {
+      "approach": "gene_editing",
+      "description": "Literature-based auditing of published monogenic in-vivo and human-precedent evidence records (progeria mouse laminopathy, KCNJ13 retinal mouse model, ABE8e-Y149V HTI mouse bypass, nonhuman-primate PCSK9 liver delivery, single-patient CPS1 report, and phase 1/1-2 trials VERVE-102, YOLT-101, BEACON across 23 cataloged studies and 54 source-linked observations) alongside declared ABE/CBE conversion directions, intended-only vs. allele-fraction denominators, and guide-dependent/guide-independent DNA, RNA, and structural-DNA off-target findings, audited without generalizing monogenic rescue to ordinary aging. Evidence-only auditing without guide design, wet-lab DNA-editing protocol, therapeutic claim, or clinical readiness.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "genomic_instability"
+      ],
+      "link_id": "base-editing-evidence:variant-correction-offtarget-audit",
+      "source_ref": "EDITOR_PRECISION_FUNCTION_COMPARISON.md"
+    }
+  ],
+  "longevity_note": "Literature-evidence-only audit of genomic_instability under the López-Otín et al. (2023) hallmarks framework with structured evidence_depth grading: base-editing-evidence assigns E3_in_vivo_model to its audited published monogenic in-vivo/human-precedent precision and off-target evidence records (without generalizing monogenic rescue to ordinary aging) and E1_in_vitro_or_correlative to its somatic-mutation aging scope boundary (separating observational human somatic-mutation cohorts and cell-level conversion directions from aging-reversal claims). Terrestrial plant crop-trait records stay strictly separate from human aging. No guide design, wet-lab DNA-editing protocol, therapeutic, clinical, or agronomic release claim is made.",
+  "repo": "base-editing-evidence",
+  "scenario_id": "settlement-004",
+  "scenario_sha256": "a6294aebab8d506ac3039c3cfb3256060952581cf8ce54d9908264246b12846b",
+  "schema": "operations-contribution/2",
+  "tasks": [
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [
+        "genomic_instability"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "src/baseevidence/variants.py",
+      "status": "evidence_only",
+      "task_id": "base-editing-evidence:automated-variant-offtarget-audit",
+      "title": "Automated variant-batch, receipt, and off-target evidence audit",
+      "zone_id": "gene-editing-evidence"
+    },
+    {
+      "hours_per_week": "1",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "examples/plant-agriculture-rollup/report.json",
+      "status": "evidence_only",
+      "task_id": "base-editing-evidence:crop-trait-evidence-boundary-audit",
+      "title": "Automated crop-trait evidence rollup and plant-addendum denominator-gap check",
+      "zone_id": "gene-editing-evidence"
+    },
+    {
+      "hours_per_week": "1.5",
+      "longevity_hallmarks": [
+        "genomic_instability"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "examples/coverage-audit/report.json",
+      "status": "evidence_only",
+      "task_id": "base-editing-evidence:human-evidence-adjudication-signoff",
+      "title": "Human evidence adjudication, denominator review, and boundary sign-off",
+      "zone_id": "gene-editing-evidence"
+    }
+  ],
+  "zone_id": "gene-editing-evidence"
+}

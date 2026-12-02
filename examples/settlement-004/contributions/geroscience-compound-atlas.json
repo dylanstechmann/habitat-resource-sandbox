@@ -1,0 +1,254 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-004 scenario contract, crewed research site profiles, and cross-repository operations allocation."
+    },
+    {
+      "on_repo": "regen-benchmark-kit",
+      "reason": "Shared leak-free benchmark discipline and negative-control standards across medical-research repositories."
+    },
+    {
+      "on_repo": "senescence-module-score",
+      "reason": "Complementary transcriptomic senescence-module scoring context for cellular_senescence literature review without treating biomarker scores as rejuvenation."
+    },
+    {
+      "on_repo": "senolytic-likeness-screen",
+      "reason": "Complementary cheminformatics screening context alongside the atlas cellular_senescence curated edges and mTOR negative external validation."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations contribution for geroscience-compound-atlas (settlement-004). This repository is a public evidence atlas plus a frozen ChEMBL mTOR fingerprint benchmark and constrained molecular generator — not a formulary, medical recommender, or dosing/cycle/stacking/vendor guide. All weekly task hours and longevity links are synthetic and illustrative. All 57 active curated atlas rows currently have displayed grades withheld at E0 pending human full-text source-to-claim verification (2026-10-07/10-09 citation audit), and the frozen mTOR classifiers failed 2026-10-04 public-data external validation and are unqualified for compound prioritization. No aging-reversal, clinical, wet-lab, habitation, or flight readiness is claimed; BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false.",
+  "gates": [
+    "All 57 active curated evidence rows in data/curated/curated_evidence.csv currently have displayed grades withheld at E0 pending human full-text source-to-claim review (2026-10-07 citation audit in src/atlas/data/citation_audit.json: 37 failed or needs_reading, 18 title-level only, 2 no_identifier vendor claims).",
+    "No hallmark in this contribution is promoted to E4_human_or_lifespan: the 4 historical mouse ITP E4 rows in deregulated_nutrient_sensing do not pass the active dashboard E4 preset and do not establish human longevity outcomes.",
+    "Frozen ChEMBL mTOR classifiers (CHEMBL2842, 561 compounds) failed 2026-10-04 public-data external validation (pooled Brier worse than prevalence baseline; HGB AUROC 0.467-0.478) and are unqualified for compound prioritization; generated structures remain in-silico surrogate artifacts only.",
+    "Strict non-formulary boundaries remain active: no doses, cycles, vendors, stacks, ingestion guidance, or claims that methylation clocks, QED scores, or surrogate probabilities prove rejuvenation or efficacy.",
+    "BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false; owner review pending (AI-assisted personal hobby and learning project)."
+  ],
+  "generated_by": "python3 -B src/atlas/settlement_004.py emit-settlement-004 --out examples/settlement-004/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "pharmacological",
+      "description": "3 active curated rows in data/curated/curated_evidence.csv; historical curator grades: 1x E2, 1x E1, 1x E0; 2026-10-07 title-screen audit: 1x title_unrelated, 1x chembl_not_found, 1x no_identifier (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Sparse 3-row coverage (spermidine immune synapse, dasatinib EPHA2 binding, and BPC-157 gray-market copy; historical curator grades E0-E2) downgraded to E0_hypothesis_or_slogan because 0/3 rows passed the 2026-10-07 audit (1 title_unrelated, 1 chembl_not_found HTTP 404, 1 no_identifier vendor claim).",
+      "evidence_depth": "E0_hypothesis_or_slogan",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "altered_intercellular_communication"
+      ],
+      "link_id": "geroscience-compound-atlas:altered-intercellular-communication-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "9 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 10); historical curator grades: 4x E3, 5x E2; 2026-10-07 title-screen audit: 1x on_topic, 8x title_unrelated (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Senolytic and SASP-modulator literature (fisetin, dasatinib, quercetin, navitoclax, rapamycin, curcumin, trametinib). Only 1/9 active rows (fisetin, PMID:30279143, curator_grade=E3) passed the 2026-10-07 title screen as on_topic; 8/9 rows (including D+Q PMID:28826136) resolved to unrelated titles and require citation replacement and human full-text verification. No dosing, protocol, or clinical efficacy claims.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "cellular_senescence"
+      ],
+      "link_id": "geroscience-compound-atlas:cellular-senescence-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "6 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 8); historical curator grades: 4x E3, 2x E2; 2026-10-07 title-screen audit: 1x on_topic, 1x needs_reading, 4x title_unrelated (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). SASP and inflammaging cytokine literature (fisetin, dasatinib, quercetin, metformin, 17alpha-estradiol, curcumin; 2 earlier acarbose/canagliflozin rows were quarantined on 2026-10-03). Only 1/6 active rows (fisetin PMID:30279143, curator_grade=E3) resolved on_topic at title level (SASP detail not in title); 4/6 are title_unrelated and 1/6 needs_reading.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "chronic_inflammation"
+      ],
+      "link_id": "geroscience-compound-atlas:chronic-inflammation-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "12 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 16); historical curator grades: 4x E4, 5x E3, 1x E2, 2x E1; 2026-10-07 title-screen audit: 4x on_topic, 3x on_topic_label_differs, 1x needs_reading, 4x title_unrelated (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). mTOR (rapamycin), AMPK (metformin, berberine), SGLT2 (canagliflozin), alpha-glucosidase (acarbose), 17alpha-estradiol, and NAD+-precursor literature (4 historical catalog_grade=E4 mouse ITP lifespan rows, capped at E3_in_vivo_model because the 2026-10-09 display overlay withholds E4 pending full-text source-to-claim review and no human clinical longevity outcome is established; 2 earlier rows were quarantined on 2026-10-03). Also tracks the 2026-10-09 primary-source rapamycin selectivity review and the frozen 561-compound ChEMBL mTOR (CHEMBL2842) benchmark, whose fixed classifiers failed 2026-10-04 external validation (HGB AUROC 0.467-0.478) and remain unqualified for compound prioritization.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "deregulated_nutrient_sensing"
+      ],
+      "link_id": "geroscience-compound-atlas:deregulated-nutrient-sensing-literature",
+      "source_ref": "REPORT.md"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "7 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 8); historical curator grades: 4x E3, 2x E2, 1x E1; 2026-10-07 title-screen audit: 2x on_topic, 4x title_unrelated, 1x not_found (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Autophagic and mitophagic flux literature (spermidine, urolithin A, rapamycin, metformin, resveratrol, berberine, fisetin). 2/7 active rows (spermidine PMID:27841876 and urolithin A PMID:27400265, both curator_grade=E3) resolved on_topic at title level; 5/7 failed the 2026-10-07 screen (4 title_unrelated, 1 not_found). No clinical or protocol claims.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "disabled_macroautophagy"
+      ],
+      "link_id": "geroscience-compound-atlas:disabled-macroautophagy-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "1 active curated row in data/curated/curated_evidence.csv; historical curator grades: 1x E3; 2026-10-07 title-screen audit: 1x on_topic (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Single-edge thin coverage (1 active row only): acarbose murine gut-microbiome and fecal short-chain-fatty-acid remodeling under study-specific mouse diet conditions (PMID:31195972 and PMID:30728281; historical catalog_grade=E3, title-screened on_topic, withheld at E0 pending full-text review). Does not establish a general mechanism or human longevity effect.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "dysbiosis"
+      ],
+      "link_id": "geroscience-compound-atlas:dysbiosis-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "1 active curated row in data/curated/curated_evidence.csv; historical curator grades: 1x E1; 2026-10-07 title-screen audit: 1x title_unrelated (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Single-row correlative biomarker entry only (metformin PBMC methylation-clock acceleration note; historical curator grade E1) downgraded to E0_hypothesis_or_slogan because its sole citation failed the 2026-10-07 audit as title_unrelated; methylation-clock shifts are correlative markers and are never treated as functional proof of rejuvenation.",
+      "evidence_depth": "E0_hypothesis_or_slogan",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "epigenetic_alterations"
+      ],
+      "link_id": "geroscience-compound-atlas:epigenetic-alterations-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "2 active curated rows in data/curated/curated_evidence.csv; historical curator grades: 1x E3, 1x E2; 2026-10-07 title-screen audit: 1x title_unrelated, 1x not_found (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Thin 2-row coverage (spermidine eIF5A translation and rapamycin chaperone/UPR rows, historical curator grades E2-E3) downgraded to E0_hypothesis_or_slogan because 0/2 citations passed the 2026-10-07 identifier audit (1 PMID not_found, 1 title_unrelated to proteostasis); requires human citation replacement and paper read.",
+      "evidence_depth": "E0_hypothesis_or_slogan",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "loss_of_proteostasis"
+      ],
+      "link_id": "geroscience-compound-atlas:loss-of-proteostasis-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "9 active curated rows in data/curated/curated_evidence.csv; historical curator grades: 4x E3, 4x E2, 1x E1; 2026-10-07 title-screen audit: 4x on_topic, 1x needs_reading, 2x title_unrelated, 1x not_found, 1x chembl_not_found (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Mitophagy, complex I, and bioenergetic literature (urolithin A, metformin, resveratrol, nicotinamide riboside, NMN, 17alpha-estradiol, berberine, quercetin), with 4/9 active rows resolving on_topic at title level (3 curator-E3 in vivo, 1 curator-E2 human biomarker pilot) and 5/9 failing or needing reading, plus 2026-10-09 primary-source SS-31, MOTS-c, and SLU-PP-915 feasibility/comparator audits (no validated oral delivery or human longevity benefit claimed).",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "mitochondrial_dysfunction"
+      ],
+      "link_id": "geroscience-compound-atlas:mitochondrial-dysfunction-literature",
+      "source_ref": "REPORT.md"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "3 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 4); historical curator grades: 3x E3; 2026-10-07 title-screen audit: 1x on_topic, 2x title_unrelated (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Aged stem-cell pool preservation literature (nicotinamide riboside, rapamycin, navitoclax; 1 earlier NMN neural stem-cell row was quarantined on 2026-10-03). Only 1/3 active rows (nicotinamide riboside PMID:27127236, curator_grade=E3) resolved on_topic at title level; 2/3 are title_unrelated.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "geroscience-compound-atlas:stem-cell-exhaustion-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "2 active curated rows in data/curated/curated_evidence.csv; historical curator grades: 1x E1, 1x E0; 2026-10-07 title-screen audit: 1x needs_reading, 1x no_identifier (all active displayed atlas grades withheld at E0 pending human full-text source-to-claim review). Low-evidence, slogan-dominated 2-row coverage (Epitalon only; historical curator grades E0-E1) downgraded to E0_hypothesis_or_slogan because 0/2 rows passed as on_topic in the 2026-10-07 audit (1 needs_reading mouse study whose title does not show the recorded human fibroblast telomerase claim; 1 no_identifier gray-market vendor claim). Lacks replicated mammalian lifespan proof.",
+      "evidence_depth": "E0_hypothesis_or_slogan",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "telomere_attrition"
+      ],
+      "link_id": "geroscience-compound-atlas:telomere-attrition-literature",
+      "source_ref": "src/atlas/data/citation_audit.json"
+    }
+  ],
+  "longevity_note": "Curated evidence bookkeeping across 57 active rows in data/curated/curated_evidence.csv (after quarantining 5 invalid rows from the original 62-row pre-repair CSV on 2026-10-03): 55 rows map onto 11 of the 12 scenario.json hallmarks (0 rows for genomic_instability) and 2 rows map onto the atlas-specific ecm_fibrosis slug outside the 12-hallmark scenario vocabulary. Under the 2026-10-07 identifier audit (18 title-screened on_topic/on_topic_label_differs, 37 title_unrelated/not_found/chembl_not_found/needs_reading, 2 no_identifier vendor claims), all 57 displayed grades are withheld at E0 pending human full-text paper review. Accordingly, 7 hallmarks with at least one title-screened on_topic curator-E3/E4 row are capped at E3_in_vivo_model (never E4_human_or_lifespan while E4 is withheld and no human clinical longevity outcome exists), and 4 hallmarks with 0 title-screened on_topic rows (altered_intercellular_communication, epigenetic_alterations, loss_of_proteostasis, telomere_attrition) are honestly downgraded to E0_hypothesis_or_slogan.",
+  "repo": "geroscience-compound-atlas",
+  "scenario_id": "settlement-004",
+  "scenario_sha256": "a6294aebab8d506ac3039c3cfb3256060952581cf8ce54d9908264246b12846b",
+  "schema": "operations-contribution/2",
+  "tasks": [
+    {
+      "hours_per_week": "2.5",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "cellular_senescence",
+        "chronic_inflammation",
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy",
+        "dysbiosis",
+        "epigenetic_alterations",
+        "loss_of_proteostasis",
+        "mitochondrial_dysfunction",
+        "stem_cell_exhaustion",
+        "telomere_attrition"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "src/atlas/data/citation_audit.json",
+      "status": "declared_assumption",
+      "task_id": "geroscience-compound-atlas:evidence-edge-citation-audit-verification",
+      "title": "Automated evidence-edge and citation-audit provenance verification",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "REPORT.md",
+      "status": "declared_assumption",
+      "task_id": "geroscience-compound-atlas:frozen-mtor-benchmark-regression-audit",
+      "title": "Frozen ChEMBL mTOR fingerprint benchmark regression and applicability audit",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "cellular_senescence",
+        "chronic_inflammation",
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy",
+        "dysbiosis",
+        "epigenetic_alterations",
+        "loss_of_proteostasis",
+        "mitochondrial_dysfunction",
+        "stem_cell_exhaustion",
+        "telomere_attrition"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "REPORT.md",
+      "status": "declared_assumption",
+      "task_id": "geroscience-compound-atlas:human-evidence-grade-claim-adjudication",
+      "title": "Human E0-E4 evidence-grade, citation replacement, and claim-boundary adjudication",
+      "zone_id": "medical-research"
+    }
+  ],
+  "zone_id": "medical-research"
+}

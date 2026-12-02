@@ -145,9 +145,9 @@ occupational context).
 
 `settlement_004_contract.py` is the single-file, pure-stdlib, vendorable
 contract module (`944` lines, `47100` bytes, SHA-256
-`79caca0e4e5c874382bf08ba822a8ce6b73cd934e2cd99ef1244705afa416a47`) intended to
-remain byte-identical across all 20 repositories; the Phase 3 allocator will
-live in a separate sibling `settlement_004_allocator.py`.
+`79caca0e4e5c874382bf08ba822a8ce6b73cd934e2cd99ef1244705afa416a47`) kept
+byte-identical across all 20 repositories; the Phase 3 hub allocation engine
+lives in the separate pure-stdlib sibling module `settlement_004_allocator.py`.
 
 ### Canonical Hub Artifacts
 
@@ -186,6 +186,82 @@ live in a separate sibling `settlement_004_allocator.py`.
 
 ---
 
+## Part 3 — 20-Repo Hub Allocation Engine, Counterfactual `CAP-INC` & Evidence-Depth Matrix (`settlement_004_allocator.py`)
+
+`settlement_004_allocator.py` (pure Python standard library, deterministic
+`Decimal` arithmetic) imports contract helpers from `settlement_004_contract.py`
+without altering it, validates all **20** `operations-contribution/2` files in
+`examples/settlement-004/contributions/` plus the `settlement-002` baseline
+ledger, allocates all **341** expanded `(task, site)` units across **9 sites**
+(including unlocked `comparative_transit_ledger` `deep-space-ship`), computes
+the 12-hallmark `evidence_depth` matrix, re-runs the exact allocator in memory
+for 3 counterfactual `CAP-INC` scenarios, and emits **7** deterministic UTF-8
+LF artifacts under `examples/settlement-004/allocation/`:
+
+| File | Schema / Format | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| [`examples/settlement-004/allocation/allocation.json`](../examples/settlement-004/allocation/allocation.json) | `settlement-operations-allocation/2` | `475173` | `2ac77b6595e4fc3edaa0bf9a10736ccd14cf9977479bf31e48377c2fe329f90f` |
+| [`examples/settlement-004/allocation/allocation.md`](../examples/settlement-004/allocation/allocation.md) | Markdown summary report | `16356` | `e17fe4fc691127dc51a6b0f32a1f698d7c0e10d88adcd2eb72afb9befc87dd2d` |
+| [`examples/settlement-004/allocation/task-assignments.csv`](../examples/settlement-004/allocation/task-assignments.csv) | 341 `(site_id, task_id)` rows | `88578` | `43599731aef179761a8af668b6924bee0e7ea557a8e42153152b929889f9e22e` |
+| [`examples/settlement-004/allocation/site-summary.csv`](../examples/settlement-004/allocation/site-summary.csv) | 9 sites in canonical order | `1432` | `14bfa63719dc28f845a0505269a60aeffb91675e274f39c168cc789db6f5aac2` |
+| [`examples/settlement-004/allocation/humanoid-gaps.csv`](../examples/settlement-004/allocation/humanoid-gaps.csv) | 6 ranked `<= S2` skill gaps | `3226` | `defe90eb3ca043705a3e7e70615d07c49797d7683213d4c200d59b37da5a3624` |
+| [`examples/settlement-004/allocation/longevity-coverage.csv`](../examples/settlement-004/allocation/longevity-coverage.csv) | 12 hallmarks + `evidence_depth` | `13876` | `50fe6c5a7379c5803c39717cc62bdc82ba320baa7fa91c711a2320b43b892a86` |
+| [`examples/settlement-004/allocation/counterfactual-cap-inc.csv`](../examples/settlement-004/allocation/counterfactual-cap-inc.csv) | 3 scenarios × (9 sites + total) | `6279` | `dda2488f7ee05d3e9878482934e469fc5c8245400f486cda65e166008ebf0776` |
+
+### Key Synthetic Phase 3 Findings (Agent-Run; Owner Review Pending)
+
+- **Baseline 9-site portfolio (`baseline_r0`):** `341` expanded units (`88` task
+  definitions, `32` capabilities, `35` longevity links) totaling
+  **`911.079854` h/wk** (`401.392354` automated, `509.6875` crew, `0`
+  unallocated; overall automation fraction **`0.440568`**). Unlocked
+  `deep-space-ship` (`comparative_transit_ledger`) receives `36` units
+  (`68.02` h/wk demand: `36.52` automated, `31.5` crew, automation fraction
+  `0.536901`, `7.5` h/wk humanoid, `no_baseline` in `settlement-002` crosscheck).
+- **`settlement-002` baseline crosscheck:** `earth-subsurface` (`26.25` vs
+  `24.581718` h/wk) and `orbital-station` (`15.5` vs `13.219472` h/wk) remain
+  `exceeds_settlement_002_surplus`; the other 5 `settlement-002` sites stay
+  `within_settlement_002_surplus`; `earth-surface-rural-florida` and
+  `deep-space-ship` carry `no_baseline`.
+- **Humanoid skill gaps (`<= S2_human_in_loop`):** unique ceiling
+  **`345.1875` h/wk** vs non-disjoint ranked sum **`392.1875` h/wk** across 6
+  skills (`instrument_operation` `156.1875`, `liquid_handling` `89`,
+  `planting_harvesting` `61`, `data_review_evidence` `35`,
+  `irrigation_maintenance` `30`, `sterile_technique` `21`).
+- **Counterfactual `CAP-INC` simulation (`counterfactual_simulation_only=true`,
+  `readiness=R0`, `physical_operation_authorized=false`,
+  `sterile_fluid_path=false`, `BG-001..015 UNRESOLVED`):**
+  - `baseline_r0`: `401.392354` h/wk automated (`0.440568`), `509.6875` crew,
+    `117.5 / 300.38001` humanoid h/wk, unique longevity automation `0.408533`.
+  - `post_cap_inc_same_fleet` (adds 5 hardware gap skills excl.
+    `satellite-platform` + `CAP-INC-04` `S0` triage split for
+    `organoid-phenotyping:mask-qc-provenance-audit-*`, unchanged hour pools):
+    `635.272364` h/wk automated (`0.697274`, `+233.88001` crew h/wk freed),
+    `283.88001 / 300.38001` humanoid h/wk — saturates all 6 crewed habitat
+    sites to 100%, unique longevity automation `0.638338`.
+  - `post_cap_inc_with_fleet_relief` (+1 Pocket Pal unit: `+42` h/wk on
+    gravity/terrestrial sites, `+21` h/wk on `orbital-station` and
+    `deep-space-ship`, `0` on `satellite-platform`): `736.267354` h/wk
+    automated (`0.808126`, `+334.875` crew h/wk freed), `420.875 / 594.38001`
+    humanoid h/wk, unique longevity automation `0.728044` (clears `<= S2`
+    saturation on 5 of 6 sites; only `orbital-station` stays saturated with
+    `10.3125` h/wk residual `<= S2` crew overflow above the `164.5` h/wk
+    irreducible `S3_crew_judgement_only` floor).
+- **12-Hallmark Longevity Coverage & Evidence-Depth Matrix:**
+  - `12/12` covered and **`12/12` research-covered** (`uncovered_hallmarks: []`,
+    `research_uncovered_hallmarks: []`), up from `11/12` / `7/12` in
+    `settlement-003`.
+  - **`0/12` `E4_human_or_lifespan` claims** (`e4_claimed_hallmarks: []` —
+    honest zero-E4 restraint).
+  - **`7/12` flagged `thin_evidence_flag=true`:** `telomere_attrition` (`E0`,
+    1 link), `epigenetic_alterations` (`E1`, 2 links), `loss_of_proteostasis`
+    (`E0`, 1 link), `disabled_macroautophagy` (`E3`, 1 link),
+    `deregulated_nutrient_sensing` (`E3`, 2 links), `chronic_inflammation`
+    (`E3`, 2 links), and `dysbiosis` (`E3`, 1 link).
+  - Unique longevity-linked task hours: `453.4275` h/wk (`185.24` automated,
+    `268.1875` crew, `149.6875` `<= S2` crew at baseline).
+
+---
+
 ## CLI Verification Commands
 
 ```sh
@@ -204,4 +280,14 @@ python3 -B settlement_004_contract.py validate-contribution \
   examples/settlement-004/contributions/habitat-resource-sandbox.json \
   --scenario examples/settlement-004/scenario.json \
   --repo-root .
+
+# Run Phase 3 20-repo hub allocation, counterfactual CAP-INC simulation, and emit all 7 outputs
+python3 -B settlement_004_allocator.py allocate \
+  --scenario examples/settlement-004/scenario.json \
+  --contributions examples/settlement-004/contributions \
+  --base-balance examples/settlement-002/balance/multisite-balance.json \
+  --out-dir examples/settlement-004/allocation
+
+# Validate all 20 contributions, re-allocate into a temp dir, and verify byte-exact outputs
+python3 -B settlement_004_allocator.py check
 ```

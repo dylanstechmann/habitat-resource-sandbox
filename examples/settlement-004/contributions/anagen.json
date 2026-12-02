@@ -1,0 +1,106 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Provides the canonical settlement-operations-scenario/2 9-site contract (examples/settlement-004/scenario.json), vendored validator (scripts/settlement_004_contract.py), and crew performer capacities required for S3_crew_judgement_only clinical-registry and reconstitution-frontier curation review across the 7 crewed research sites."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Provides the medical-research zone S0_software_only evidence-desk software-agent capacity for automated schema and provenance checks and the shared read-only literature desk context cited in the 2026-11-12 static atlas regeneration review stamps (link-only; no clinical claims imported)."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations and longevity contribution for anagen (settlement-004, zone medical-research). Research map of hair-follicle and tooth mini-organ regeneration only: NOT medical or dental advice and not a supplement or treatment stack, with no fabricated trial phases, enrollments, durability, or regulatory approvals, and decoupled from geroscience-compound-atlas hypothesis cards. All weekly task hours are synthetic and illustrative, capabilities remains empty ([]), and longevity links remain strictly literature_evidence_only with structured evidence_depth grades (E3_in_vivo_model and E2_target_engagement). BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false. No flight, clinical, dental, wet-lab protocol, therapeutic, habitation, life-support, agronomic, fabrication, or construction readiness is claimed.",
+  "gates": [
+    "AI-assisted personal hobby and learning project (agent-run settlement-004 emission; owner review pending); all weekly task hours are synthetic illustrative assumptions for operations bookkeeping only.",
+    "Research map of hair-follicle and tooth mini-organ regeneration only: NOT medical or dental advice and not a clinical protocol, clinic directory, or treatment stack; no trial phase, enrollment, durability, or regulatory approval is fabricated or upgraded.",
+    "Static GitHub Pages reader (docs/index.html, docs/atlas.js, docs/data/*) and core 'as of August 2026' atlas framing remain untouched; updated structured trial records carry individual review dates, primary source links, and ClinicalTrials.gov registry checks (docs/registry-check-2026-10-08.md).",
+    "Decoupled from geroscience-compound-atlas hypothesis cards per repository guardrails.",
+    "anagen contributes capabilities=[] and relies on external software_agent or crew capacity (S0_software_only) and human crew authority (S3_crew_judgement_only) across the 7 crewed research sites; uncrewed satellite-platform and terrestrial farm field site earth-surface-rural-florida are excluded.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true); sustainability remains not_assessed across all 9 settlement-004 sites; deep-space-ship enters comparative_transit_ledger bookkeeping only with physical_flight_ready=false and habitability_assessed=false.",
+    "All longevity_links remain strictly literature_evidence_only (E3_in_vivo_model and E2_target_engagement) with no clinical, dental, therapeutic, wet-lab protocol, habitation, life-support, or flight readiness claimed."
+  ],
+  "generated_by": "node scripts/emit-settlement-004.mjs --scenario examples/settlement-004/scenario.json --out examples/settlement-004/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "tissue_engineering",
+      "description": "Literature and structured trial-record map of epithelial-mesenchymal niche signaling and anti-androgen, Wnt, JAK-STAT, metabolic, and vasodilatory hair-follicle pathway trials cataloged in the static atlas (anchored by the schema-backed VDPHL01 sponsor-reported topline record alongside registry-checked clascoterone and pathway references, preserving primary vs. secondary endpoints and unverified status boundaries). Strictly an evidence map; not medical or dental advice and not a treatment stack.",
+      "evidence_depth": "E2_target_engagement",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "altered_intercellular_communication"
+      ],
+      "link_id": "anagen:follicular-niche-signaling-intercellular-communication",
+      "source_ref": "docs/data/vdphl01.json"
+    },
+    {
+      "approach": "cell_replacement",
+      "description": "Literature and clinical-registry map of hair-follicle and tooth mini-organ regeneration and epithelial-mesenchymal germ reconstitution (cataloging preclinical rodent cycling follicle and tooth germ studies alongside ClinicalTrials.gov registry-checked human rescue programs without inventing trial phases, enrollments, durability, or regulatory approvals). Strictly an evidence map; not medical or dental advice and not a treatment stack.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "anagen:mini-organ-regeneration-stem-cell-exhaustion",
+      "source_ref": "docs/registry-check-2026-10-08.md"
+    }
+  ],
+  "longevity_note": "Literature-evidence-only map under the López-Otín et al. (2023) hallmarks framework covering two hallmarks supported by anagen's static hair-follicle and tooth regeneration atlas: stem_cell_exhaustion (cell_replacement, E3_in_vivo_model) and altered_intercellular_communication (tissue_engineering, E2_target_engagement). All entries remain strictly descriptive research maps—not medical or dental advice, not a treatment stack, and decoupled from geroscience-compound-atlas hypothesis cards. Other aging hallmarks are intentionally omitted where anagen has no dedicated structured evidence files.",
+  "repo": "anagen",
+  "scenario_id": "settlement-004",
+  "scenario_sha256": "a6294aebab8d506ac3039c3cfb3256060952581cf8ce54d9908264246b12846b",
+  "schema": "operations-contribution/2",
+  "tasks": [
+    {
+      "hours_per_week": "1",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "docs/data/trial-record.schema.json",
+      "status": "evidence_only",
+      "task_id": "anagen:automated-trial-schema-and-atlas-provenance-check",
+      "title": "Automated trial-record schema, review-age, and static atlas provenance check",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "1",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "docs/registry-check-2026-10-08.md",
+      "status": "evidence_only",
+      "task_id": "anagen:human-registry-and-reconstitution-curation-review",
+      "title": "Human clinical-trial registry and mini-organ reconstitution-frontier curation review",
+      "zone_id": "medical-research"
+    }
+  ],
+  "zone_id": "medical-research"
+}
