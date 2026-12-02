@@ -651,6 +651,35 @@ python3 -B settlement_004_allocator.py check
 
   See [the settlement-004 notes](docs/settlement-004.md).
 
+- **`settlement-005` 14-repo active portfolio contract & Phase 3 hub allocator
+  (`settlement_005_contract.py`, `settlement_005_allocator.py`):** pins the 14
+  active repositories across 10 zones and 9 sites (recording 6 pruned
+  `settlement-004` repos read-only in `scenario.retired_repos` with 0 dangling
+  live dependencies, strict non-overclaiming `evidence_depth`, and required
+  `owner_review_status` on every longevity link) and runs the deterministic
+  Phase 3 allocator (`examples/settlement-005/allocation/`, 9 UTF-8 LF
+  artifacts: 4-scenario simulation-only counterfactual `CAP-INC` replay showing
+  targeted 3-site Pocket Pal relief clears 100% of `<= S2` overflow at
+  `+105` h/wk vs `+294` h/wk full relief, per-task counterfactual CSV/JSON,
+  cross-class displacement + read-only least-displacement sensitivity, dual
+  frozen + 14-repo adjusted `settlement-002` crosscheck, energy/thermal overlay
+  with 14-repo `deep-space-ship` Ledger 1/2/4 sensitivity delta, and 12-hallmark
+  audit with `0/12` `E0`-only, `0/12` single-repo, and `0/12` `E4` claims;
+  `BG-001..015` remain UNRESOLVED). Run and byte-verify with:
+
+```sh
+python3 -B settlement_005_contract.py check
+python3 -B settlement_005_allocator.py allocate \
+  --scenario examples/settlement-005/scenario.json \
+  --contributions examples/settlement-005/contributions \
+  --base-balance examples/settlement-002/balance/multisite-balance.json \
+  --deep-space-ledgers examples/settlement-004/deep-space-ship-ledgers-v2.json \
+  --out-dir examples/settlement-005/allocation
+python3 -B settlement_005_allocator.py check
+```
+
+  See [the settlement-005 notes](docs/settlement-005.md).
+
 ## Browser 3D Walkthrough
 
 `godot/` contains a pure-text Godot `4.7.2-stable` (`gl_compatibility`,
