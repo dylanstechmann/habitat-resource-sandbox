@@ -36,15 +36,16 @@
     "stoichiometric_bounds": {
       "crew_co2_generation_kg_per_day": "23.04",
       "crew_o2_demand_kg_per_day": "20.16",
-      "h2_limited_sabatier_without_pyrolysis_o2_kg_per_day": "8.376059",
-      "h2_limited_sabatier_without_pyrolysis_pct": "41.547913",
       "max_o2_recoverable_from_co2_kg_per_day": "16.752118",
       "min_non_co2_o2_required_at_85pct_kg_per_day": "0.383882",
       "molar_mass_co2_g_per_mol": "44.0095",
       "molar_mass_o2_g_per_mol": "31.9988",
+      "oga_sabatier_water_makeup_co2_utilization_pct": "60.171495",
+      "oga_sabatier_water_makeup_limit_o2_kg_per_day": "10.08",
+      "oga_sabatier_water_makeup_limit_pct": "50",
       "pure_chemical_co2_stoichiometric_ceiling_fraction": "0.830958",
       "pure_chemical_co2_stoichiometric_ceiling_pct": "83.095825",
-      "stoichiometric_note": "Exhaled CO2 (23.04 kg/d) contains at most 16.752118 kg/d of oxygen atoms (83.095825% of 20.16 kg/d crew O2 demand; Sabatier without methane pyrolysis is further H2-limited to 41.547913% unless supplemental H2 is supplied). Reaching 85% O2 closure (17.136 kg/d) therefore physically requires at least 0.383882 kg/d of non-CO2 O2 from photosynthetic crop gas exchange or metabolic-water electrolysis."
+      "stoichiometric_note": "Exhaled CO2 (23.04 kg/d) contains at most 16.752118 kg/d of oxygen atoms (83.095825% of 20.16 kg/d crew O2 demand; molar RQ = 0.830958). Standard ISS-style OGA (2 H2O -> 2 H2 + O2) + Sabatier (CO2 + 4 H2 -> CH4 + 2 H2O) with makeup water electrolysis (net 2 H2O + CO2 -> 2 O2 + CH4) recovers min(50%, RQ) = 50% of crew metabolic O2 (10.08 kg/d, utilizing 60.171495% of exhaled CO2; with tanked O2 and zero H2/H2O makeup, OGA returns only 2 mol H2 per 4 mol H2 needed by Sabatier so steady-state closure collapses to 0%). Exceeding 50% up to the pure chemical CO2-reduction ceiling (83.095825%) requires methane pyrolysis, Bosch, or carbon-formation H2 recovery. Reaching 85% O2 closure (17.136 kg/d) physically requires at least 0.383882 kg/d of non-CO2 O2 from photosynthetic crop gas exchange or metabolic-water electrolysis."
     },
     "sweep": [
       {

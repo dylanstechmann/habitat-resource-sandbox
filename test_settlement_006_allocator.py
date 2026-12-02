@@ -34,20 +34,24 @@ PINNED_IMMUTABLE_FILES: dict[str, tuple[int, str]] = {
         "ede4fbba0218b1fc2a05c4cf329e0730f952c81094161a45395d13ed16e92ff8",
     ),
     "deep_space_closure_study.py": (
-        51107,
-        "f8ba20398b085c3066da285c399ed6d5f9ab3b3f9e076a9621f0ec939e2e07af",
+        52560,
+        "37f24dbd226a22345cbc4ca7f5a92f3d91764deebaa1993ff33c0ffbf118f2d9",
     ),
     "shared_bus_closure_study.py": (
-        46949,
-        "ef3891cae9c0948b9a6d4d3a2e11283ce03fd5d51fcbbd5e9464b3c466835150",
+        47672,
+        "d1ab9029c322812c833093657cff5a8163d6ed95e481bace7ef96ae3ba4bfdc9",
     ),
     "examples/settlement-006/deep-space-radiator-o2-closure.json": (
-        109654,
-        "bfd65fa627f9440fd93b25c0c1b16a320d761a887ff66b205de53f9768a3e05a",
+        110129,
+        "b1bf34a7712a2a0507f8b34c53a48408ff60173cffa70f97eca0225ade607fa6",
     ),
     "examples/settlement-006/habitat-bus-closure-study.json": (
-        34864,
-        "b1039c2b9e65f28e9544276b361db0068c20bb4bb0194b033d1381d20702b29b",
+        35029,
+        "56b808f8bb82fdecefa9cb1d95e271379a0da8b214777a9e7b1ae2253742a9a6",
+    ),
+    "examples/settlement-006/habitat-bus-closure-womb-input.json": (
+        21522,
+        "65369136972a829e452bd9c7ebedd6944e25ca7f573c1a20d3eff4e41eb4cd55",
     ),
     "godot_export.py": (
         33323,
@@ -64,7 +68,7 @@ PINNED_CONTRIBS: dict[str, str] = {
     "anagen.json": "b3af16fb45b115caabb7061959d90cb0a4ab52ae69c2ada78462843fab5dcbb7",
     "artificial-womb-models.json": "882ae7e61b6d5ae0b8baf891c2e6d7207d1ac2fff82ea39bb59a94306d0a8359",
     "base-editing-evidence.json": "7ca9ef47c53734ac372199587d772c124f18bec9d91cefdd913b7796142f26a5",
-    "bioprinting-workbench.json": "6737f0a44e7e375534f5c85a892d8fb0569da5bb891c60e8f0c6e6d91cb2b4a9",
+    "bioprinting-workbench.json": "21646091b21da90bd5cfd967de0f3eda677fc0d25ccf429b0c4538911bcacf13",
     "follow-me-drone-agent.json": "02e3ed4a9493ce56256d91d14f4cded2ccb19ee616502d092e7c7acf13614595",
     "geroscience-compound-atlas.json": "f71622ac5a5efe48501ffdfdb92c71f312e189899b93ce4289101640ba2c5a8d",
     "habitat-resource-sandbox.json": "2d91f99ccf849bff33dcba8351d80ba6c111737079e3ae41f70778f05ef843d7",
@@ -308,9 +312,27 @@ class Settlement006AllocatorTests(unittest.TestCase):
             "83.095825",
         )
         self.assertEqual(
+            ct["deep_space_radiator_o2_closure"]["o2_closure_summary"]["stoichiometric_bounds"][
+                "oga_sabatier_water_makeup_limit_pct"
+            ],
+            "50",
+        )
+        self.assertEqual(
+            ct["deep_space_radiator_o2_closure"]["o2_closure_summary"]["stoichiometric_bounds"][
+                "oga_sabatier_water_makeup_limit_o2_kg_per_day"
+            ],
+            "10.08",
+        )
+        self.assertEqual(
             ct["habitat_bus_closure_study"]["summary_findings"]["enclosed_habitat_count"],
             6,
         )
+
+        # allocation-report.md clearly labels coupled vs uncoupled LED deficit closure
+        report_md = (ALLOCATION_DIR / "allocation-report.md").read_text(encoding="utf-8")
+        self.assertIn("| Coupled LED 4.0 Closed (%) |", report_md)
+        self.assertIn("`7.52–8.77%`", report_md)
+        self.assertIn("`6.03–8.87%` uncoupled", report_md)
 
         # closure-trade-summary.csv carries both studies & standing boundaries
         rows = list(

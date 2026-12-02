@@ -704,7 +704,7 @@
       "19.362638"
     ],
     "enclosed_habitat_count": 6,
-    "key_takeaway": "Across all 6 enclosed habitats, 360 kWh/d CEA dehumidification at 1.0x accounts for 36.87004-37.965957% of total 14-repo demand, whereas 183.6 kWh/d CEA LEDs account for 14.756573-19.362638%. Upgrading LEDs alone from 2.4 to 3.5-4.0 umol/J closes only 6.032342-8.867517% of the electrical deficit, proving site-matched generation closure is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks.",
+    "key_takeaway": "Across the three 1.0x subsurface habitats, 360 kWh/d CEA dehumidification accounts for 36.87004-37.965957% of total 14-repo demand (28.934458-37.965957% across all 6 scaled enclosed habitats at 0.25x-1.0x), while CEA LEDs (183.6 kWh/d at 1.0x) account for 18.803721-19.362638% at 1.0x (14.756573-19.362638% across all 6 scaled enclosed habitats). Upgrading LEDs alone from 2.4 to 3.5-4.0 umol/J closes only 6.032342-8.867517% of the uncoupled electrical deficit, proving site-matched generation closure is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks.",
     "led_only_3p5_umol_j_deficit_closed_pct_range": [
       "6.032342",
       "6.967335"

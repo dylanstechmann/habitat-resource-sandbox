@@ -102,6 +102,16 @@ class DeepSpaceClosureStudyTests(unittest.TestCase):
         stoich = o2["stoichiometric_bounds"]
         self.assertEqual(stoich["max_o2_recoverable_from_co2_kg_per_day"], "16.752118")
         self.assertEqual(stoich["pure_chemical_co2_stoichiometric_ceiling_pct"], "83.095825")
+        self.assertEqual(stoich["oga_sabatier_water_makeup_limit_o2_kg_per_day"], "10.08")
+        self.assertEqual(stoich["oga_sabatier_water_makeup_limit_pct"], "50")
+        self.assertEqual(stoich["oga_sabatier_water_makeup_co2_utilization_pct"], "60.171495")
+        self.assertNotIn("h2_limited_sabatier_without_pyrolysis_o2_kg_per_day", stoich)
+        self.assertNotIn("h2_limited_sabatier_without_pyrolysis_pct", stoich)
+        self.assertNotIn("41.547913", stoich["stoichiometric_note"])
+        self.assertIn("min(50%, RQ) = 50%", stoich["stoichiometric_note"])
+        self.assertIn("10.08 kg/d", stoich["stoichiometric_note"])
+        self.assertIn("60.171495%", stoich["stoichiometric_note"])
+        self.assertIn("methane pyrolysis", stoich["stoichiometric_note"])
         self.assertEqual(stoich["min_non_co2_o2_required_at_85pct_kg_per_day"], "0.383882")
 
         be = o2["water_matched_breakeven"]

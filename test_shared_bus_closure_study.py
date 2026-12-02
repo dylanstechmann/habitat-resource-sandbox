@@ -85,7 +85,7 @@ class SharedBusClosureStudyTests(unittest.TestCase):
                 Decimal("0.000002"),
             )
 
-        # CEA 1.0x dehumidification (~37-38%) and 6-habitat LEDs (14.8-19.4%)
+        # CEA 1.0x dehumidification (36.87-37.97% at 1.0x; 28.93-37.97% across 6) & LEDs (18.80-19.36% at 1.0x; 14.76-19.36% across 6)
         sf = self.study["summary_findings"]
         dehum_min, dehum_max = [Decimal(x) for x in sf["cea_1x_dehumidification_share_of_demand_pct_range"]]
         self.assertGreater(dehum_min, Decimal("36.5"))
@@ -93,6 +93,20 @@ class SharedBusClosureStudyTests(unittest.TestCase):
         led_min, led_max = [Decimal(x) for x in sf["cea_leds_share_of_demand_pct_range_across_6_habitats"]]
         self.assertAlmostEqual(float(led_min), 14.756573, places=4)
         self.assertAlmostEqual(float(led_max), 19.362638, places=4)
+        kt = sf["key_takeaway"]
+        self.assertIn("three 1.0x subsurface habitats", kt)
+        self.assertIn("36.87004-37.965957%", kt)
+        self.assertIn("28.934458-37.965957%", kt)
+        self.assertIn("18.803721-19.362638%", kt)
+        self.assertIn("14.756573-19.362638%", kt)
+        self.assertIn("uncoupled electrical deficit", kt)
+
+        # Womb input remains byte-exact pinned for artificial-womb-models
+        self.assertEqual(len(self.raw_womb), 21522)
+        self.assertEqual(
+            sbc.sha256_bytes(self.raw_womb),
+            "65369136972a829e452bd9c7ebedd6944e25ca7f573c1a20d3eff4e41eb4cd55",
+        )
 
         # LED-only at 3.5-4.0 umol/J closes only 6-9%
         c35_min, _ = [Decimal(x) for x in sf["led_only_3p5_umol_j_deficit_closed_pct_range"]]

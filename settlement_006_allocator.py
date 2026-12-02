@@ -3574,7 +3574,9 @@ def render_allocation_markdown(report: dict[str, Any]) -> bytes:
         "",
         f"> {bus_cl['summary_findings']['key_takeaway']}",
         "",
-        "| Site | Archetype | Adj Demand (kWh/d) | Coupled Deficit (+8%, kWh/d) | Coupled Inc kWe | Post-4.0 LED Inc kWe | LED 4.0 Closed (%) | CEA Dehum Share (%) | Dark-Period Li-Ion (kg) | Primary Architecture |",
+        "The table below reports `+8%` thermally coupled deficit closure for the `4.0 µmol/J` LED case (`7.52–8.77%` across the 6 enclosed habitats, vs `6.03–8.87%` uncoupled deficit closure across `3.5–4.0 µmol/J`).",
+        "",
+        "| Site | Archetype | Adj Demand (kWh/d) | Coupled Deficit (+8%, kWh/d) | Coupled Inc kWe | Post-4.0 LED Inc kWe | Coupled LED 4.0 Closed (%) | CEA Dehum Share (%) | Dark-Period Li-Ion (kg) | Primary Architecture |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ])
     for s in bus_cl["sites"]:
@@ -3594,7 +3596,7 @@ def render_allocation_markdown(report: dict[str, Any]) -> bytes:
         "### 2. Deep-Space Radiator & O2 Closure Trade (`deep-space-radiator-o2-closure/1`, `physical_flight_ready=false`)",
         "",
         f"- **Passive 290 K radiator expansion dominates vapor-compression heat pumps across all 3 sink temperatures (`passive_290k_dominates_all_cases={str(hp_sum['passive_290k_dominates_all_cases']).lower()}`):** adds `{pr_sum['augmented_delta_dry_mass_min_kg']}` to `{pr_sum['augmented_delta_dry_mass_max_kg']}` kg (`{pr_sum['augmented_delta_dry_mass_min_pct_of_m_dry']}`–`{pr_sum['augmented_delta_dry_mass_max_pct_of_m_dry']}%` of `m_dry`) with `0` kW compressor power.",
-        f"- **O2 closure stoichiometry & water-matched breakeven:** pure chemical CO2 stoichiometric ceiling is **`{o2_sum['stoichiometric_bounds']['pure_chemical_co2_stoichiometric_ceiling_pct']}%`** (`{o2_sum['stoichiometric_bounds']['max_o2_recoverable_from_co2_kg_per_day']}` kg/d O2 from `23.04` kg/d CO2); water-matched breakeven is **`{o2_sum['water_matched_breakeven']['breakeven_o2_recovery_pct']}%` O2** (`{o2_sum['water_matched_breakeven']['target_water_75pct_reserve_days']}` d endurance, `+{o2_sum['water_matched_breakeven']['endurance_gain_over_50pct_o2_days']}` d over 50% O2); tank-only alternative adds `{o2_sum['tank_only_alternative_at_50pct_o2']['total_extra_dry_mass_kg']}` kg dry mass (`{o2_sum['tank_only_alternative_at_50pct_o2']['hydrolox_450s_3p2kms_delta_wet_mass_kg']}` kg wet mass at 450 s / 3.2 km/s).",
+        f"- **O2 closure stoichiometry & water-matched breakeven:** pure chemical CO2 stoichiometric ceiling is **`{o2_sum['stoichiometric_bounds']['pure_chemical_co2_stoichiometric_ceiling_pct']}%`** (`{o2_sum['stoichiometric_bounds']['max_o2_recoverable_from_co2_kg_per_day']}` kg/d O2 from `23.04` kg/d CO2; standard ISS-style OGA+Sabatier with makeup water electrolysis recovers **`{o2_sum['stoichiometric_bounds']['oga_sabatier_water_makeup_limit_pct']}%`** = `{o2_sum['stoichiometric_bounds']['oga_sabatier_water_makeup_limit_o2_kg_per_day']}` kg/d, utilizing `{o2_sum['stoichiometric_bounds']['oga_sabatier_water_makeup_co2_utilization_pct']}%` of exhaled CO2, with methane pyrolysis / Bosch / carbon formation required beyond `50%`); water-matched breakeven is **`{o2_sum['water_matched_breakeven']['breakeven_o2_recovery_pct']}%` O2** (`{o2_sum['water_matched_breakeven']['target_water_75pct_reserve_days']}` d endurance, `+{o2_sum['water_matched_breakeven']['endurance_gain_over_50pct_o2_days']}` d over 50% O2); tank-only alternative adds `{o2_sum['tank_only_alternative_at_50pct_o2']['total_extra_dry_mass_kg']}` kg dry mass (`{o2_sum['tank_only_alternative_at_50pct_o2']['hydrolox_450s_3p2kms_delta_wet_mass_kg']}` kg wet mass at 450 s / 3.2 km/s).",
         "",
         "| `T_sink` (K) | `Q_rej` 50 m² (kW) | Primary `A_req` (m²) | +L4 `A_req` (m²) | +L4 Margin 50 m² (kW) | +L4 Delta Mass @ 10 kg/m² (kg) |",
         "| ---: | ---: | ---: | ---: | ---: | ---: |",

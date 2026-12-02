@@ -33,21 +33,24 @@ anti-rubber-stamp `owner-s3-adjudication-worksheet/1` validation).
 | --- | --- | ---: | --- |
 | [`examples/settlement-006/scenario.json`](../examples/settlement-006/scenario.json) | `settlement-operations-scenario/4` | `16069` | `ede4fbba0218b1fc2a05c4cf329e0730f952c81094161a45395d13ed16e92ff8` |
 | [`examples/settlement-006/contributions/habitat-resource-sandbox.json`](../examples/settlement-006/contributions/habitat-resource-sandbox.json) | `operations-contribution/4` | `18810` | `2d91f99ccf849bff33dcba8351d80ba6c111737079e3ae41f70778f05ef843d7` |
-| [`examples/settlement-006/deep-space-radiator-o2-closure.json`](../examples/settlement-006/deep-space-radiator-o2-closure.json) | `deep-space-radiator-o2-closure/1` | `109654` | `bfd65fa627f9440fd93b25c0c1b16a320d761a887ff66b205de53f9768a3e05a` |
-| [`examples/settlement-006/habitat-bus-closure-study.json`](../examples/settlement-006/habitat-bus-closure-study.json) | `habitat-bus-closure-study/1` | `34864` | `b1039c2b9e65f28e9544276b361db0068c20bb4bb0194b033d1381d20702b29b` |
+| [`examples/settlement-006/deep-space-radiator-o2-closure.json`](../examples/settlement-006/deep-space-radiator-o2-closure.json) | `deep-space-radiator-o2-closure/1` | `110129` | `b1bf34a7712a2a0507f8b34c53a48408ff60173cffa70f97eca0225ade607fa6` |
+| [`examples/settlement-006/habitat-bus-closure-study.json`](../examples/settlement-006/habitat-bus-closure-study.json) | `habitat-bus-closure-study/1` | `35029` | `56b808f8bb82fdecefa9cb1d95e271379a0da8b214777a9e7b1ae2253742a9a6` |
 | [`examples/settlement-006/habitat-bus-closure-womb-input.json`](../examples/settlement-006/habitat-bus-closure-womb-input.json) | `synthetic-habitat-support-interface-input/1` | `21522` | `65369136972a829e452bd9c7ebedd6944e25ca7f573c1a20d3eff4e41eb4cd55` |
 
 ### Phase-1 Closure Study Highlights
 
 1. **6-Habitat Shared Electrical Bus Closure (`shared_bus_closure_study.py`):**
-   - Across the 6 enclosed habitats (`earth-subsurface`, `moon-subsurface`,
-     `mars-subsurface`, `earth-underwater`, `orbital-station`, `sky-island`),
-     `360 kWh/d` CEA dehumidification at `1.0x` represents `36.87–37.97%` of
-     adjusted 14-repo demand, whereas `183.6 kWh/d` CEA LEDs represent
-     `14.76–19.36%`.
+   - Across the three `1.0x` subsurface habitats (`earth-subsurface`,
+     `moon-subsurface`, `mars-subsurface`), `360 kWh/d` CEA dehumidification
+     represents `36.87004–37.965957%` of adjusted 14-repo demand
+     (`28.934458–37.965957%` across all 6 scaled enclosed habitats at
+     `0.25x–1.0x`), while CEA LEDs (`183.6 kWh/d` at `1.0x`) represent
+     `18.803721–19.362638%` at `1.0x` (`14.756573–19.362638%` across all 6
+     scaled enclosed habitats).
    - Upgrading LEDs alone from `2.4` to `3.5–4.0 µmol/J` closes only
-     `6.03–8.87%` of the electrical deficit, proving site-matched generation
-     closure is mandatory.
+     `6.03–8.87%` of the uncoupled electrical deficit (`7.52–8.77%` of the
+     `+8%` thermally coupled deficit at `4.0 µmol/J`), proving site-matched
+     generation closure is mandatory.
    - Including `+8%` thermal-rejection electrical coupling (`0.08 kWh/kWh`):
      - `earth-subsurface`: `910.514715 kWh/d` coupled deficit (`37.938113 kWe`
        inc; `34.633313 kWe` post-4.0 LED; `7,323 kg` 24h Li-ion)
@@ -72,13 +75,20 @@ anti-rubber-stamp `owner-s3-adjudication-worksheet/1` validation).
      lifting to `300 / 315 / 330 K` at `eta_Carnot = 0.45` adds `0.81 / 2.89 /
      4.97 kW` continuous compressor load and carries a net dry-mass penalty in
      every case (`passive_290k_dominates_all_cases=true`).
-   - **O₂ stoichiometry & water-matched breakeven:** pure chemical CO₂ recovery
-     is stoichiometrically capped at **`83.095825%`** (`16.752118 kg/d` O₂ from
-     `23.04 kg/d` CO₂; `85%` physically requires `>= 0.383882 kg/d` non-CO₂ O₂).
-     Water-matched breakeven occurs at **`53.878348%` O₂** (`258.116556 d`
-     co-limited endurance, `+20.021318 d` over `50%` O₂). The tank-only
-     alternative at `50%` O₂ adds `252.268603 kg` dry mass (`520.935343 kg` wet
-     mass at `450 s / 3.2 km/s`).
+   - **O₂ stoichiometry & water-matched breakeven:** standard ISS-style OGA
+     (`2 H₂O -> 2 H₂ + O₂`) + Sabatier (`CO₂ + 4 H₂ -> CH₄ + 2 H₂O`) with
+     makeup water electrolysis (`2 H₂O + CO₂ -> 2 O₂ + CH₄`) recovers
+     **`50%`** of crew metabolic O₂ (`min(50%, RQ) = 50% = 10.08 kg/d`,
+     utilizing `60.171495%` of exhaled CO₂; with tanked O₂ and zero H₂/H₂O
+     makeup, OGA returns only `2 mol H₂` per `4 mol H₂` needed by Sabatier so
+     steady-state closure collapses to `0%`). Pure chemical CO₂ recovery up to
+     its stoichiometric ceiling of **`83.095825%`** (`16.752118 kg/d` O₂ from
+     `23.04 kg/d` CO₂) requires methane pyrolysis, Bosch, or carbon-formation
+     H₂ recovery beyond `50%`, and `85%` physically requires `>= 0.383882 kg/d`
+     non-CO₂ O₂. Water-matched breakeven occurs at **`53.878348%` O₂**
+     (`258.116556 d` co-limited endurance, `+20.021318 d` over `50%` O₂). The
+     tank-only alternative at `50%` O₂ adds `252.268603 kg` dry mass
+     (`520.935343 kg` wet mass at `450 s / 3.2 km/s`).
 
 ---
 
@@ -94,7 +104,7 @@ UTF-8 LF artifacts under `examples/settlement-006/allocation/`:
 
 | File | Description | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| [`allocation.json`](../examples/settlement-006/allocation/allocation.json) | `settlement-operations-allocation/4` master report | `1591911` | `11127cd0a0a0f653bbcb14db79ed32e3640648114fc91735d5bfc87c67a21d4e` |
+| [`allocation.json`](../examples/settlement-006/allocation/allocation.json) | `settlement-operations-allocation/4` master report | `1592555` | `c0ba3a89a0501267e5c3a54ebf138d2a6adfd78c59292f9a857c6e4ace77c7c9` |
 | [`task-assignments.csv`](../examples/settlement-006/allocation/task-assignments.csv) | 283 baseline `(site_id, task_id)` rows | `76071` | `3d7a84c5bf3f34e7f85f8b9bcfa8073255366a6bdcdb1528b795efbdc8535936` |
 | [`site-summary.csv`](../examples/settlement-006/allocation/site-summary.csv) | 9 sites + dual `s002` crosscheck | `2203` | `1b05b34a101a60f4ce982014cd9f19d3675774213e8256dca9b7b25a39923a34` |
 | [`humanoid-skill-gaps.csv`](../examples/settlement-006/allocation/humanoid-skill-gaps.csv) | 4 active ranked `<= S2` skill gaps | `1972` | `9b7fb1d1f3ff490c8da1d4c50ba555e72c2c9fb7c65058e142b2d1213d8d1019` |
@@ -102,8 +112,8 @@ UTF-8 LF artifacts under `examples/settlement-006/allocation/`:
 | [`counterfactual-cap-inc.csv`](../examples/settlement-006/allocation/counterfactual-cap-inc.csv) | 4 scenarios × (9 sites + total) + legacy delta | `11704` | `bc39b6f51908caf6dbcbe7c8473b204e8fa582f126d1e1a22d8274f9923d794f` |
 | [`counterfactual-task-assignments.csv`](../examples/settlement-006/allocation/counterfactual-task-assignments.csv) | 1,132 per-task `(scenario, site, task)` rows | `357776` | `785d21db1e35f1c907917fc5304212c91fd5c5d36f149415870b38f57a2bd8fa` |
 | [`energy-thermal-overlay.csv`](../examples/settlement-006/allocation/energy-thermal-overlay.csv) | 9 sites + `PORTFOLIO_TOTAL` + closure columns | `5981` | `91258a6c29a733860122159c8f7932dad87f58c2677cd7331429af1a7cfe512c` |
-| [`closure-trade-summary.csv`](../examples/settlement-006/allocation/closure-trade-summary.csv) | 20-row unified bus + deep-space trade summary | `8409` | `0b562438bdac10ac58d888ea01ce88505e09c6579d34cb06c0c38150851853be` |
-| [`allocation-report.md`](../examples/settlement-006/allocation/allocation-report.md) | Markdown summary report | `18177` | `ec90789795fdb888d5f8a7f2aa62a75f9839bf195a88f2c79f38da49c986c516` |
+| [`closure-trade-summary.csv`](../examples/settlement-006/allocation/closure-trade-summary.csv) | 20-row unified bus + deep-space trade summary | `8409` | `35b575569169488e8d92e5d7fadd0c59c5988b72dbea6f9f9d8eb27b41210338` |
+| [`allocation-report.md`](../examples/settlement-006/allocation/allocation-report.md) | Markdown summary report | `18777` | `4444ad6db8f21fb89f8c77d553da0765031553cd706ac5a986102019b3f96d07` |
 
 ### Key Phase-3 Allocator v4 & Longevity Findings
 
@@ -150,8 +160,8 @@ UTF-8 LF artifacts under `examples/settlement-006/allocation/`:
 [`godot_overlay_export.py`](../godot_overlay_export.py) exports the optional
 read-only sidecar
 [`godot/data/settlement-006-overlay.json`](../godot/data/settlement-006-overlay.json)
-(`45,705` bytes, SHA-256
-`122139db4bee96a1cacf072e87feed51176cc19d7efb0c301000f30b89fa233a`) while leaving
+(`45,870` bytes, SHA-256
+`b395d3c1f0c19b53c4eedd22d9580ef87002f664a776acb3998073707f7e225d`) while leaving
 `godot_export.py` and `godot/data/walkthrough-scene.json` (`728166fe…`)
 100% byte-untouched.
 

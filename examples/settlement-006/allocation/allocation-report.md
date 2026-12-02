@@ -20,8 +20,8 @@
 - **Base scenario (`settlement-005`) SHA-256:** `0be359efe13d7fd471f9e825d8a384507638dda0080895e984ff94ad61611217` (allocation: `9fb0aadcd290c60f155ef4da096dcb9b797b63fb6bf743c3ead6e6d26f18d178`)
 - **Base balance (`settlement-002`) SHA-256:** `4fe6768685526a8d5005e8c58a54e7e8ad267840a3a6e5f7844d7a89258eb736` (read-only, unmodified)
 - **Frozen deep-space ledgers (`deep-space-ship-ledgers/2`) SHA-256:** `a454387f3a9640b0a123eab80d4943db8b4a233a339245838b4953b2645945d9` (read-only, unmodified)
-- **Phase-1 deep-space closure (`deep-space-radiator-o2-closure/1`) SHA-256:** `bfd65fa627f9440fd93b25c0c1b16a320d761a887ff66b205de53f9768a3e05a` (109654 bytes, read-only)
-- **Phase-1 habitat bus closure (`habitat-bus-closure-study/1`) SHA-256:** `b1039c2b9e65f28e9544276b361db0068c20bb4bb0194b033d1381d20702b29b` (34864 bytes, read-only)
+- **Phase-1 deep-space closure (`deep-space-radiator-o2-closure/1`) SHA-256:** `b1bf34a7712a2a0507f8b34c53a48408ff60173cffa70f97eca0225ade607fa6` (110129 bytes, read-only)
+- **Phase-1 habitat bus closure (`habitat-bus-closure-study/1`) SHA-256:** `56b808f8bb82fdecefa9cb1d95e271379a0da8b214777a9e7b1ae2253742a9a6` (35029 bytes, read-only)
 - **Active contributions validated:** 14 (retired repos pinned read-only: 6; live dependencies: 83; dangling retired-repo dependencies: 0)
 - **Sites:** 9 | **Task definitions:** 77 | **Expanded `(task, site)` units:** 283
 - **Capabilities:** 31 | **Longevity links:** 39
@@ -97,9 +97,11 @@
 
 ### 1. 6-Habitat Shared Electrical Bus Closure (`habitat-bus-closure-study/1`)
 
-> Across all 6 enclosed habitats, 360 kWh/d CEA dehumidification at 1.0x accounts for 36.87004-37.965957% of total 14-repo demand, whereas 183.6 kWh/d CEA LEDs account for 14.756573-19.362638%. Upgrading LEDs alone from 2.4 to 3.5-4.0 umol/J closes only 6.032342-8.867517% of the electrical deficit, proving site-matched generation closure is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks.
+> Across the three 1.0x subsurface habitats, 360 kWh/d CEA dehumidification accounts for 36.87004-37.965957% of total 14-repo demand (28.934458-37.965957% across all 6 scaled enclosed habitats at 0.25x-1.0x), while CEA LEDs (183.6 kWh/d at 1.0x) account for 18.803721-19.362638% at 1.0x (14.756573-19.362638% across all 6 scaled enclosed habitats). Upgrading LEDs alone from 2.4 to 3.5-4.0 umol/J closes only 6.032342-8.867517% of the uncoupled electrical deficit, proving site-matched generation closure is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks.
 
-| Site | Archetype | Adj Demand (kWh/d) | Coupled Deficit (+8%, kWh/d) | Coupled Inc kWe | Post-4.0 LED Inc kWe | LED 4.0 Closed (%) | CEA Dehum Share (%) | Dark-Period Li-Ion (kg) | Primary Architecture |
+The table below reports `+8%` thermally coupled deficit closure for the `4.0 µmol/J` LED case (`7.52–8.77%` across the 6 enclosed habitats, vs `6.03–8.87%` uncoupled deficit closure across `3.5–4.0 µmol/J`).
+
+| Site | Archetype | Adj Demand (kWh/d) | Coupled Deficit (+8%, kWh/d) | Coupled Inc kWe | Post-4.0 LED Inc kWe | Coupled LED 4.0 Closed (%) | CEA Dehum Share (%) | Dark-Period Li-Ion (kg) | Primary Architecture |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `earth-subsurface` | `earth-bunker` | 976.402514 | 910.514715 | 37.938113 | 34.633313 | 8.711029 | 36.87004 | 7323.018855 | `terrestrial_grid_geothermal_or_microreactor_plus_24h_battery` |
 | `moon-subsurface` | `lunar-lava-tube` | 948.390716 | 904.261973 | 37.677582 | 34.372782 | 8.771263 | 37.959039 | 104915.722958 | `continuous_surface_fission_36_to_38kwe_class_vs_pv_battery` |
@@ -112,7 +114,7 @@
 ### 2. Deep-Space Radiator & O2 Closure Trade (`deep-space-radiator-o2-closure/1`, `physical_flight_ready=false`)
 
 - **Passive 290 K radiator expansion dominates vapor-compression heat pumps across all 3 sink temperatures (`passive_290k_dominates_all_cases=true`):** adds `19.634164` to `617.807057` kg (`0.014038`–`0.441732%` of `m_dry`) with `0` kW compressor power.
-- **O2 closure stoichiometry & water-matched breakeven:** pure chemical CO2 stoichiometric ceiling is **`83.095825%`** (`16.752118` kg/d O2 from `23.04` kg/d CO2); water-matched breakeven is **`53.878348%` O2** (`258.116556` d endurance, `+20.021318` d over 50% O2); tank-only alternative adds `252.268603` kg dry mass (`520.935343` kg wet mass at 450 s / 3.2 km/s).
+- **O2 closure stoichiometry & water-matched breakeven:** pure chemical CO2 stoichiometric ceiling is **`83.095825%`** (`16.752118` kg/d O2 from `23.04` kg/d CO2; standard ISS-style OGA+Sabatier with makeup water electrolysis recovers **`50%`** = `10.08` kg/d, utilizing `60.171495%` of exhaled CO2, with methane pyrolysis / Bosch / carbon formation required beyond `50%`); water-matched breakeven is **`53.878348%` O2** (`258.116556` d endurance, `+20.021318` d over 50% O2); tank-only alternative adds `252.268603` kg dry mass (`520.935343` kg wet mass at 450 s / 3.2 km/s).
 
 | `T_sink` (K) | `Q_rej` 50 m² (kW) | Primary `A_req` (m²) | +L4 `A_req` (m²) | +L4 Margin 50 m² (kW) | +L4 Delta Mass @ 10 kg/m² (kg) |
 | ---: | ---: | ---: | ---: | ---: | ---: |

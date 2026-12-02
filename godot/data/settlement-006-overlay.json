@@ -115,7 +115,7 @@
       "37.965957"
     ],
     "enclosed_habitat_count": 6,
-    "key_takeaway": "Across all 6 enclosed habitats, 360 kWh/d CEA dehumidification at 1.0x accounts for 36.87004-37.965957% of total 14-repo demand, whereas 183.6 kWh/d CEA LEDs account for 14.756573-19.362638%. Upgrading LEDs alone from 2.4 to 3.5-4.0 umol/J closes only 6.032342-8.867517% of the electrical deficit, proving site-matched generation closure is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks.",
+    "key_takeaway": "Across the three 1.0x subsurface habitats, 360 kWh/d CEA dehumidification accounts for 36.87004-37.965957% of total 14-repo demand (28.934458-37.965957% across all 6 scaled enclosed habitats at 0.25x-1.0x), while CEA LEDs (183.6 kWh/d at 1.0x) account for 18.803721-19.362638% at 1.0x (14.756573-19.362638% across all 6 scaled enclosed habitats). Upgrading LEDs alone from 2.4 to 3.5-4.0 umol/J closes only 6.032342-8.867517% of the uncoupled electrical deficit, proving site-matched generation closure is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks.",
     "led_4p0_deficit_closed_pct_range": [
       "7.677527",
       "8.867517"
@@ -262,19 +262,19 @@
   "provenance": {
     "inputs": {
       "allocation_json": {
-        "bytes": 1591911,
+        "bytes": 1592555,
         "path": "examples/settlement-006/allocation/allocation.json",
-        "sha256": "11127cd0a0a0f653bbcb14db79ed32e3640648114fc91735d5bfc87c67a21d4e"
+        "sha256": "c0ba3a89a0501267e5c3a54ebf138d2a6adfd78c59292f9a857c6e4ace77c7c9"
       },
       "deep_space_closure_json": {
-        "bytes": 109654,
+        "bytes": 110129,
         "path": "examples/settlement-006/deep-space-radiator-o2-closure.json",
-        "sha256": "bfd65fa627f9440fd93b25c0c1b16a320d761a887ff66b205de53f9768a3e05a"
+        "sha256": "b1bf34a7712a2a0507f8b34c53a48408ff60173cffa70f97eca0225ade607fa6"
       },
       "habitat_bus_closure_json": {
-        "bytes": 34864,
+        "bytes": 35029,
         "path": "examples/settlement-006/habitat-bus-closure-study.json",
-        "sha256": "b1039c2b9e65f28e9544276b361db0068c20bb4bb0194b033d1381d20702b29b"
+        "sha256": "56b808f8bb82fdecefa9cb1d95e271379a0da8b214777a9e7b1ae2253742a9a6"
       }
     }
   },

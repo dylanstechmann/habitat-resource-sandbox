@@ -697,15 +697,16 @@
         "stoichiometric_bounds": {
           "crew_co2_generation_kg_per_day": "23.04",
           "crew_o2_demand_kg_per_day": "20.16",
-          "h2_limited_sabatier_without_pyrolysis_o2_kg_per_day": "8.376059",
-          "h2_limited_sabatier_without_pyrolysis_pct": "41.547913",
           "max_o2_recoverable_from_co2_kg_per_day": "16.752118",
           "min_non_co2_o2_required_at_85pct_kg_per_day": "0.383882",
           "molar_mass_co2_g_per_mol": "44.0095",
           "molar_mass_o2_g_per_mol": "31.9988",
+          "oga_sabatier_water_makeup_co2_utilization_pct": "60.171495",
+          "oga_sabatier_water_makeup_limit_o2_kg_per_day": "10.08",
+          "oga_sabatier_water_makeup_limit_pct": "50",
           "pure_chemical_co2_stoichiometric_ceiling_fraction": "0.830958",
           "pure_chemical_co2_stoichiometric_ceiling_pct": "83.095825",
-          "stoichiometric_note": "Exhaled CO2 (23.04 kg/d) contains at most 16.752118 kg/d of oxygen atoms (83.095825% of 20.16 kg/d crew O2 demand; Sabatier without methane pyrolysis is further H2-limited to 41.547913% unless supplemental H2 is supplied). Reaching 85% O2 closure (17.136 kg/d) therefore physically requires at least 0.383882 kg/d of non-CO2 O2 from photosynthetic crop gas exchange or metabolic-water electrolysis."
+          "stoichiometric_note": "Exhaled CO2 (23.04 kg/d) contains at most 16.752118 kg/d of oxygen atoms (83.095825% of 20.16 kg/d crew O2 demand; molar RQ = 0.830958). Standard ISS-style OGA (2 H2O -> 2 H2 + O2) + Sabatier (CO2 + 4 H2 -> CH4 + 2 H2O) with makeup water electrolysis (net 2 H2O + CO2 -> 2 O2 + CH4) recovers min(50%, RQ) = 50% of crew metabolic O2 (10.08 kg/d, utilizing 60.171495% of exhaled CO2; with tanked O2 and zero H2/H2O makeup, OGA returns only 2 mol H2 per 4 mol H2 needed by Sabatier so steady-state closure collapses to 0%). Exceeding 50% up to the pure chemical CO2-reduction ceiling (83.095825%) requires methane pyrolysis, Bosch, or carbon-formation H2 recovery. Reaching 85% O2 closure (17.136 kg/d) physically requires at least 0.383882 kg/d of non-CO2 O2 from photosynthetic crop gas exchange or metabolic-water electrolysis."
         },
         "sweep": [
           {
@@ -889,11 +890,11 @@
         ]
       },
       "source": {
-        "bytes": 109654,
+        "bytes": 110129,
         "frozen_unmodified": true,
         "path": "examples/settlement-006/deep-space-radiator-o2-closure.json",
         "schema": "deep-space-radiator-o2-closure/1",
-        "sha256": "bfd65fa627f9440fd93b25c0c1b16a320d761a887ff66b205de53f9768a3e05a"
+        "sha256": "b1bf34a7712a2a0507f8b34c53a48408ff60173cffa70f97eca0225ade607fa6"
       },
       "vapor_compression_heat_pump_summary": {
         "carnot_efficiency_fraction": "0.45",
@@ -1197,11 +1198,11 @@
         }
       ],
       "source": {
-        "bytes": 34864,
+        "bytes": 35029,
         "frozen_unmodified": true,
         "path": "examples/settlement-006/habitat-bus-closure-study.json",
         "schema": "habitat-bus-closure-study/1",
-        "sha256": "b1039c2b9e65f28e9544276b361db0068c20bb4bb0194b033d1381d20702b29b"
+        "sha256": "56b808f8bb82fdecefa9cb1d95e271379a0da8b214777a9e7b1ae2253742a9a6"
       },
       "summary_findings": {
         "cea_1x_dehumidification_share_of_demand_pct_range": [
@@ -1213,7 +1214,7 @@
           "19.362638"
         ],
         "enclosed_habitat_count": 6,
-        "key_takeaway": "Across all 6 enclosed habitats, 360 kWh/d CEA dehumidification at 1.0x accounts for 36.87004-37.965957% of total 14-repo demand, whereas 183.6 kWh/d CEA LEDs account for 14.756573-19.362638%. Upgrading LEDs alone from 2.4 to 3.5-4.0 umol/J closes only 6.032342-8.867517% of the electrical deficit, proving site-matched generation closure is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks.",
+        "key_takeaway": "Across the three 1.0x subsurface habitats, 360 kWh/d CEA dehumidification accounts for 36.87004-37.965957% of total 14-repo demand (28.934458-37.965957% across all 6 scaled enclosed habitats at 0.25x-1.0x), while CEA LEDs (183.6 kWh/d at 1.0x) account for 18.803721-19.362638% at 1.0x (14.756573-19.362638% across all 6 scaled enclosed habitats). Upgrading LEDs alone from 2.4 to 3.5-4.0 umol/J closes only 6.032342-8.867517% of the uncoupled electrical deficit, proving site-matched generation closure is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks.",
         "led_only_3p5_umol_j_deficit_closed_pct_range": [
           "6.032342",
           "6.967335"
@@ -1281,13 +1282,13 @@
       "zone_id": "gene-editing-evidence"
     },
     {
-      "bytes": 20111,
+      "bytes": 20157,
       "capability_count": 0,
       "dependency_count": 7,
       "filename": "bioprinting-workbench.json",
       "longevity_link_count": 8,
       "repo": "bioprinting-workbench",
-      "sha256": "6737f0a44e7e375534f5c85a892d8fb0569da5bb891c60e8f0c6e6d91cb2b4a9",
+      "sha256": "21646091b21da90bd5cfd967de0f3eda677fc0d25ccf429b0c4538911bcacf13",
       "task_count": 4,
       "zone_id": "bio-lab"
     },

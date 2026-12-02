@@ -557,6 +557,15 @@ def build_study_and_womb_input(
         for r in enclosed_rows
         if r["cea_scale_factor"] == "1"
     ]
+    dehum_shares_6 = [
+        to_decimal(r["demand_decomposition_kwh_per_day"]["cea_dehumidification_share_of_demand_pct"], "d6")
+        for r in enclosed_rows
+    ]
+    led_1x_shares = [
+        to_decimal(r["demand_decomposition_kwh_per_day"]["cea_leds_share_of_demand_pct"], "l1")
+        for r in enclosed_rows
+        if r["cea_scale_factor"] == "1"
+    ]
     led_shares_6 = [
         to_decimal(r["demand_decomposition_kwh_per_day"]["cea_leds_share_of_demand_pct"], "l")
         for r in enclosed_rows
@@ -668,17 +677,22 @@ def build_study_and_womb_input(
                 fmt_decimal(max(led_4p0_closures_6)),
             ],
             "key_takeaway": (
-                "Across all 6 enclosed habitats, 360 kWh/d CEA dehumidification at 1.0x accounts for "
-                f"{fmt_decimal(min(dehum_1x_shares))}-{fmt_decimal(max(dehum_1x_shares))}% of total "
-                "14-repo demand, whereas 183.6 kWh/d CEA LEDs account for "
-                f"{fmt_decimal(min(led_shares_6))}-{fmt_decimal(max(led_shares_6))}%. Upgrading LEDs "
-                "alone from 2.4 to 3.5-4.0 umol/J closes only "
+                "Across the three 1.0x subsurface habitats, 360 kWh/d CEA dehumidification "
+                f"accounts for {fmt_decimal(min(dehum_1x_shares))}-{fmt_decimal(max(dehum_1x_shares))}% "
+                "of total 14-repo demand "
+                f"({fmt_decimal(min(dehum_shares_6))}-{fmt_decimal(max(dehum_shares_6))}% "
+                "across all 6 scaled enclosed habitats at 0.25x-1.0x), while CEA LEDs "
+                "(183.6 kWh/d at 1.0x) account for "
+                f"{fmt_decimal(min(led_1x_shares))}-{fmt_decimal(max(led_1x_shares))}% at 1.0x "
+                f"({fmt_decimal(min(led_shares_6))}-{fmt_decimal(max(led_shares_6))}% "
+                "across all 6 scaled enclosed habitats). Upgrading LEDs alone from 2.4 to "
+                "3.5-4.0 umol/J closes only "
                 f"{fmt_decimal(min(led_3p5_closures_6))}-{fmt_decimal(max(led_4p0_closures_6))}% "
-                "of the electrical deficit, proving site-matched generation closure is mandatory. "
-                "With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), Moon (354h night) "
-                "and Mars (192h dust storm) require ~37.7 kWe incremental continuous power "
-                "(~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), where ~36-38 kWe fission "
-                "strongly dominates PV + 57-105 t battery banks."
+                "of the uncoupled electrical deficit, proving site-matched generation closure "
+                "is mandatory. With +8% thermal-rejection electrical coupling (0.08 kWh/kWh), "
+                "Moon (354h night) and Mars (192h dust storm) require ~37.7 kWe incremental "
+                "continuous power (~34.4 kWe after 4.0 umol/J LEDs; ~42.7 kWe total gross), "
+                "where ~36-38 kWe fission strongly dominates PV + 57-105 t battery banks."
             ),
         },
         "sites": site_rows,

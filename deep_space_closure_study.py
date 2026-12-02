@@ -502,9 +502,16 @@ def build_study(
     o2_in_co2_max_kg_d = co2_day_kg * (MOLAR_MASS_O2_G_MOL / MOLAR_MASS_CO2_G_MOL)
     stoich_ceiling_frac = o2_in_co2_max_kg_d / o2_day_kg
     gap_at_85pct_kg_d = Decimal("0.85") * o2_day_kg - o2_in_co2_max_kg_d
-    # Sabatier alone (without methane pyrolysis / extra H2 makeup) is H2-limited to half of CO2 O-atoms
-    sabatier_h2_limited_o2_kg_d = o2_in_co2_max_kg_d / Decimal(2)
-    sabatier_h2_limited_frac = sabatier_h2_limited_o2_kg_d / o2_day_kg
+    # Standard ISS-style OGA (2 H2O -> 2 H2 + O2) + Sabatier (CO2 + 4 H2 -> CH4 + 2 H2O)
+    # with makeup water electrolysis gives net 2 H2O + CO2 -> 2 O2 + CH4, recovering
+    # min(50%, RQ) = 50% of crew metabolic O2 (10.08 kg/d, utilizing 60.171495% of
+    # exhaled CO2). With tanked O2 and zero H2/H2O makeup, OGA returns only 2 mol H2
+    # per 4 mol H2 needed by Sabatier so steady-state closure collapses to 0%.
+    sabatier_oga_water_makeup_frac = min(Decimal("0.50"), stoich_ceiling_frac)
+    sabatier_oga_water_makeup_o2_kg_d = o2_day_kg * sabatier_oga_water_makeup_frac
+    sabatier_oga_water_makeup_co2_util_frac = (
+        sabatier_oga_water_makeup_o2_kg_d / o2_in_co2_max_kg_d
+    )
 
     # Tank-only alternative at r_O2 = 50% to match 75% H2O endurance (258.116556 d)
     o2_needed_50_for_h2o_endurance_kg = o2_day_kg * Decimal("0.50") * t_h2o_75_days
@@ -755,21 +762,33 @@ def build_study(
                 "pure_chemical_co2_stoichiometric_ceiling_pct": fmt_decimal(
                     stoich_ceiling_frac * Decimal(100)
                 ),
-                "h2_limited_sabatier_without_pyrolysis_o2_kg_per_day": fmt_decimal(
-                    sabatier_h2_limited_o2_kg_d
+                "oga_sabatier_water_makeup_limit_o2_kg_per_day": fmt_decimal(
+                    sabatier_oga_water_makeup_o2_kg_d
                 ),
-                "h2_limited_sabatier_without_pyrolysis_pct": fmt_decimal(
-                    sabatier_h2_limited_frac * Decimal(100)
+                "oga_sabatier_water_makeup_limit_pct": fmt_decimal(
+                    sabatier_oga_water_makeup_frac * Decimal(100)
+                ),
+                "oga_sabatier_water_makeup_co2_utilization_pct": fmt_decimal(
+                    sabatier_oga_water_makeup_co2_util_frac * Decimal(100)
                 ),
                 "min_non_co2_o2_required_at_85pct_kg_per_day": fmt_decimal(gap_at_85pct_kg_d),
                 "stoichiometric_note": (
                     f"Exhaled CO2 ({fmt_decimal(co2_day_kg)} kg/d) contains at most "
                     f"{fmt_decimal(o2_in_co2_max_kg_d)} kg/d of oxygen atoms "
                     f"({fmt_decimal(stoich_ceiling_frac * Decimal(100))}% of "
-                    f"{fmt_decimal(o2_day_kg)} kg/d crew O2 demand; Sabatier without methane pyrolysis "
-                    f"is further H2-limited to {fmt_decimal(sabatier_h2_limited_frac * Decimal(100))}% "
-                    "unless supplemental H2 is supplied). Reaching 85% O2 closure "
-                    f"({fmt_decimal(Decimal('0.85') * o2_day_kg)} kg/d) therefore physically requires at least "
+                    f"{fmt_decimal(o2_day_kg)} kg/d crew O2 demand; molar RQ = "
+                    f"{fmt_decimal(stoich_ceiling_frac)}). Standard ISS-style OGA "
+                    "(2 H2O -> 2 H2 + O2) + Sabatier (CO2 + 4 H2 -> CH4 + 2 H2O) "
+                    "with makeup water electrolysis (net 2 H2O + CO2 -> 2 O2 + CH4) "
+                    f"recovers min(50%, RQ) = {fmt_decimal(sabatier_oga_water_makeup_frac * Decimal(100))}% "
+                    f"of crew metabolic O2 ({fmt_decimal(sabatier_oga_water_makeup_o2_kg_d)} kg/d, "
+                    f"utilizing {fmt_decimal(sabatier_oga_water_makeup_co2_util_frac * Decimal(100))}% "
+                    "of exhaled CO2; with tanked O2 and zero H2/H2O makeup, OGA returns only "
+                    "2 mol H2 per 4 mol H2 needed by Sabatier so steady-state closure collapses to 0%). "
+                    "Exceeding 50% up to the pure chemical CO2-reduction ceiling "
+                    f"({fmt_decimal(stoich_ceiling_frac * Decimal(100))}%) requires methane pyrolysis, "
+                    "Bosch, or carbon-formation H2 recovery. Reaching 85% O2 closure "
+                    f"({fmt_decimal(Decimal('0.85') * o2_day_kg)} kg/d) physically requires at least "
                     f"{fmt_decimal(gap_at_85pct_kg_d)} kg/d of non-CO2 O2 from photosynthetic crop gas "
                     "exchange or metabolic-water electrolysis."
                 ),
