@@ -624,6 +624,20 @@ Outputs live under `examples/settlement-003/allocation/` (`allocation.json`,
   `habitability_assessed: false`, `sustainability: "not_assessed"`). See
   [the deep-space physical ledgers notes](docs/deep-space-ledgers.md).
 
+- **`settlement-004` 5/5 deep-space ledgers & 20-repo contract
+  (`deep_space_ledgers_v2.py`, `settlement_004_contract.py`):** completes all
+  5/5 synthetic deep-space physical ledgers (`deep-space-ship-ledgers/2` in
+  `examples/settlement-004/deep-space-ship-ledgers-v2.{json,csv}`, adding
+  Tsiolkovsky propellant/resupply mass, microgravity ventilation/separation, and
+  illustrative shielding/dose-budget bookkeeping with `physical_flight_ready:
+  false`, `habitability_assessed: false`, `sustainability: "not_assessed"`) and
+  publishes the 20-repository `settlement-operations-scenario/2` /
+  `operations-contribution/2` hub contract (`examples/settlement-004/scenario.json`,
+  adding 5 longevity repositories in `medical-research`, `evidence_depth`
+  grading, and `comparative_transit_ledger` `deep-space-ship` tasks while
+  keeping `BG-001..015` UNRESOLVED). See
+  [the settlement-004 notes](docs/settlement-004.md).
+
 ## Browser 3D Walkthrough
 
 `godot/` contains a pure-text Godot `4.7.2-stable` (`gl_compatibility`,
