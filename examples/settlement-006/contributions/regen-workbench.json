@@ -1,0 +1,316 @@
+{
+  "capabilities": [
+    {
+      "capability_id": "regen-workbench:evidence-desk-agent",
+      "hours_per_week": "40",
+      "max_safety_class": "S0_software_only",
+      "performer_class": "software_agent",
+      "readiness": "software",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "satellite-platform",
+        "sky-island"
+      ],
+      "skills": [
+        "data_review_evidence",
+        "scheduling_planning"
+      ],
+      "source_ref": "tools/research_progress.py",
+      "status": "declared_assumption"
+    }
+  ],
+  "dependencies": [
+    {
+      "on_repo": "anagen",
+      "reason": "Active medical-research sibling providing a static hair-follicle and tooth mini-organ regeneration research atlas and five-term parity checklist (non-clinical, owner_review_status='pending') complementing regen-workbench dental-regeneration, virtual-cell catalog routing, and stem_cell_exhaustion evidence tracking."
+    },
+    {
+      "on_repo": "artificial-womb-models",
+      "reason": "Active neonatal-support-research sibling with pinned dimensionless support-interface consumer summary and receipt curated in Research Desk card habitat-support-interface."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Active gene-editing-evidence sibling providing pinned denominator-coverage (editing-independent-unit-coverage) and plant-agriculture boundary rollups plus the elevated active-portfolio coverage-audit, verify-receipts, and export-desk-receipt provenance anchor following retirement of regen-benchmark-kit."
+    },
+    {
+      "on_repo": "bioprinting-workbench",
+      "reason": "Active bio-lab sibling providing settlement-desk-handoff/1 packets, inert bioprinting custody receipts, and Sturm/Horvath/Ocampo methylation-clock boundary audits aligned with regen-workbench's virtual-cell spatial catalog (LUNA) and epigenetic safety denominators."
+    },
+    {
+      "on_repo": "geroscience-compound-atlas",
+      "reason": "Active medical-research sibling providing primary-source hallmark dossiers (docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json, 45 entries across 11 hallmarks, 0 E4, and FETCH_RECEIPTS.json, 42 live PubMed XML receipts + PMC4076149), compound-to-mechanism continuity audits, and Bemis-Murcko scaffold-split evaluation continuity cross-referenced read-only by regen-workbench denominator audits and virtual-cell negative controls."
+    },
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-006 scenario contract (settlement-operations-scenario/4 across 9 sites, 14 active repos, 6 read-only retired_repos, primary tie-break prefer_non_humanoid_stationary_first, and owner-S3 worksheet validation), crew capacity baseline for S3_crew_judgement_only Research Desk governance review including earth-surface-rural-florida and comparative_transit_ledger deep-space-ship."
+    },
+    {
+      "on_repo": "iris-color-without-contacts",
+      "reason": "Active medical-research sibling providing settlement-desk-handoff/1 packets and non-clinical paired-washout ocular pharmacology receipts with non-pooled strata discipline complemented by regen-workbench virtual-cell catalog routing."
+    },
+    {
+      "on_repo": "rural-florida-agriculture",
+      "reason": "Active farm sibling providing terrestrial field-site context (earth-surface-rural-florida) and cross-portfolio storm-sequence and farm-boundary intake receipts audited read-only by the Research Desk."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Active training-center sibling providing interactive STEM and Geroscience curriculum simulators (curriculum_only) aligned with shared literature citation-identifier tracking and non-clinical methodological boundaries."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations, epigenetic safety-denominator, and longevity contribution for regen-workbench (settlement-006, 14-active-repo portfolio, zone_id: medical-research, evidence_desk provider, primary tie-break policy prefer_non_humanoid_stationary_first). All weekly task hours, software-agent capacities, read-only virtual-cell foundation-model catalog entries (config/foundation-models.json, in_silico_or_synthetic_only), epigenetic safety denominators (studies/epigenetic-chromatin-safety-denominators-2026-12-02/), owner-S3 worksheet (examples/settlement-006/owner-s3-worksheet.json, authorizing=false), and 13 empirical longevity links are synthetic, illustrative, or literature-evidence-only records with owner_review_status='pending'. BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, deep-space-ship stays in comparative_transit_ledger operations bookkeeping only with physical_flight_ready=false and habitability_assessed=false, scientific_review remains unrecorded_in_catalog / not_established_by_this_tool, and confirmatory_claim_allowed remains false. No new methods package is added inside regen-workbench, and no flight, clinical, therapeutic, cosmetic, regenerative, anti-aging, wet-lab protocol, habitation, life-support, agronomic, fabrication, or construction readiness is claimed.",
+  "gates": [
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true).",
+    "Sustainability remains not_assessed across all 9 settlement-006 sites and Research Desk artifacts.",
+    "deep-space-ship remains in comparative_transit_ledger operations bookkeeping via habitat-resource-sandbox/examples/settlement-004/deep-space-ship-ledgers-v2.json (5/5 synthetic physical ledgers) with physical_flight_ready=false and habitability_assessed=false.",
+    "Research Desk SHA-256 byte verification and artifact availability (29/29 available, 29/29 bytes_verified, 52/52 pinned artifacts; tools/data/research-progress.json byte-untouched) do not establish scientific_review (always unrecorded_in_catalog / not_established_by_this_tool) or confirmatory claims (confirmatory_claim_allowed=false).",
+    "Read-only Research Desk virtual-cell & structural foundation-model catalog (config/foundation-models.json: 7 virtual-cell + 4 hosted providers; opt-in CLI tools/regen_cellgemma.py; zero MCP/browser remote execution; zero .env file reads) is strictly capped at in_silico_or_synthetic_only with clinical_or_cosmetic_intervention_authorized=false and does not inflate empirical hallmark counts.",
+    "epigenetic_alterations remains strictly locked at E1_in_vitro_or_correlative (thin_evidence_flag=true; epigenetic clocks != functional rejuvenation) per studies/epigenetic-chromatin-safety-denominators-2026-12-02/audit.json requiring ATAC-seq chromatin accessibility, cell-identity retention, full-necropsy teratoma/dysplasia denominators (Abad 2013 E0 PMID:24025773; Ocampo 2016 PMID:27984723), and post-withdrawal functional durability.",
+    "All 6 pruned settlement-004 repositories (open-perfusion-rig, organoid-oxygen-lab, organoid-phenotyping, regen-benchmark-kit, senescence-module-score, senolytic-likeness-screen) are recorded read-only in scenario.retired_repos and dropped from live dependencies; no new methods package is added to regen-workbench.",
+    "Cross-study evidence curation and owner S3 adjudication (examples/settlement-006/owner-s3-worksheet.json, authorizing=false, human_adjudication_required=true, agent_self_sign_forbidden=true) remain S3_crew_judgement_only; regen-workbench:evidence-desk-agent is bounded to S0_software_only verification and scheduling assistance across all 9 sites.",
+    "All 13 empirical longevity_links are strictly literature_evidence_only records with honest evidence_depth grades (9 E1, 1 E2, 3 E3, 0 E4_human_or_lifespan) and owner_review_status='pending'; no clinical, therapeutic, cosmetic, regenerative, anti-aging, or wet-lab protocol readiness is claimed."
+  ],
+  "generated_by": "python3 -B tools/settlement_006_contribution.py emit-settlement-006 --out examples/settlement-006/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "in_vitro_models",
+      "description": "Frozen-evaluation plan freeze, holdout-access ledger, and prospective receipt binding around the GSE160356 cultured endothelial senescence RNA-seq signature check (evidence_depth E1_in_vitro_or_correlative; claim state exploratory_only; scientific_review not_established_by_this_tool; 3 libraries per condition with passage confounded and CDKN1A not rising; no SenMayo validation or therapeutic claim).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "cellular_senescence"
+      ],
+      "link_id": "regen-workbench:longevity-cellular-senescence-endothelial",
+      "owner_review_status": "pending",
+      "source_ref": "studies/senescence-endothelial-challenge/README.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Pinned Research Desk nine-compartment partial captured-cell mixture and lineage reanalysis of the GSE164241 gingival atlas (13 healthy and 5 periodontitis inferred donors across 9 inflammation genes; paired with GSE173078 bulk challenge in studies/checklist-followup-2026-10-19/aging/REPORT.md). Demonstrates cross-cohort sign discordance and donor-omission fragility on inflammatory transcript slopes (evidence_depth E1_in_vitro_or_correlative; exploratory observational transcript reanalysis, no inflammatory rejuvenation or clinical claim).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "chronic_inflammation"
+      ],
+      "link_id": "regen-workbench:longevity-chronic-inflammation-gingival-panel",
+      "owner_review_status": "pending",
+      "source_ref": "studies/checklist-mechanisms-2026-10-19/aging/REPORT.md"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "Pinned Research Desk reanalysis (card rapamycin-source-selectivity) of primary DL001 versus rapamycin mTORC1/mTORC2 selectivity workbooks (PC3 AlphaLISA and in-vivo mouse liver/muscle/heart phospho-S6/phospho-AKT readouts, mouse whole-blood PK, adult-male mouse testis-mass/recovery, and male-germline Raptor KO counterexample; evidence_depth E3_in_vivo_model, below E4 because observational human transplant data establish no fertility-sparing replacement, human regimen, or aging-function equivalence).",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "deregulated_nutrient_sensing"
+      ],
+      "link_id": "regen-workbench:longevity-deregulated-nutrient-sensing-rapamycin",
+      "owner_review_status": "pending",
+      "source_ref": "studies/checklist-translation-2026-10-19/rapamycin/REPORT.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Structured assay-denominator, negative-control, and falsification audit for dysbiosis covering 16S compositional simplex vs quantitative microbial load (qMP), cage/tank coprophagy independence, diet/antibiotic confounding, and settlement-006 closed-loop habitat microbiome boundaries; cross-references geroscience-compound-atlas DOSSIERS.json diversifying beyond single murine acarbose SCFA (Smith 2017 PMID:28826469 killifish, Barcena 2019 PMID:31332389 progeria-mouse FMT, Wilmanski 2021 PMID:33619379 human observational uniqueness; evidence_depth E1_in_vitro_or_correlative; no microbiome protocol or habitation readiness claimed).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "dysbiosis"
+      ],
+      "link_id": "regen-workbench:longevity-dysbiosis-confounding-denominator-audit",
+      "owner_review_status": "pending",
+      "source_ref": "studies/thin-hallmarks-denominator-audit-2026-12-02/REPORT.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Donor-, experiment-, and duration-matched re-analysis of GSE165177 in-vitro fibroblast maturation-phase transient reprogramming (OSKM) four-collagen transcripts checked against GSE113957 adult fibroblast age correlations (paired with BROAD_AGE_STATE_CHALLENGE.md showing weak broad age-opposing signal [+0.096 log2-RPM, 51.4%] alongside +1.76 log2-RPM pluripotency-panel shift, and anchored by settlement-006 studies/epigenetic-chromatin-safety-denominators-2026-12-02/REPORT.md requiring ATAC-seq chromatin accessibility, cell-identity retention, full-necropsy teratoma/dysplasia denominators citing Abad 2013 E0 PMID:24025773 and Ocampo 2016 PMID:27984723 progeria/abstract-only limits, and post-withdrawal functional durability; strictly locked at E1_in_vitro_or_correlative: epigenetic clocks != functional rejuvenation).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "epigenetic_alterations"
+      ],
+      "link_id": "regen-workbench:longevity-epigenetic-transient-reprogramming",
+      "owner_review_status": "pending",
+      "source_ref": "studies/aging-state-2026-10-11/AGING_REPROGRAMMING_PAIRED_ANALYSIS.md"
+    },
+    {
+      "approach": "gene_editing",
+      "description": "Pinned Research Desk denominator-coverage audit (card editing-independent-unit-coverage) across 54 genome-editing observations in 23 studies covering locus-specific DNA target conversion/molecular correction and progeria-mice-2021 monogenic aging-model denominators (27 recorded, 27 undocumented; evidence_depth E2_target_engagement reflecting audited on-target molecular editing scope while ordinary-aging in-vivo repair thresholds, human benefit, and rejuvenation remain unassessed).",
+      "evidence_depth": "E2_target_engagement",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "genomic_instability"
+      ],
+      "link_id": "regen-workbench:longevity-genomic-instability-editing-denominators",
+      "owner_review_status": "pending",
+      "source_ref": "studies/independent-unit-coverage-2026-11-29/SUMMARY.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Pinned Research Desk source-workbook reanalysis of Quintard et al. (2024 Nat Commun, doi:10.1038/s41467-024-45710-4) Figure 7 paired glucose-stimulated insulin secretion across 48 EndoC-betaH5 + fibroblast + endothelial spheroid observations testing coupled flow and vascular-bed niche communication (evidence_depth E1_in_vitro_or_correlative; missing donor/lot/circuit mapping and source ANOVA/t-test discrepancy preserved; no transplant, organ replacement, or rejuvenation claim).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "altered_intercellular_communication"
+      ],
+      "link_id": "regen-workbench:longevity-intercellular-vascularized-spheroid",
+      "owner_review_status": "pending",
+      "source_ref": "studies/checklist-followup-2026-10-19/organoid/REPORT.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Structured assay-denominator, negative-control, and falsification audit for disabled_macroautophagy separating ambiguous static LC3-II accumulation from paired lysosomal-turnover flux clamps (bafilomycin A1 / tandem LC3) and multi-step genetic controls; cross-references geroscience-compound-atlas DOSSIERS.json (Klionsky 2021 PMID:33634751 4th-edition guidelines, Majumder 2011 PMID:21980451 late-stage failure boundary, Ravikumar 2004 PMID:15146184, Kim 2011 PMID:21258367, Bharath 2020 PMID:32402267; evidence_depth E1_in_vitro_or_correlative; no therapeutic or wet-lab protocol claim).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "disabled_macroautophagy"
+      ],
+      "link_id": "regen-workbench:longevity-macroautophagy-flux-denominator-audit",
+      "owner_review_status": "pending",
+      "source_ref": "studies/thin-hallmarks-denominator-audit-2026-12-02/REPORT.md"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "Pinned Research Desk analytical eligibility audit (card motsc-parent-assay-eligibility) of MOTS-c ELISA versus LC/MS signal separation, in-vivo mouse K14Q osmotic-pump steady-state calibration, and adipose-MSC mouse-transplantation metabolic-activation versus repair-function counterexample (evidence_depth E3_in_vivo_model for the audited mouse studies; zero administered-parent PK datasets qualify and no therapeutic or delivery claim is made).",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "mitochondrial_dysfunction"
+      ],
+      "link_id": "regen-workbench:longevity-mitochondrial-motsc-assay-eligibility",
+      "owner_review_status": "pending",
+      "source_ref": "studies/checklist-function-2026-10-19/motsc/REPORT.md"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "Pinned Research Desk source audit (card ss31-exposure-material) of SS-31 (elamipretide) FDA NDA 215244 in-vivo parent-versus-metabolite IV/SC PK and urinary recovery, conditional clearance and oral material bounds, and ARPE-19 TMRM / HK-2 ATP cellular endpoint tradeoffs (evidence_depth capped at E3_in_vivo_model rather than E4_human_or_lifespan because FDA PK/ADME cohorts establish no oral bioavailability, intracellular exposure proof, or human rejuvenation efficacy).",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "mitochondrial_dysfunction"
+      ],
+      "link_id": "regen-workbench:longevity-mitochondrial-ss31-exposure-audit",
+      "owner_review_status": "pending",
+      "source_ref": "studies/checklist-mechanisms-2026-10-19/ss31/REPORT.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Structured assay-denominator, negative-control, and falsification audit for loss_of_proteostasis evaluating bidirectional chaperone/UPR markers, 20S/26S ubiquitin-proteasome turnover, pulse-chase/SILAC half-life, eIF5A hypusination -> TFEB translation, and monogenic proteinopathy vs wild-type aging limits; cross-references geroscience-compound-atlas DOSSIERS.json (Zhang 2019 PMID:31474573, Alsaleh 2020 PMID:33317695, Ravikumar 2004 PMID:15146184, Spilman 2010 PMID:20376313; evidence_depth E1_in_vitro_or_correlative; no clinical or anti-aging claim).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "loss_of_proteostasis"
+      ],
+      "link_id": "regen-workbench:longevity-proteostasis-turnover-denominator-audit",
+      "owner_review_status": "pending",
+      "source_ref": "studies/thin-hallmarks-denominator-audit-2026-12-02/REPORT.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Reproducible offline specificity negative-control study quantifying gene-set overlap between SenMayo (125 genes; Saul et al. 2022), Fridman senescence up/down (77/13), and the tracked 9-gene gingival inflammation panel (7/9 = 77.78% in SenMayo, 0/9 in Fridman, with CDKN1A/CDKN2A absent from SenMayo), GSE164241 donor-omission sign-flip fragility (13/78 fits across 6/6 tested suites) vs uniformly negative GSE173078 healthy bulk slopes, and strong non-senescent periodontitis elevation on SenMayo-overlapping cytokines; preserves the inflammatory specificity guard following retirement of senescence-module-score (evidence_depth E1_in_vitro_or_correlative; no senolytic or clinical claim).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "cellular_senescence",
+        "chronic_inflammation"
+      ],
+      "link_id": "regen-workbench:longevity-senescence-inflammatory-negative-control",
+      "owner_review_status": "pending",
+      "source_ref": "studies/senescence-inflammatory-negative-control-2026-12-02/REPORT.md"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Structured assay-denominator, negative-control, and falsification audit for telomere_attrition contrasting TRF, Flow-FISH, bulk qPCR T/S variance (Gutierrez-Rodrigues 2014 PMID:25409313), shortest-tail assays (Lai 2018 PMID:29335378), leukocyte-vs-tissue confounding, AAV9-mTERT mouse gene therapy (Bernardes de Jesus 2012 PMID:22585399) vs constitutive-mTERT oncogenesis negative controls (Artandi 2002 PMID:12034875, Gonzalez-Suarez 2001 PMID:11387197), and Epitalon row 57 PMID:14501183 mismatch in geroscience-compound-atlas DOSSIERS.json (evidence_depth E1_in_vitro_or_correlative; zero therapeutic or gene-therapy readiness claimed).",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "telomere_attrition"
+      ],
+      "link_id": "regen-workbench:longevity-telomere-assay-denominator-audit",
+      "owner_review_status": "pending",
+      "source_ref": "studies/thin-hallmarks-denominator-audit-2026-12-02/REPORT.md"
+    }
+  ],
+  "longevity_note": "Longevity links retain regen-workbench's exact 13 strictly literature_evidence_only records across 11/12 hallmarks (altered_intercellular_communication, cellular_senescence, chronic_inflammation, deregulated_nutrient_sensing, disabled_macroautophagy, dysbiosis, epigenetic_alterations, genomic_instability, loss_of_proteostasis, mitochondrial_dysfunction, telomere_attrition): 9 E1_in_vitro_or_correlative, 1 E2_target_engagement, 3 E3_in_vivo_model, and 0 E4_human_or_lifespan claims, all carrying owner_review_status='pending', scientific_review=not_established_by_this_tool, and confirmatory_claim_allowed=false, paired with a fail-closed non-authorizing owner-s3-adjudication-worksheet/1 at examples/settlement-006/owner-s3-worksheet.json. Settlement-006 Phase 2.1 adds studies/epigenetic-chromatin-safety-denominators-2026-12-02/ (locking epigenetic_alterations at E1_in_vitro_or_correlative with thin_evidence_flag=true; epigenetic clocks != functional rejuvenation; ATAC-seq chromatin accessibility, cell-identity retention, full-necropsy teratoma/dysplasia denominators citing Abad 2013 E0 PMID:24025773 and Ocampo 2016 PMID:27984723, and post-withdrawal functional durability) and config/foundation-models.json (7 virtual-cell foundation models including Google CellGemma E4B opt-in CLI adapter + 4 hosted structural providers; strictly in_silico_or_synthetic_only and intentionally excluded from empirical longevity_links so empirical hallmark counts are not inflated). Omitted hallmark(s) lacking dedicated completed empirical studies in regen-workbench (stem_cell_exhaustion) remain excluded here and covered in active sibling repositories.",
+  "repo": "regen-workbench",
+  "scenario_id": "settlement-006",
+  "scenario_sha256": "ede4fbba0218b1fc2a05c4cf329e0730f952c81094161a45395d13ed16e92ff8",
+  "schema": "operations-contribution/4",
+  "tasks": [
+    {
+      "hours_per_week": "3",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "cellular_senescence",
+        "chronic_inflammation",
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy",
+        "dysbiosis",
+        "epigenetic_alterations",
+        "genomic_instability",
+        "loss_of_proteostasis",
+        "mitochondrial_dysfunction",
+        "telomere_attrition"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "tools/research_progress.py",
+      "status": "declared_assumption",
+      "task_id": "regen-workbench:desk-sha256-pin-verification",
+      "title": "Weekly Research Desk SHA-256 byte-pin, read-only foundation-model catalog (7 virtual-cell + 4 providers, in_silico_or_synthetic_only), and sibling handoff verification (29/29 cards, 52/52 pinned artifacts)",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "cellular_senescence",
+        "chronic_inflammation",
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy",
+        "dysbiosis",
+        "epigenetic_alterations",
+        "genomic_instability",
+        "loss_of_proteostasis",
+        "mitochondrial_dysfunction",
+        "telomere_attrition"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-surface-rural-florida",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "tools/data/research-progress.json",
+      "status": "declared_assumption",
+      "task_id": "regen-workbench:evidence-desk-curation-governance",
+      "title": "Cross-study Research Desk evidence curation, epigenetic chromatin/necropsy safety & assay-denominator audit, and human owner S3 adjudication review",
+      "zone_id": "medical-research"
+    }
+  ],
+  "zone_id": "medical-research"
+}

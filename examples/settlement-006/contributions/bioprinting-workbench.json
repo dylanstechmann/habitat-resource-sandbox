@@ -1,0 +1,236 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "artificial-womb-models",
+      "reason": "Cross-zone perfusion-architecture and oxygen-transport literature boundary alignment (synthetic conceptual boundary only; no shared hardware, clinical claim, or fluid-path validation)."
+    },
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Shared locus-level genome-editing evidence boundary alignment alongside src/genome-restore.js (genomic-instability and mosaicism limits; no whole-genome write-back or clinical feasibility claimed)."
+    },
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-006 operations scenario contract (settlement-operations-scenario/4, primary tie-break policy prefer_non_humanoid_stationary_first), crew capacity baselines across crewed bio-lab sites and comparative deep-space-ship transit ledgers, retired_repos audit lineage, owner-s3-adjudication-worksheet/1 verification, and Phase 3 cross-zone allocation."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Supervised S1 benchtop tending assistance for printer prep, nozzle cleaning, and construct imaging (subject to unresolved BG-001..015 gates; bioink handling remains S3 crew-only, and inert SHA-256 custody receipts in src/custody-receipt.js keep robotActuationAuthorized=false)."
+    },
+    {
+      "on_repo": "open-construction-equipment",
+      "reason": "Link-only BUNKER-01 concept-register vocabulary bridge (RI-015/BW-015, RI-019/BW-019, RI-020/BW-020) documented in docs/LAB_FABRICATION_CONTEXT.md with unresolved gates BG-009, BG-010, and BG-012 (provenance reference only; no fabrication or construction release)."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Evidence-catalog provenance verification, Research Exchange bundle boundary (bioprinting-workbench/research-exchange/1; unsupported-foreign virtual-cell tool metadata for LUNA EPFL MLBio, CellGemma, Arc State ST/SE, and Arc Stack), evidence_depth and owner_review_status alignment, and strict boundary separation between synthetic bioprinting outputs and published literature."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Complementary STEM educational training context for bio-lab instrument literacy, sterile-hood concepts, and mass-transport teaching models (curriculum-only boundary; not wet-lab certification)."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations, longevity, and owner-S3 adjudication contribution for bioprinting-workbench (settlement-006, sole active repository in zone bio-lab across the 14-repo active portfolio, primary tie-break policy prefer_non_humanoid_stationary_first). All weekly lab task hours, safety-class assignments, deep-space-ship in-silico boundary-comparison runs, and 8 longevity_links (6 pending empirical E1_in_vitro_or_correlative links after cleanly splitting nad-precursor-translation-limits from oxygen-diffusion-cross-geometry-boundary, plus 2 in_silico_or_synthetic_only links with owner_review_status=not_applicable_synthetic_or_curriculum; 0 E4) are synthetic, illustrative, and evidence-only. Paired with non-authorizing examples/settlement-006/owner-s3-worksheet.json (owner-s3-adjudication-worksheet/1) and in_silico_or_synthetic_only Research Desk reference hooks (bioprinting-workbench/research-exchange/1; LUNA EPFL MLBio, CellGemma, Arc State ST/SE, Arc Stack; zero claim of tissue viability or printability). Retired bio-lab repositories (open-perfusion-rig, organoid-oxygen-lab, organoid-phenotyping) remain recorded read-only in scenario.retired_repos and excluded from live dependencies. BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false. No flight, clinical, therapeutic, biological calibration, sterility, wet-lab protocol, or physical fabrication readiness is claimed.",
+  "gates": [
+    "BG-001..015 remain UNRESOLVED (human authority required; no robotics, fabrication, or construction release authorized).",
+    "Sustainability remains not_assessed across all 9 settlement-006 sites.",
+    "deep-space-ship remains in comparative_transit_ledger operations bookkeeping via frozen 5/5 synthetic ledgers in habitat-resource-sandbox examples/settlement-004/deep-space-ship-ledgers-v2.json, with physical_flight_ready=false and habitability_assessed=false; bioprinting-workbench scopes deep-space-ship to a software-only S0_software_only in-silico transport boundary comparison with no wet-lab or flight fabrication.",
+    "bioprinting-workbench is the sole active bio-lab repository in settlement-006 (open-perfusion-rig, organoid-oxygen-lab, and organoid-phenotyping are retired read-only in scenario.retired_repos and removed from live dependencies); cross-geometry oxygen comparison uses the self-contained vendored sphere fixture tests/fixtures/oxygen-handoff/organoid-sphere-handoff.json (SHA-256 5a0fe1fa8a100a01849e23f80b26a4302b0302218876f3b85cb47b38947bad55), inert SHA-256 custody receipts live in src/custody-receipt.js (robotActuationAuthorized=false, humanReviewRequired=true), and the open-construction-equipment bench bridge remains link-only in docs/LAB_FABRICATION_CONTEXT.md.",
+    "All weekly bio-lab task hours, safety-class assignments, and 8 longevity_links (6 E1_in_vitro_or_correlative literature entries with owner_review_status=pending after separating nad-precursor-translation-limits from oxygen-diffusion-cross-geometry-boundary, plus 2 in_silico_or_synthetic_only entries with owner_review_status=not_applicable_synthetic_or_curriculum; 0 E4) are synthetic illustrative R0 declared assumptions or agent-read evidence-only references; no flight, biological validation, tissue viability, printability, sterility, wet-lab protocol, therapeutic, or physical fabrication readiness is claimed.",
+    "Owner S3 adjudication of all 6 pending empirical longevity_links remains pending human review via non-authorizing examples/settlement-006/owner-s3-worksheet.json (authorizing=false, human_adjudication_required=true, agent_self_sign_forbidden=true); exploratory Research Desk virtual-cell hooks (LUNA EPFL MLBio, CellGemma, Arc State ST/SE, Arc Stack under bioprinting-workbench/research-exchange/1) remain strictly in_silico_or_synthetic_only and unsupported-foreign."
+  ],
+  "generated_by": "node scripts/emit-settlement-006.mjs --out examples/settlement-006/operations-contribution.json --worksheet-out examples/settlement-006/owner-s3-worksheet.json",
+  "longevity_links": [
+    {
+      "approach": "in_vitro_models",
+      "description": "Agent-read literature bounds on culture replicative senescence and senolytic translation limits: Sturm et al. (2019, doi:10.1080/15592294.2019.1626651, PMC6691995; src/cell-evidence.js claim fibroblast-senescence; docs/cell-evidence-audit.json) documents primary human dermal fibroblast growth slowing to a replicative-senescence plateau, paired with senolytic-review-2026 (2026, doi:10.1080/14728222.2026.2738910, PMID 42775553; src/geroscience-evidence.js claim senolytics-translation-limits; docs/geroscience-evidence-audit.json, abstract-only reading) noting aging-versus-tumor model divergence, proliferative-recovery and beneficial senescent-cell off-target risks, compound adverse effects, and the absence of validated clinical trial designs. Evidence-only constraints; no senolytic dosing, therapy, or human efficacy is claimed.",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "cellular_senescence"
+      ],
+      "link_id": "bioprinting-workbench:culture-senescence-and-senolytic-limits",
+      "owner_review_status": "pending",
+      "source_ref": "src/cell-evidence.js"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Primary-text open-access audit of hPSC culture genomic instability, variant selection, and somatic mosaicism boundaries across src/genome-restore.js, src/cell-evidence.js, docs/genome-restore-audit.json, and docs/cell-evidence-audit.json: Merkle et al. (2017, doi:10.1038/nature22312, PMC5427175) on TP53-mutant clone expansion across hPSC passages; Halliwell et al. (2020, doi:10.1016/j.stemcr.2020.04.004, PMC7355123) on culture nucleoside supplementation reducing replication-stress markers without reversing existing mutations; Kurashima et al. (2024, doi:10.1038/s44319-024-00207-5, PMC11387781) on mouse ES fork-acceleration miscoordination (adverse finding) and single-line human iPSC nuance; and Waldvogel et al. (2024, doi:10.1038/s41576-024-00715-z, PMC11408116) on post-zygotic clonal mosaicism showing no single original genome exists to write back (periodic write-back remains theory-only). Evidence-only reference context; no mutation-reversal, cancer-prevention, or graft-safety claim is made.",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "genomic_instability"
+      ],
+      "link_id": "bioprinting-workbench:hpsc-genomic-instability-selection-audit",
+      "owner_review_status": "pending",
+      "source_ref": "src/genome-restore.js"
+    },
+    {
+      "approach": "tissue_engineering",
+      "description": "Synthetic in-silico Krogh-cylinder (src/vascular-supply.js), 1D slab (src/oxygen.js, src/oxygen-handoff.js), and 3D box (src/oxygen3d.js) oxygen-diffusion plus construct filament-geometry and laminar capillary nozzle-shear (src/nozzle-shear.js) models illustrating mass-transport spacing constraints for tissue-engineering scaffolds. Purely synthetic model arithmetic; not biologically calibrated and claims no tissue viability or printability.",
+      "evidence_depth": "in_silico_or_synthetic_only",
+      "evidence_level": "in_silico_model",
+      "hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "bioprinting-workbench:krogh-slab-vascular-diffusion-model",
+      "owner_review_status": "not_applicable_synthetic_or_curriculum",
+      "source_ref": "src/vascular-supply.js"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Species-separated literature context on DNA methylation dynamics and partial reprogramming boundaries: Sturm et al. (2019, doi:10.1080/15592294.2019.1626651, PMC6691995; src/cell-evidence.js; docs/cell-evidence-audit.json) on accelerated methylation signatures in cultured human fibroblasts; Horvath (2013, doi:10.1186/gb-2013-14-10-r115, PMID 24138928; src/geroscience-evidence.js claim methylation-age-clock; docs/geroscience-evidence-audit.json, abstract-only reading) on a correlational multi-tissue DNA methylation age predictor; and Ocampo et al. (2016, doi:10.1016/j.cell.2016.11.052, PMID 27984723; src/aging-evidence.js claims reprogramming-in-vitro-age and reprogramming-in-vivo-mouse; docs/aging-evidence-audit.json, abstract-only reading) on mouse-only cyclic OSKM expression while noting full reprogramming erases cell identity. Epigenetic clocks are correlational readouts and do not demonstrate functional rejuvenation; mouse findings are never transferred to human outcomes.",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "epigenetic_alterations"
+      ],
+      "link_id": "bioprinting-workbench:methylation-clock-and-reprogramming-limits",
+      "owner_review_status": "pending",
+      "source_ref": "src/aging-evidence.js"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "Agent-run abstract-only reading of Harrison et al. (2009, doi:10.1038/nature08221, PMID 19587680; src/geroscience-evidence.js source rapamycin-2009, claim rapamycin-lifespan-mice; docs/geroscience-evidence-audit.json) reporting late-life rapamycin mTOR-pathway inhibition extending median and maximal lifespan in genetically heterogeneous mice across three independent test sites (14% female and 9% male increase at the 90%-mortality point), while leaving open cancer postponement versus aging-mechanism retardation. Strictly mouse-only scope and abstract-only agent reading (conservatively graded E1_in_vitro_or_correlative pending full-text and owner S3 adjudication); no human healthspan, lifespan, safety, or dosing claim is made.",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "deregulated_nutrient_sensing"
+      ],
+      "link_id": "bioprinting-workbench:mtor-rapamycin-mouse-boundary",
+      "owner_review_status": "pending",
+      "source_ref": "src/geroscience-evidence.js"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "Agent-run abstract-only reading of nad-review-2026 (2026, doi:10.2174/0113895575469704260805105227, PMID 42669985; src/geroscience-evidence.js source nad-review-2026, claim nad-precursor-limits; verbatim abstract audit in docs/geroscience-evidence-audit.json) noting that narrative review literature links aging NAD+ depletion to mitochondrial dysfunction and metabolic/inflammatory alterations while human translation of NAD+ precursors (NMN, NR) faces pharmacokinetic instability, tissue-specific bioavailability constraints, and variable clinical responses. Cleanly separated in settlement-006 from synthetic oxygen-diffusion comparisons; conservatively graded E1_in_vitro_or_correlative pending full-text and owner S3 review with no supplementation, dosing, or clinical benefit claimed.",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "mitochondrial_dysfunction"
+      ],
+      "link_id": "bioprinting-workbench:nad-precursor-translation-limits",
+      "owner_review_status": "pending",
+      "source_ref": "src/geroscience-evidence.js"
+    },
+    {
+      "approach": "in_vitro_models",
+      "description": "Purely synthetic in-silico oxygen-transport boundary comparison coupling 1D slab (src/oxygen.js), 3D box (src/oxygen3d.js), and Krogh-cylinder (src/vascular-supply.js) models with the deterministic cross-geometry normalized shape comparator (src/oxygen-handoff-compare.js) against the self-contained vendored sphere fixture tests/fixtures/oxygen-handoff/organoid-sphere-handoff.json (SHA-256 5a0fe1fa8a100a01849e23f80b26a4302b0302218876f3b85cb47b38947bad55; geometriesEquivalent=false, biologicallyCalibrated=false, thresholdNotHypoxia=true). Cleanly separated in settlement-006 from empirical NAD+ literature (moved to bioprinting-workbench:nad-precursor-translation-limits). Purely synthetic transport arithmetic; no mitochondrial bioenergetics simulation, hypoxia calibration, tissue viability, or printability is claimed.",
+      "evidence_depth": "in_silico_or_synthetic_only",
+      "evidence_level": "in_silico_model",
+      "hallmarks": [
+        "mitochondrial_dysfunction"
+      ],
+      "link_id": "bioprinting-workbench:oxygen-diffusion-cross-geometry-boundary",
+      "owner_review_status": "not_applicable_synthetic_or_curriculum",
+      "source_ref": "src/oxygen-handoff-compare.js"
+    },
+    {
+      "approach": "tissue_engineering",
+      "description": "Cited open-access literature context from four fetched sources (Mansouri & Leipzig 2021; Seymour et al. 2022; Yeo et al. 2023; Zhang et al. 2025; verbatim audit in docs/vascular-supply-audit.json) on the 100-200 micrometer oxygen diffusion teaching band, extrusion channel resolution limits (100-300 micrometer channels versus 10-50 micrometer capillaries), and construct-scale modeling boundaries (docs/VASCULAR_SUPPLY.md, src/vascular-supply.js). Evidence-only reference context; no biological or organismal outcome is claimed.",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "bioprinting-workbench:vascular-diffusion-construct-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/VASCULAR_SUPPLY.md"
+    }
+  ],
+  "longevity_note": "Non-clinical scope note: as the sole active bio-lab repository in settlement-006, bioprinting-workbench separates synthetic mass-transport arithmetic from empirical literature by splitting the former settlement-005 combined oxygen/NAD entry into bioprinting-workbench:oxygen-diffusion-cross-geometry-boundary (in_silico_or_synthetic_only, owner_review_status=not_applicable_synthetic_or_curriculum, vendored sphere fixture SHA-256 5a0fe1fa8a100a01849e23f80b26a4302b0302218876f3b85cb47b38947bad55) and bioprinting-workbench:nad-precursor-translation-limits (E1_in_vitro_or_correlative, owner_review_status=pending, citing nad-review-2026 / PMID 42669985 in src/geroscience-evidence.js). Across 8 longevity_links (6 E1_in_vitro_or_correlative with owner_review_status=pending covered by non-authorizing examples/settlement-006/owner-s3-worksheet.json, plus 2 in_silico_or_synthetic_only with owner_review_status=not_applicable_synthetic_or_curriculum; 0 E4), no biological calibration, tissue viability, printability, sterility, wet-lab protocol, human rejuvenation, or physical fabrication readiness is claimed.",
+  "repo": "bioprinting-workbench",
+  "scenario_id": "settlement-006",
+  "scenario_sha256": "ede4fbba0218b1fc2a05c4cf329e0730f952c81094161a45395d13ed16e92ff8",
+  "schema": "operations-contribution/4",
+  "tasks": [
+    {
+      "hours_per_week": "6",
+      "longevity_hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "sterile_technique"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "src/procedure.js",
+      "status": "declared_assumption",
+      "task_id": "bioprinting-workbench:bioink-handling",
+      "title": "Aseptic bioink preparation, cartridge loading, and laminar-hood handling",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "1.5",
+      "longevity_hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship"
+      ],
+      "source_ref": "src/vascular-supply.js",
+      "status": "declared_assumption",
+      "task_id": "bioprinting-workbench:deep-space-krogh-slab-transport-comparison",
+      "title": "In-silico microgravity Krogh-cylinder and 1D slab / 3D box oxygen-transport boundary comparison (software-only)",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "4",
+      "longevity_hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "instrument_operation"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "docs/LAB_FABRICATION_CONTEXT.md",
+      "status": "declared_assumption",
+      "task_id": "bioprinting-workbench:printed-construct-imaging",
+      "title": "Inverted-microscope imaging and geometry QC of printed constructs",
+      "zone_id": "bio-lab"
+    },
+    {
+      "hours_per_week": "5",
+      "longevity_hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "required_skills": [
+        "fine_manipulation_bench"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "site_ids": [
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "src/settlement-multisite.js",
+      "status": "declared_assumption",
+      "task_id": "bioprinting-workbench:printer-prep-nozzle-cleaning",
+      "title": "Bioprinter stage prep, cartridge seating, and nozzle cleaning",
+      "zone_id": "bio-lab"
+    }
+  ],
+  "zone_id": "bio-lab"
+}

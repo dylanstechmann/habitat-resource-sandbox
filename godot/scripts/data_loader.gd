@@ -4,12 +4,19 @@ extends Node
 
 const DATA_PATH := "res://data/walkthrough-scene.json"
 const EXPECTED_SCHEMA := "habitat-resource-sandbox/godot-walkthrough-data/1"
+const OVERLAY_DATA_PATH := "res://data/settlement-006-overlay.json"
+const EXPECTED_OVERLAY_SCHEMA := "habitat-resource-sandbox/godot-settlement-006-overlay/1"
 
 var scene_data: Dictionary = {}
 var sites_by_id: Dictionary = {}
 var zones_by_id: Dictionary = {}
 var load_error: String = ""
 var is_loaded: bool = false
+
+var overlay_data: Dictionary = {}
+var overlay_sites_by_id: Dictionary = {}
+var has_overlay: bool = false
+var overlay_load_error: String = ""
 
 
 func load_walkthrough_data(path: String = DATA_PATH) -> bool:
@@ -125,3 +132,79 @@ func get_site_by_id(site_id: String) -> Dictionary:
 
 func get_zone_by_id(zone_id: String) -> Dictionary:
 	return zones_by_id.get(zone_id, {})
+
+
+func load_optional_overlay(path: String = OVERLAY_DATA_PATH) -> bool:
+	has_overlay = false
+	overlay_load_error = ""
+	overlay_data = {}
+	overlay_sites_by_id = {}
+
+	if not FileAccess.file_exists(path):
+		return false
+
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		overlay_load_error = "Failed to open overlay JSON: %s (err=%d)" % [path, FileAccess.get_open_error()]
+		return false
+
+	var raw_text := file.get_as_text()
+	file.close()
+
+	var parser := JSON.new()
+	var err := parser.parse(raw_text)
+	if err != OK:
+		overlay_load_error = "Invalid overlay JSON at line %d: %s" % [parser.get_error_line(), parser.get_error_message()]
+		return false
+
+	var parsed: Variant = parser.data
+	if typeof(parsed) != TYPE_DICTIONARY:
+		overlay_load_error = "Overlay JSON root must be a Dictionary"
+		return false
+
+	var root_dict: Dictionary = parsed
+	if str(root_dict.get("schema", "")) != EXPECTED_OVERLAY_SCHEMA:
+		overlay_load_error = "Unexpected overlay schema: %s" % str(root_dict.get("schema", ""))
+		return false
+	if str(root_dict.get("sustainability", "")) != "not_assessed":
+		overlay_load_error = "Overlay invariant failed: sustainability must remain 'not_assessed'"
+		return false
+	if bool(root_dict.get("physical_flight_ready", true)) != false:
+		overlay_load_error = "Overlay invariant failed: physical_flight_ready must remain false"
+		return false
+	if bool(root_dict.get("habitability_assessed", true)) != false:
+		overlay_load_error = "Overlay invariant failed: habitability_assessed must remain false"
+		return false
+
+	var raw_sites: Variant = root_dict.get("sites", [])
+	if typeof(raw_sites) == TYPE_ARRAY:
+		for site_entry in (raw_sites as Array):
+			if typeof(site_entry) == TYPE_DICTIONARY:
+				var sdict: Dictionary = site_entry
+				var sid := str(sdict.get("site_id", ""))
+				if not sid.is_empty():
+					overlay_sites_by_id[sid] = sdict
+
+	overlay_data = root_dict
+	has_overlay = true
+	return true
+
+
+func get_overlay_data() -> Dictionary:
+	return overlay_data
+
+
+func get_overlay_site_by_id(site_id: String) -> Dictionary:
+	return overlay_sites_by_id.get(site_id, {})
+
+
+func get_overlay_allocator() -> Dictionary:
+	return overlay_data.get("allocator_v4", {})
+
+
+func get_overlay_deep_space_trade() -> Dictionary:
+	return overlay_data.get("deep_space_trade", {})
+
+
+func get_overlay_bus_summary() -> Dictionary:
+	return overlay_data.get("bus_closure_summary", {})

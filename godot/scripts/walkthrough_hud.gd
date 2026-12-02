@@ -41,6 +41,7 @@ var _zone_ids: Array = []
 var _active_site_id: String = ""
 var _selected_zone_id: String = ""
 var _metadata_open: bool = false
+var _overlay_open: bool = false
 var _ready_flag: bool = false
 
 var _ui_root: Control
@@ -48,6 +49,7 @@ var _site_dropdown: OptionButton
 var _deferred_btn: Button
 var _mode_btn: Button
 var _metadata_btn: Button
+var _overlay_btn: Button
 var _zone_buttons: Dictionary = {}
 var _zone_detail_label: RichTextLabel
 var _site_header_label: Label
@@ -55,6 +57,8 @@ var _resource_grid: GridContainer
 var _scaling_label: Label
 var _metadata_overlay: ColorRect
 var _metadata_text: RichTextLabel
+var _overlay_modal: ColorRect
+var _overlay_text: RichTextLabel
 
 # Keep references alive for Godot 4 Web JavaScriptBridge callbacks
 var _js_callbacks: Array = []
@@ -81,12 +85,18 @@ func _ready() -> void:
 		return
 
 	_bunker_builder.build_diorama(_data_loader.scene_data, _world_env, _sun_light, _fill_light)
+	_data_loader.load_optional_overlay()
+	if _overlay_btn != null:
+		_overlay_btn.visible = _data_loader.has_overlay
 	_populate_initial_controls()
 
 	if not _site_ids.is_empty():
 		select_site(str(_site_ids[0]))
 	if not _zone_ids.is_empty():
 		select_zone(str(_zone_ids[0]))
+
+	if _data_loader.has_overlay:
+		_populate_overlay_panel()
 
 	_ready_flag = true
 	_sync_web_bridge(true)
@@ -111,10 +121,19 @@ func _input(event: InputEvent) -> void:
 		toggle_metadata()
 		get_viewport().set_input_as_handled()
 		return
-	if key_ev.keycode == KEY_ESCAPE and _metadata_open:
-		set_metadata_open(false)
+	if key_ev.keycode == KEY_O and _data_loader != null and _data_loader.has_overlay:
+		toggle_overlay()
 		get_viewport().set_input_as_handled()
 		return
+	if key_ev.keycode == KEY_ESCAPE:
+		if _metadata_open:
+			set_metadata_open(false)
+			get_viewport().set_input_as_handled()
+			return
+		if _overlay_open:
+			set_overlay_open(false)
+			get_viewport().set_input_as_handled()
+			return
 
 	var site_idx := _keycode_to_site_index(key_ev.keycode)
 	if site_idx >= 0 and site_idx < _site_ids.size():
@@ -248,6 +267,13 @@ func _build_ui() -> void:
 	_metadata_btn.pressed.connect(toggle_metadata)
 	toolbar_hb.add_child(_metadata_btn)
 
+	_overlay_btn = Button.new()
+	_overlay_btn.text = "Trade Study [O]"
+	_overlay_btn.focus_mode = Control.FOCUS_NONE
+	_overlay_btn.visible = false
+	_overlay_btn.pressed.connect(toggle_overlay)
+	toolbar_hb.add_child(_overlay_btn)
+
 	# 2. Left Panel: 10 Zones + Selected Zone Card
 	var left_panel := PanelContainer.new()
 	left_panel.anchor_left = 0.0
@@ -371,7 +397,7 @@ func _build_ui() -> void:
 	_ui_root.add_child(bottom_panel)
 
 	var legend_lbl := Label.new()
-	legend_lbl.text = "Status: [OK] Surplus (Green) | [DEF] Deficit/Limited (Amber) | [EVD] Evidence-Only (Blue) | [N/A] Not Applicable (Gray)   ||   Controls: 1-7 Site | Drag Orbit/Look | Wheel Zoom | WASD Walk | Tab Mode | R Reset | M Bunker Fixture"
+	legend_lbl.text = "Status: [OK] Surplus | [DEF] Deficit/Limited | [EVD] Evidence-Only | [N/A] N/A   ||   Controls: 1-7 Site | Drag Orbit/Look | Wheel Zoom | WASD Walk | Tab Mode | R Reset | M Bunker | O Trade Study"
 	legend_lbl.add_theme_font_size_override("font_size", 11)
 	legend_lbl.add_theme_color_override("font_color", Color(0.84, 0.89, 0.96, 1.0))
 	bottom_panel.add_child(legend_lbl)
@@ -425,6 +451,56 @@ func _build_ui() -> void:
 	_metadata_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_metadata_text.add_theme_font_size_override("normal_font_size", 12)
 	modal_scroll.add_child(_metadata_text)
+
+	# 6. Optional Settlement-006 Trade Study & Allocator v4 Overlay Modal
+	_overlay_modal = ColorRect.new()
+	_overlay_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay_modal.color = Color(0.02, 0.04, 0.08, 0.72)
+	_overlay_modal.visible = false
+	_ui_root.add_child(_overlay_modal)
+
+	var ov_center := CenterContainer.new()
+	ov_center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay_modal.add_child(ov_center)
+
+	var ov_panel := PanelContainer.new()
+	ov_panel.custom_minimum_size = Vector2(820, 580)
+	ov_panel.add_theme_stylebox_override(
+		"panel",
+		_make_panel_style(Color(0.06, 0.10, 0.17, 0.98), Color(0.28, 0.72, 0.88, 0.95), 2, 8)
+	)
+	ov_center.add_child(ov_panel)
+
+	var ov_vb := VBoxContainer.new()
+	ov_vb.add_theme_constant_override("separation", 8)
+	ov_panel.add_child(ov_vb)
+
+	var ov_hb := HBoxContainer.new()
+	ov_vb.add_child(ov_hb)
+
+	var ov_title := Label.new()
+	ov_title.text = "SETTLEMENT-006 TRADE STUDY & LEAST-DISPLACEMENT ALLOCATOR v4 OVERLAY (SYNTHETIC)"
+	ov_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ov_title.add_theme_font_size_override("font_size", 14)
+	ov_title.add_theme_color_override("font_color", Color(0.54, 0.88, 1.0, 1.0))
+	ov_hb.add_child(ov_title)
+
+	var ov_close_btn := Button.new()
+	ov_close_btn.text = "Close [O / Esc]"
+	ov_close_btn.focus_mode = Control.FOCUS_NONE
+	ov_close_btn.pressed.connect(func() -> void: set_overlay_open(false))
+	ov_hb.add_child(ov_close_btn)
+
+	var ov_scroll := ScrollContainer.new()
+	ov_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ov_vb.add_child(ov_scroll)
+
+	_overlay_text = RichTextLabel.new()
+	_overlay_text.bbcode_enabled = true
+	_overlay_text.fit_content = true
+	_overlay_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_overlay_text.add_theme_font_size_override("normal_font_size", 12)
+	ov_scroll.add_child(_overlay_text)
 
 
 func _populate_initial_controls() -> void:
@@ -557,6 +633,8 @@ func select_site(site_id: String) -> void:
 	_refresh_site_panel(site)
 	_refresh_zone_buttons(site)
 	_refresh_zone_detail()
+	if _data_loader.has_overlay:
+		_populate_overlay_panel()
 	_sync_web_bridge(false)
 
 
@@ -584,9 +662,177 @@ func toggle_metadata() -> void:
 
 func set_metadata_open(open: bool) -> void:
 	_metadata_open = open
+	if _metadata_open and _overlay_open:
+		_overlay_open = false
+		if _overlay_modal != null:
+			_overlay_modal.visible = false
 	if _metadata_overlay != null:
 		_metadata_overlay.visible = _metadata_open
 	_sync_web_bridge(false)
+
+
+func toggle_overlay() -> void:
+	if _data_loader == null or not _data_loader.has_overlay:
+		set_overlay_open(false)
+		return
+	set_overlay_open(not _overlay_open)
+
+
+func set_overlay_open(open: bool) -> void:
+	if _data_loader == null or not _data_loader.has_overlay:
+		_overlay_open = false
+	else:
+		_overlay_open = open
+	if _overlay_open and _metadata_open:
+		_metadata_open = false
+		if _metadata_overlay != null:
+			_metadata_overlay.visible = false
+	if _overlay_modal != null:
+		_overlay_modal.visible = _overlay_open
+	if _overlay_open:
+		_populate_overlay_panel()
+	_sync_web_bridge(false)
+
+
+func _populate_overlay_panel() -> void:
+	if _overlay_text == null or _data_loader == null or not _data_loader.has_overlay:
+		return
+	var ov: Dictionary = _data_loader.get_overlay_data()
+	var alloc_v4: Dictionary = _data_loader.get_overlay_allocator()
+	var ds: Dictionary = _data_loader.get_overlay_deep_space_trade()
+	var bus_sum: Dictionary = _data_loader.get_overlay_bus_summary()
+	var active_ov: Dictionary = _data_loader.get_overlay_site_by_id(_active_site_id)
+
+	var lines: Array = []
+	lines.append("[color=#fbbf24][b]STANDING BOUNDARIES:[/b] non_habitable=%s | habitability_assessed=%s | physical_flight_ready=%s | sustainability=%s | %s[/color]" % [
+		str(ov.get("non_habitable", true)),
+		str(ov.get("habitability_assessed", false)),
+		str(ov.get("physical_flight_ready", false)),
+		str(ov.get("sustainability", "not_assessed")),
+		str(ov.get("gates_status", "BG-001..015 UNRESOLVED")),
+	])
+
+	if not active_ov.is_empty():
+		var ab: Dictionary = active_ov.get("allocator_baseline", {})
+		lines.append("\n[color=#7dd3fc][b]ACTIVE SITE TRADE SNAPSHOT — %s (%s)[/b][/color]" % [
+			str(active_ov.get("title", _active_site_id)),
+			_active_site_id,
+		])
+		lines.append("  • Allocator v4 (stationary-first): demand=%s h/wk, auto=%s, crew=%s (auto_frac=%s) | humanoid=%s (legacy std=%s), fab_bay=%s h/wk" % [
+			str(ab.get("total_demand_hours", "")),
+			str(ab.get("automated_hours", "")),
+			str(ab.get("crew_hours", "")),
+			str(ab.get("automation_fraction", "")),
+			str(ab.get("humanoid_hours", "")),
+			str(ab.get("legacy_standard_humanoid_hours", "")),
+			str(ab.get("fabrication_bay_hours", "")),
+		])
+		lines.append("  • Charging saved vs legacy standard (base / targeted / full): %s / %s / %s kWh/wk | targeted relief added: +%s h/wk" % [
+			str(ab.get("baseline_charging_saved_vs_legacy_kwh_per_week", "0")),
+			str(ab.get("targeted_charging_saved_vs_legacy_kwh_per_week", "0")),
+			str(ab.get("full_charging_saved_vs_legacy_kwh_per_week", "0")),
+			str(ab.get("targeted_relief_added_hours", "0")),
+		])
+		var bus_var: Variant = active_ov.get("bus_closure", null)
+		if typeof(bus_var) == TYPE_DICTIONARY:
+			var bus: Dictionary = bus_var
+			lines.append("  • 6-Habitat Bus Closure (+8%% thermal): adj_demand=%s kWh/d, coupled_deficit=%s kWh/d (+%s kWh/d thermal) -> %s kWe inc (%s kWe post-4.0 LED; LED 4.0 closes %s%%)" % [
+				str(bus.get("adjusted_demand_kwh_per_day", "")),
+				str(bus.get("coupled_deficit_kwh_per_day", "")),
+				str(bus.get("thermal_overhead_kwh_per_day", "")),
+				str(bus.get("coupled_incremental_continuous_kwe", "")),
+				str(bus.get("post_led_4p0_incremental_continuous_kwe", "")),
+				str(bus.get("led_4p0_deficit_closed_pct", "")),
+			])
+			lines.append("  • Dark-period storage (%sh): %s kg Li-ion | Primary arch: [code]%s[/code]" % [
+				str(bus.get("dark_period_hours", "")),
+				str(bus.get("dark_period_li_ion_pack_mass_kg", "")),
+				str(bus.get("primary_generation_architecture", "")),
+			])
+
+	lines.append("\n[color=#7dd3fc][b]1. 6-HABITAT SHARED ELECTRICAL BUS CLOSURE (+8% Thermal Coupling)[/b][/color]")
+	lines.append("  • %s" % str(bus_sum.get("key_takeaway", "")))
+	for s_var in ov.get("sites", []):
+		if typeof(s_var) != TYPE_DICTIONARY:
+			continue
+		var sdict: Dictionary = s_var
+		var b_var: Variant = sdict.get("bus_closure", null)
+		if typeof(b_var) != TYPE_DICTIONARY:
+			continue
+		var bdict: Dictionary = b_var
+		if not bool(bdict.get("is_enclosed_habitat", false)):
+			continue
+		lines.append("  • [b]%s[/b]: deficit %s kWh/d -> %s kWe inc (%s kWe @ 4.0 LED) | battery %s kg | %s" % [
+			str(sdict.get("site_id", "")),
+			str(bdict.get("coupled_deficit_kwh_per_day", "")),
+			str(bdict.get("coupled_incremental_continuous_kwe", "")),
+			str(bdict.get("post_led_4p0_incremental_continuous_kwe", "")),
+			str(bdict.get("dark_period_li_ion_pack_mass_kg", "")),
+			str(bdict.get("primary_generation_architecture", "")),
+		])
+
+	lines.append("\n[color=#7dd3fc][b]2. DEEP-SPACE RADIATOR & O2 CLOSURE TRADE (physical_flight_ready=%s)[/b][/color]" % str(ds.get("physical_flight_ready", false)))
+	var pr_range: Array = ds.get("passive_delta_dry_mass_range_kg", [])
+	var pr_range_str := "%s..%s kg" % [str(pr_range[0]), str(pr_range[1])] if pr_range.size() >= 2 else "n/a"
+	lines.append("  • Passive 290 K radiator dominates vapor-compression heat pumps across all sinks (%s): delta dry mass %s (0 kW compressor); augmented heat=%s kW." % [
+		str(ds.get("passive_290k_dominates_heat_pump", true)),
+		pr_range_str,
+		str(ds.get("active_14_repo_augmented_heat_load_kw", "")),
+	])
+	for pc_var in ds.get("passive_cases", []):
+		if typeof(pc_var) == TYPE_DICTIONARY:
+			var pc: Dictionary = pc_var
+			lines.append("    - T_sink=%s K: A_req(+L4)=%s m2, margin@50m2=%s kW, delta_m@10kg/m2=%s kg (%s%% m_dry)" % [
+				str(pc.get("sink_temperature_k", "")),
+				str(pc.get("augmented_required_area_m2", "")),
+				str(pc.get("augmented_margin_at_50m2_kw", "")),
+				str(pc.get("augmented_delta_dry_mass_10kg_m2_kg", "")),
+				str(pc.get("augmented_delta_dry_mass_10kg_m2_pct_of_m_dry", "")),
+			])
+	lines.append("  • O2 Closure: CO2 stoichiometric ceiling=%s%% | water-matched breakeven=%s%% O2 (%s d) | tank-only alt=%s kg dry (%s kg wet @ 450s/3.2km/s)" % [
+		str(ds.get("o2_stoichiometric_ceiling_pct", "")),
+		str(ds.get("o2_water_matched_breakeven_pct", "")),
+		str(ds.get("o2_water_matched_endurance_days", "")),
+		str(ds.get("tank_only_extra_dry_mass_kg", "")),
+		str(ds.get("tank_only_hydrolox_3p2kms_wet_mass_kg", "")),
+	])
+
+	var inv: Dictionary = alloc_v4.get("stationary_first_invariants", {})
+	var lon: Dictionary = alloc_v4.get("longevity_summary", {})
+	lines.append("\n[color=#7dd3fc][b]3. LEAST-DISPLACEMENT ALLOCATOR v4 (%s)[/b][/color]" % str(alloc_v4.get("primary_tie_break_mode", "")))
+	lines.append("  • %d active repos, %d sites, %d units, 0 unallocated | zero fab->hum displacement=%s | fab_bay invariant=%s h/wk | humanoid targeted/full=%s h/wk" % [
+		int(alloc_v4.get("active_repo_count", 14)),
+		int(alloc_v4.get("site_count", 9)),
+		int(alloc_v4.get("task_unit_count", 283)),
+		str(inv.get("zero_fabrication_bay_to_humanoid_displacement", true)),
+		str(inv.get("fabrication_bay_invariant_hours_per_week", "")),
+		str(inv.get("humanoid_targeted_and_full_hours_per_week", "")),
+	])
+	for sc_var in alloc_v4.get("legacy_comparison_scenarios", []):
+		if typeof(sc_var) == TYPE_DICTIONARY:
+			var sc: Dictionary = sc_var
+			lines.append("    - %s: hum %s (std %s), fab %s (std %s), saved [b]%s kWh/wk[/b] (crew delta %s)" % [
+				str(sc.get("scenario_name", "")),
+				str(sc.get("primary_humanoid_hours", "")),
+				str(sc.get("legacy_standard_humanoid_hours", "")),
+				str(sc.get("primary_fabrication_bay_hours", "")),
+				str(sc.get("legacy_standard_fabrication_bay_hours", "")),
+				str(sc.get("charging_saved_vs_legacy_kwh_per_week", "")),
+				str(sc.get("crew_hours_delta", "0")),
+			])
+	lines.append("  • Longevity Coverage: %d links (%d pending, %d reviewed, %d NA) | %d/12 hallmarks (%d non-thin, %d thin, %d E4)" % [
+		int(lon.get("unique_link_count", 39)),
+		int(lon.get("owner_review_pending_count", 34)),
+		int(lon.get("owner_reviewed_count", 0)),
+		int(lon.get("owner_review_not_applicable_count", 5)),
+		int(lon.get("covered_hallmark_count", 12)),
+		int(lon.get("non_thin_hallmark_count", 7)),
+		int(lon.get("thin_hallmark_count", 5)),
+		int(lon.get("e4_claimed_hallmark_count", 0)),
+	])
+
+	lines.append("\n[b]Disclaimer:[/b] %s" % str(ov.get("disclaimer", "")))
+	_overlay_text.text = "\n".join(PackedStringArray(lines))
 
 
 func _refresh_site_panel(site: Dictionary) -> void:
@@ -812,6 +1058,8 @@ func _build_bridge_state() -> Dictionary:
 		"selectedZoneVisualStatus": str(zstate.get("visual_status", "")),
 		"cameraMode": _camera_controller.camera_mode,
 		"metadataOpen": _metadata_open,
+		"overlayAvailable": _data_loader.has_overlay,
+		"overlayOpen": _overlay_open,
 		"siteCount": _site_ids.size(),
 		"zoneCount": _zone_ids.size(),
 		"deferredSites": deferred_ids,
@@ -839,12 +1087,14 @@ func _sync_web_bridge(register_callbacks: bool) -> void:
 			var cb_mode := JavaScriptBridge.create_callback(_on_js_set_camera_mode)
 			var cb_reset := JavaScriptBridge.create_callback(_on_js_reset_view)
 			var cb_meta := JavaScriptBridge.create_callback(_on_js_toggle_metadata)
-			_js_callbacks = [cb_site, cb_zone, cb_mode, cb_reset, cb_meta]
+			var cb_overlay := JavaScriptBridge.create_callback(_on_js_toggle_overlay)
+			_js_callbacks = [cb_site, cb_zone, cb_mode, cb_reset, cb_meta, cb_overlay]
 			js_obj.selectSite = cb_site
 			js_obj.selectZone = cb_zone
 			js_obj.setCameraMode = cb_mode
 			js_obj.resetView = cb_reset
 			js_obj.toggleMetadata = cb_meta
+			js_obj.toggleOverlay = cb_overlay
 
 
 func _on_js_select_site(args: Array) -> void:
@@ -868,3 +1118,7 @@ func _on_js_reset_view(_args: Array) -> void:
 
 func _on_js_toggle_metadata(_args: Array) -> void:
 	toggle_metadata()
+
+
+func _on_js_toggle_overlay(_args: Array) -> void:
+	toggle_overlay()
