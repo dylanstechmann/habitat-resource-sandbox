@@ -1,0 +1,316 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "base-editing-evidence",
+      "reason": "Complementary primary-source evidence-grading, Owner-S3 worksheet, and virtual-cell boundary alignment covering genomic_instability (0 curated rows in geroscience-compound-atlas)."
+    },
+    {
+      "on_repo": "bioprinting-workbench",
+      "reason": "Complementary active bio-lab tissue-engineering context for structural and extracellular-matrix literature boundaries without clinical claims."
+    },
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-007 scenario contract, primary stationary-first tie-break policy, virtual_cell_tool_hooks schema cap, crewed research site profiles, retired-repo lineage, and cross-repository allocation."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Shared active medical-research orchestration and live pure-stdlib request validators (regen vc validate / cellgemma validate / omtx validate) for offline tahoe-x1, cellgemma, omtx, and c2s-scale intake fixtures strictly capped at in_silico_or_synthetic_only."
+    },
+    {
+      "on_repo": "uniStemCourseSimulators",
+      "reason": "Educational STEM curriculum and critical-reading simulator alignment for distinguishing correlative biomarkers and surrogate probability scores from causal aging interventions."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning operations contribution for geroscience-compound-atlas (settlement-007, 14-repo active portfolio, primary tie-break policy prefer_non_humanoid_stationary_first, and strictly capped virtual_cell_tool_hooks). This repository is a public evidence atlas plus a frozen ChEMBL mTOR fingerprint benchmark, calibration and frozen-val recalibration/abstention diagnostics, and constrained molecular generator — not a formulary, medical recommender, or guide for ingestion, cycles, vendors, or stacks. All weekly task hours, virtual-cell intake fixtures, and longevity links are synthetic and illustrative. All 57 active rows in unmodified data/curated/curated_evidence.csv retain displayed grades withheld at E0 pending human full-text source-to-claim review, and all 45 additive dossier entries in docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json carry owner_review_status='pending' and e4_claim_allowed=false. Frozen ChEMBL mTOR classifiers remain unqualified for compound prioritization even after frozen-val Platt, Temperature, or PAV-Isotonic recalibration or Tanimoto abstention (docs/mtor-recalibration-abstention-2026-12-02/recalibration_abstention_audit.json). Virtual-cell tool hooks (tahoe-x1, cellgemma, omtx, c2s-scale) are strictly capped at in_silico_or_synthetic_only and never elevate empirical E1-E4 links. No clinical, wet-lab, therapeutic, habitation, or flight readiness is claimed; BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false.",
+  "gates": [
+    "All 57 active curated evidence rows in unmodified data/curated/curated_evidence.csv remain withheld at displayed grade E0 pending human full-text source-to-claim review (2026-10-07 audit in src/atlas/data/citation_audit.json).",
+    "All 45 additive primary-source dossier entries in docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json (backed by 42 live NCBI PubMed XML SHA-256 receipts + PMC4076149 in docs/hallmark-evidence-dossiers-2026-12-02/FETCH_RECEIPTS.json) carry owner_review_status='pending' and e4_claim_allowed=false (bound in non-authorizing examples/settlement-006/owner-s3-worksheet.json).",
+    "Zero hallmarks claim E4_human_or_lifespan: the 4 historical mouse ITP E4 rows in deregulated_nutrient_sensing remain withheld from active E4 display and epigenetic_alterations is strictly locked at E1_in_vitro_or_correlative (methylation clocks never establish functional tissue recovery).",
+    "Frozen-val mTOR recalibration & Tanimoto abstention audit (docs/mtor-recalibration-abstention-2026-12-02/recalibration_abstention_audit.json, sha256=c23b5fef83be): fitting Platt, 1-parameter Temperature, and PAV Isotonic strictly on the untouched 56-row val partition confirms monotone recalibration preserves near-chance external AUROC (0.5508 Logistic / 0.4736 HGB) and collapsed Murphy resolution (0.0047 / 0.0046), leaving external BSS strictly negative even after Platt reliability reduction (-0.2589 -> -0.1674 Logistic; -0.3696 -> -0.3038 HGB). Tanimoto abstention at tau=0.40 abstains 80.8% of external rows while retained BSS stays negative.",
+    "Four offline_dry_run_fixture virtual_cell_tool_hooks (tahoe-x1, cellgemma, omtx, c2s-scale) under examples/settlement-007/virtual-cell-fixtures/ are strictly capped at in_silico_or_synthetic_only with wet_lab_validation_required=true and clinical_or_therapeutic_authorized=false; they never write back to curated_evidence.csv or elevate E1-E4 links.",
+    "Strict non-formulary boundaries remain active: zero cycles, vendors, stacks, or ingestion guidance; zero coupling to anagen; retired settlement-004 repos stay out of live dependencies; BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready=false, habitability_assessed=false."
+  ],
+  "generated_by": "PYTHONPATH=src python3 -B -m atlas.settlement_007 emit-settlement-007 --out examples/settlement-007/operations-contribution.json",
+  "longevity_links": [
+    {
+      "approach": "pharmacological",
+      "description": "3 active curated rows in data/curated/curated_evidence.csv; historical curator grades: 1x E2, 1x E1, 1x E0; 2026-10-07 title-screen audit: 1x title_unrelated, 1x chembl_not_found, 1x no_identifier (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (3 entries: PMID:18183025, PMID:26147250, PMID:31474573; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Upgraded from settlement-004 E0 gap via verified primary-source replacements for broken rows 10 (CHEMBL768913 HTTP 404) and 25 (PMID:30472097 title_unrelated): Zhang 2019 aged murine and human B-cell adaptive immune rescue via spermidine (PMID:31474573, E3_in_vivo_model), Karaman 2008 quantitative 317-kinase selectivity profiling of dasatinib highlighting broad off-target promiscuity (PMID:18183025, E2_target_engagement), and Laberge 2015 rapamycin paracrine SASP inhibition in mice (PMID:26147250, E3_in_vivo_model). Row 56 (BPC-157 unverified vendor copy) remains strictly E0 with zero longevity evidence; curated_evidence.csv remains unmodified.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "altered_intercellular_communication"
+      ],
+      "link_id": "geroscience-compound-atlas:altered-intercellular-communication-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "9 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 10); historical curator grades: 4x E3, 5x E2; 2026-10-07 title-screen audit: 1x on_topic, 8x title_unrelated (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (5 entries: PMID:18451170, PMID:25754370, PMID:26147250, PMID:26657143, PMID:29988130; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Senolytic and SASP-modulator literature (fisetin, dasatinib, quercetin, navitoclax, rapamycin, curcumin, trametinib). Alongside title-screened fisetin (PMID:30279143), primary-source dossiers verify replacements for 6 broken rows: Xu 2018 D+Q aged mice and human adipose explants (PMID:29988130), Zhu 2015 D+Q preadipocyte selectivity (PMID:25754370), Laberge 2015 rapamycin IL1A/NF-kB SASP suppression (PMID:26147250), Chang 2016 ABT263 senolysis (PMID:26657143), and Tse 2008 ABT-263 BCL-2/BCL-xL target binding (PMID:18451170), with explicit hematologic thrombocytopenia and oncology multi-kinase toxicity boundaries. No clinical or ingestion guidance.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "cellular_senescence"
+      ],
+      "link_id": "geroscience-compound-atlas:cellular-senescence-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "6 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 8); historical curator grades: 4x E3, 2x E2; 2026-10-07 title-screen audit: 1x on_topic, 1x needs_reading, 4x title_unrelated (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (5 entries: PMID:10477620, PMID:23521863, PMID:26809497, PMID:29988130, PMID:32402267; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): SASP and inflammaging cytokine literature (fisetin, dasatinib, quercetin, metformin, 17alpha-estradiol, curcumin). Alongside title-screened fisetin (PMID:30279143), primary-source dossiers replace broken rows via Xu 2018 D+Q combination explants (PMID:29988130), Stout 2017 male-only 17alpha-estradiol adipose/circulating inflammation (PMID:26809497), Moiseeva 2013 AMPK-independent metformin IKK/NF-kB suppression (PMID:23521863), and Bharath 2020 human T-cell Th17 profiling (PMID:32402267), and resolve needs_reading row 49 (PMID:19149749 is a general review with zero curcumin mention; replaced by Jobin 1999 in vitro PMID:10477620 with PAINS and poor-bioavailability caveats).",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "chronic_inflammation"
+      ],
+      "link_id": "geroscience-compound-atlas:chronic-inflammation-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "12 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 16); historical curator grades: 4x E4, 5x E3, 1x E2, 2x E1; 2026-10-07 title-screen audit: 4x on_topic, 3x on_topic_label_differs, 1x needs_reading, 4x title_unrelated (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (4 entries: PMID:16873688, PMID:25526088, PMID:26119340, PMID:28068222; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): mTOR (rapamycin), AMPK (metformin, berberine), SGLT2 (canagliflozin), alpha-glucosidase (acarbose), 17alpha-estradiol, and NAD+-precursor literature (4 historical catalog_grade=E4 mouse ITP lifespan rows remain capped at E3_in_vivo_model because active display withholds E4 pending human full-text review and no human clinical longevity outcome exists). Primary-source dossiers verify replacements for broken rows (Mills 2016 NMN PMID:28068222 without lifespan claim, Slack 2015 Drosophila trametinib PMID:26119340, Pietrocola 2015 spermidine EP300 PMID:25526088) and resolve needs_reading row 46 (PMID:15545992 replaced by Lee 2006 berberine db/db mice PMID:16873688). Frozen 561-compound ChEMBL mTOR classifiers — audited for calibration in docs/mtor-calibration-audit-2026-12-02/calibration_audit.json and tested under frozen-val Platt/Temperature/PAV-Isotonic recalibration plus Tanimoto abstention in docs/mtor-recalibration-abstention-2026-12-02/recalibration_abstention_audit.json — remain unqualified for compound prioritization.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "deregulated_nutrient_sensing"
+      ],
+      "link_id": "geroscience-compound-atlas:deregulated-nutrient-sensing-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "7 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 8); historical curator grades: 4x E3, 2x E2, 1x E1; 2026-10-07 title-screen audit: 2x on_topic, 4x title_unrelated, 1x not_found (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (5 entries: PMID:15146184, PMID:21258367, PMID:21980451, PMID:32402267, PMID:33634751; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Autophagic and mitophagic flux literature (spermidine, urolithin A, rapamycin, metformin, resveratrol, berberine, fisetin). Alongside title-screened spermidine (PMID:27841876) and urolithin A (PMID:27400265), primary-source dossiers replace broken rapamycin and metformin citations via Majumder 2011 (PMID:21980451, with negative timing boundary showing failure once plaques and tangles are established), Ravikumar 2004 (PMID:15146184), Kim 2011 AMPK/mTOR-ULK1 signaling (PMID:21258367), and Bharath 2020 metformin aged T-cell autophagy (PMID:32402267), anchored by Klionsky 2021 autophagy assay guidelines (PMID:33634751) requiring lysosomal-turnover flux controls (e.g., bafilomycin A1) rather than static LC3-II buildup.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "disabled_macroautophagy"
+      ],
+      "link_id": "geroscience-compound-atlas:disabled-macroautophagy-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "1 active curated row in data/curated/curated_evidence.csv; historical curator grades: 1x E3; 2026-10-07 title-screen audit: 1x on_topic (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (3 entries: PMID:28826469, PMID:31332389, PMID:33619379; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Diversified beyond single-edge acarbose mouse row 42 (PMID:31195972 and PMID:30728281) via three independent non-acarbose aging microbiome primary studies: Smith 2017 killifish young-donor gut microbiota transfer (PMID:28826469, teleost model with aquatic housing and antibiotic caveats), Barcena 2019 wild-type FMT in progeroid mice (PMID:31332389, progeria rather than wild-type aging, diet/cohousing caveats), and Wilmanski 2021 human microbiome uniqueness cohort (PMID:33619379, E1 observational association confounded by diet, medication, and reverse causation). Does not establish causal human longevity intervention.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "dysbiosis"
+      ],
+      "link_id": "geroscience-compound-atlas:dysbiosis-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "1 active curated row in data/curated/curated_evidence.csv; historical curator grades: 1x E1; 2026-10-07 title-screen audit: 1x title_unrelated (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (5 entries: PMID:24025773, PMID:31496122, PMID:31767039, PMID:37034474, PMID:38243142; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Priority 2 biomarker-boundary dossier strictly capped at E1_in_vitro_or_correlative (epigenetic clocks do not establish functional tissue recovery): Bell 2019 methylation-clock challenges and cell-type confounding (PMID:31767039), Kabacik 2022 primary human-cell decoupling from senescence/telomeres/genomic instability (PMID:37034474), Ying 2024 causality-enriched DamAge/AdaptAge showing existing clocks are not enriched for causal CpGs (PMID:38243142), Fahy 2019 uncontrolled n=9 multi-drug TRIIM confounding case study (PMID:31496122, cannot isolate metformin), and Abad 2013 in vivo OSKM reprogramming teratoma safety limit (PMID:24025773, E0 limit). data/curated/curated_evidence.csv row 22 (broken PMID:32130836) remains unmodified and withheld at E0 pending owner review.",
+      "evidence_depth": "E1_in_vitro_or_correlative",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "epigenetic_alterations"
+      ],
+      "link_id": "geroscience-compound-atlas:epigenetic-alterations-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "2 active curated rows in data/curated/curated_evidence.csv; historical curator grades: 1x E3, 1x E2; 2026-10-07 title-screen audit: 1x title_unrelated, 1x not_found (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (4 entries: PMID:15146184, PMID:20376313, PMID:31474573, PMID:33317695; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Closes Priority 1 settlement-004 E0 gap via verified primary-source replacements for broken rows 5 (not_found) and 24 (title_unrelated): Zhang 2019 spermidine eIF5A hypusination and TFEB translation in aged mice and old human B cells (PMID:31474573, E3_in_vivo_model), Alsaleh 2020 aged human T-cell eIF5A/TFEB autophagy (PMID:33317695, E2_target_engagement), Ravikumar 2004 rapamycin/CCI-779 polyglutamine aggregate clearance in fly and mouse models (PMID:15146184, E3_in_vivo_model), and Spilman 2010 rapamycin PDAPP Abeta42 reduction (PMID:20376313, E3_in_vivo_model, bounded by Majumder 2011 timing failure). data/curated/curated_evidence.csv rows 5 and 24 remain unmodified and withheld at E0 pending owner review.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "loss_of_proteostasis"
+      ],
+      "link_id": "geroscience-compound-atlas:loss-of-proteostasis-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "9 active curated rows in data/curated/curated_evidence.csv; historical curator grades: 4x E3, 4x E2, 1x E1; 2026-10-07 title-screen audit: 4x on_topic, 1x needs_reading, 2x title_unrelated, 1x not_found, 1x chembl_not_found (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (3 entries: PMID:18285556, PMID:24360282, PMID:32694802; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Mitophagy, complex I, and bioenergetic literature (urolithin A, metformin, resveratrol, nicotinamide riboside, NMN, 17alpha-estradiol, berberine, quercetin). Resolves needs_reading row 37 via Gomes 2013 (PMID:24360282; PMC4076149 reports 1-week IP NMN restored gastrocnemius biochemical OXPHOS markers in 22-month-old mice while explicitly reporting no improvement in muscle strength), replaces broken row 45 with Andreux 2019 (PMID:32694802, 4-week human urolithin A safety/biomarker signature only, E2_target_engagement), and replaces broken row 47 with Turner 2008 berberine complex I inhibition (PMID:18285556). Complements 2026-10-09 primary-source SS-31, MOTS-c, and SLU-PP-915 audits (no clinical efficacy claimed).",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "mitochondrial_dysfunction"
+      ],
+      "link_id": "geroscience-compound-atlas:mitochondrial-dysfunction-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "3 active curated rows in data/curated/curated_evidence.csv (archived Phase 0-4 REPORT.md table listed 4); historical curator grades: 3x E3; 2026-10-07 title-screen audit: 1x on_topic, 2x title_unrelated (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (2 entries: PMID:19934433, PMID:26657143; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Aged stem-cell pool preservation literature (nicotinamide riboside, rapamycin, navitoclax). Alongside title-screened nicotinamide riboside (PMID:27127236), primary-source dossiers replace both broken rows via Chen 2009 rapamycin aged murine HSC self-renewal and vaccination rescue (PMID:19934433) and Chang 2016 ABT263 senescent HSC/MuSC clearance in mice (PMID:26657143), with explicit murine-model, rapamycin trade-off, and BCL-xL thrombocytopenia safety limits.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "stem_cell_exhaustion"
+      ],
+      "link_id": "geroscience-compound-atlas:stem-cell-exhaustion-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    },
+    {
+      "approach": "pharmacological",
+      "description": "2 active curated rows in data/curated/curated_evidence.csv; historical curator grades: 1x E1, 1x E0; 2026-10-07 title-screen audit: 1x needs_reading, 1x no_identifier (all active displayed curated_evidence.csv grades remain withheld at E0 pending owner review). 2026-12-02 live PubMed dossier (6 entries: PMID:11387197, PMID:12034875, PMID:12937682, PMID:22585399, PMID:25409313, PMID:29335378; owner_review_status=pending, e4_claim_allowed=false; bound in examples/settlement-006/owner-s3-worksheet.json): Closes Priority 1 settlement-004 E0 gap via verified primary-source telomerase biology: Bernardes de Jesus 2012 murine AAV9-mTERT gene therapy (PMID:22585399, E3_in_vivo_model, viral gene therapy requiring catalytically active TERT — NOT Epitalon and NOT an oral compound), paired with primary constitutive-mTERT oncogenesis negative controls (Artandi 2002 mammary carcinomas PMID:12034875 and Gonzalez-Suarez 2001 epidermal tumorigenesis PMID:11387197, both E0 safety limits) and telomere assay-denominator limits (Gutierrez-Rodrigues 2014 qPCR-vs-TRF discordance PMID:25409313 and Lai 2018 shortest-telomere limits PMID:29335378). Resolves needs_reading row 57 (PMID:14501183 is a female SHR mouse study with zero human-fibroblast telomerase evidence); curated_evidence.csv Epitalon rows 57-58 remain unmodified and withheld at E0 pending owner review.",
+      "evidence_depth": "E3_in_vivo_model",
+      "evidence_level": "literature_evidence_only",
+      "hallmarks": [
+        "telomere_attrition"
+      ],
+      "link_id": "geroscience-compound-atlas:telomere-attrition-literature",
+      "owner_review_status": "pending",
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json"
+    }
+  ],
+  "longevity_note": "Cross-verified bookkeeping combining unmodified data/curated/curated_evidence.csv (57 active rows: 55 across 11 of 12 scenario.json hallmarks, 0 for genomic_instability, 2 atlas-only ecm_fibrosis) x src/atlas/data/citation_audit.json (2026-10-07 screen: 18 title-screened, 37 failed/needs_reading, 2 no_identifier; all 57 displayed grades withheld at E0) with the additive 2026-12-02 live PubMed dossier study (45 entries backed by 42 HTTP-200 XML receipts + PMC4076149 in docs/hallmark-evidence-dossiers-2026-12-02/FETCH_RECEIPTS.json), the frozen mTOR calibration audit (docs/mtor-calibration-audit-2026-12-02/calibration_audit.json), and the settlement-007 frozen-val recalibration and Tanimoto abstention diagnostic (docs/mtor-recalibration-abstention-2026-12-02/recalibration_abstention_audit.json). Evidence depths remain strictly capped at E3_in_vivo_model (0 E4_human_or_lifespan claims) with epigenetic_alterations hard-capped at E1_in_vitro_or_correlative: 10 hallmarks at E3_in_vivo_model and 1 hallmark at E1_in_vitro_or_correlative, all with owner_review_status='pending'. The 4 virtual_cell_tool_hooks (tahoe-x1, cellgemma, omtx, c2s-scale) are strictly capped at in_silico_or_synthetic_only and never count toward empirical E1-E4 links.",
+  "repo": "geroscience-compound-atlas",
+  "scenario_id": "settlement-007",
+  "scenario_sha256": "c116fd948ed6bd31aa4b4f4145330ab20ae06b77cb656273a021050c145ab475",
+  "schema": "operations-contribution/5",
+  "tasks": [
+    {
+      "hours_per_week": "2.5",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "cellular_senescence",
+        "chronic_inflammation",
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy",
+        "dysbiosis",
+        "epigenetic_alterations",
+        "loss_of_proteostasis",
+        "mitochondrial_dysfunction",
+        "stem_cell_exhaustion",
+        "telomere_attrition"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "src/atlas/data/citation_audit.json",
+      "status": "declared_assumption",
+      "task_id": "geroscience-compound-atlas:evidence-edge-citation-audit-verification",
+      "title": "Automated evidence-edge, citation-audit, and PubMed-receipt provenance verification",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "docs/mtor-recalibration-abstention-2026-12-02/recalibration_abstention_audit.json",
+      "status": "declared_assumption",
+      "task_id": "geroscience-compound-atlas:frozen-mtor-benchmark-regression-audit",
+      "title": "Frozen ChEMBL mTOR val-recalibration, Tanimoto abstention, and intake-fixture audit",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "2",
+      "longevity_hallmarks": [
+        "altered_intercellular_communication",
+        "cellular_senescence",
+        "chronic_inflammation",
+        "deregulated_nutrient_sensing",
+        "disabled_macroautophagy",
+        "dysbiosis",
+        "epigenetic_alterations",
+        "loss_of_proteostasis",
+        "mitochondrial_dysfunction",
+        "stem_cell_exhaustion",
+        "telomere_attrition"
+      ],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "docs/hallmark-evidence-dossiers-2026-12-02/DOSSIERS.json",
+      "status": "declared_assumption",
+      "task_id": "geroscience-compound-atlas:human-evidence-grade-claim-adjudication",
+      "title": "Human S3 evidence-grade, primary-source dossier, and claim-boundary adjudication",
+      "zone_id": "medical-research"
+    }
+  ],
+  "virtual_cell_tool_hooks": [
+    {
+      "adapter_status": "offline_dry_run_fixture",
+      "clinical_or_therapeutic_authorized": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "hook_id": "geroscience-compound-atlas:c2s-scale-intake",
+      "modality": "cell_sentence_transcriptomic_llm",
+      "model_family": "c2s-scale",
+      "notes": "Offline c2s-scale-request/1 dry-run intake fixture anchored read-only to curated MTOR/SRC/BCL2/PRKAA1/EP300 pathways and senescence-vs-inflammation boundary controls (CDKN1A/CDKN2A vs IL1A/IL6) plus CHEMBL575929 guard. Strictly in_silico_or_synthetic_only; never elevates hallmark grades.",
+      "source_ref": "examples/settlement-007/virtual-cell-fixtures/c2s-scale-geroscience-intake.json",
+      "wet_lab_validation_required": true
+    },
+    {
+      "adapter_status": "offline_dry_run_fixture",
+      "clinical_or_therapeutic_authorized": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "hook_id": "geroscience-compound-atlas:cellgemma-intake",
+      "modality": "single_cell_perturbation_and_residual_deg_lm",
+      "model_family": "cellgemma",
+      "notes": "Offline cellgemma-perturbation-request/1 dry-run intake fixture anchored read-only to curated Rapamycin/MTOR (CHEMBL2842) and companion SRC/BCL2/PRKAA1/EP300 markers with CHEMBL575929 false-positive and inflammatory specificity controls. Strictly in_silico_or_synthetic_only.",
+      "source_ref": "examples/settlement-007/virtual-cell-fixtures/cellgemma-geroscience-intake.json",
+      "wet_lab_validation_required": true
+    },
+    {
+      "adapter_status": "offline_dry_run_fixture",
+      "clinical_or_therapeutic_authorized": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "hook_id": "geroscience-compound-atlas:omtx-lula-intake",
+      "modality": "hosted_biomolecular_structure_and_affinity_surrogate",
+      "model_family": "omtx",
+      "notes": "Offline omtx-screen-request/1 (lula-2) dry-run intake fixture anchored to human mTOR FRB fragment (CHEMBL2842/P42345), curated Rapamycin, canonical CHEMBL575929 high-confidence FP negative control (p=0.9997, pChEMBL=5.22), and Metformin/Spermidine non-mTOR comparators. Opt-in HTTPS only via regen omtx.",
+      "source_ref": "examples/settlement-007/virtual-cell-fixtures/omtx-mtor-lula-intake.json",
+      "wet_lab_validation_required": true
+    },
+    {
+      "adapter_status": "offline_dry_run_fixture",
+      "clinical_or_therapeutic_authorized": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "hook_id": "geroscience-compound-atlas:tahoe-x1-intake",
+      "modality": "small_molecule_single_cell_perturbation_foundation",
+      "model_family": "tahoe-x1",
+      "notes": "Offline tahoe-x1-request/1 (Tx1-1B) dry-run intake fixture anchored read-only to curated Rapamycin (MTOR), Dasatinib (SRC), Navitoclax (BCL2), Metformin (PRKAA1), Spermidine (EP300), canonical CHEMBL575929 FP control, and DMSO vehicle. Strictly in_silico_or_synthetic_only; wet-lab validation required.",
+      "source_ref": "examples/settlement-007/virtual-cell-fixtures/tahoe-x1-geroscience-intake.json",
+      "wet_lab_validation_required": true
+    }
+  ],
+  "zone_id": "medical-research"
+}

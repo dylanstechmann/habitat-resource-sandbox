@@ -58,6 +58,7 @@ var _scaling_label: Label
 var _metadata_overlay: ColorRect
 var _metadata_text: RichTextLabel
 var _overlay_modal: ColorRect
+var _overlay_title_label: Label
 var _overlay_text: RichTextLabel
 
 # Keep references alive for Godot 4 Web JavaScriptBridge callbacks
@@ -452,7 +453,7 @@ func _build_ui() -> void:
 	_metadata_text.add_theme_font_size_override("normal_font_size", 12)
 	modal_scroll.add_child(_metadata_text)
 
-	# 6. Optional Settlement-006 Trade Study & Allocator v4 Overlay Modal
+	# 6. Optional Trade Study Overlay Modal (settlement-007 v2 with settlement-006 v1 fallback)
 	_overlay_modal = ColorRect.new()
 	_overlay_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_overlay_modal.color = Color(0.02, 0.04, 0.08, 0.72)
@@ -478,12 +479,12 @@ func _build_ui() -> void:
 	var ov_hb := HBoxContainer.new()
 	ov_vb.add_child(ov_hb)
 
-	var ov_title := Label.new()
-	ov_title.text = "SETTLEMENT-006 TRADE STUDY & LEAST-DISPLACEMENT ALLOCATOR v4 OVERLAY (SYNTHETIC)"
-	ov_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ov_title.add_theme_font_size_override("font_size", 14)
-	ov_title.add_theme_color_override("font_color", Color(0.54, 0.88, 1.0, 1.0))
-	ov_hb.add_child(ov_title)
+	_overlay_title_label = Label.new()
+	_overlay_title_label.text = "SETTLEMENT-006 TRADE STUDY & LEAST-DISPLACEMENT ALLOCATOR v4 OVERLAY (SYNTHETIC)"
+	_overlay_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_overlay_title_label.add_theme_font_size_override("font_size", 14)
+	_overlay_title_label.add_theme_color_override("font_color", Color(0.54, 0.88, 1.0, 1.0))
+	ov_hb.add_child(_overlay_title_label)
 
 	var ov_close_btn := Button.new()
 	ov_close_btn.text = "Close [O / Esc]"
@@ -702,9 +703,17 @@ func _populate_overlay_panel() -> void:
 	var ds: Dictionary = _data_loader.get_overlay_deep_space_trade()
 	var bus_sum: Dictionary = _data_loader.get_overlay_bus_summary()
 	var active_ov: Dictionary = _data_loader.get_overlay_site_by_id(_active_site_id)
+	var is_v2: bool = _data_loader.is_overlay_v2()
+
+	if _overlay_title_label != null:
+		if is_v2:
+			_overlay_title_label.text = "SETTLEMENT-007 TRADE STUDY, TRANSIENT BUS & VIRTUAL-CELL OVERLAY (SYNTHETIC)"
+		else:
+			_overlay_title_label.text = "SETTLEMENT-006 TRADE STUDY & LEAST-DISPLACEMENT ALLOCATOR v4 OVERLAY (SYNTHETIC)"
 
 	var lines: Array = []
-	lines.append("[color=#fbbf24][b]STANDING BOUNDARIES:[/b] non_habitable=%s | habitability_assessed=%s | physical_flight_ready=%s | sustainability=%s | %s[/color]" % [
+	lines.append("[color=#fbbf24][b]STANDING BOUNDARIES (%s):[/b] non_habitable=%s | habitability_assessed=%s | physical_flight_ready=%s | sustainability=%s | %s[/color]" % [
+		str(ov.get("scenario_id", "settlement-006")),
 		str(ov.get("non_habitable", true)),
 		str(ov.get("habitability_assessed", false)),
 		str(ov.get("physical_flight_ready", false)),
@@ -718,7 +727,8 @@ func _populate_overlay_panel() -> void:
 			str(active_ov.get("title", _active_site_id)),
 			_active_site_id,
 		])
-		lines.append("  • Allocator v4 (stationary-first): demand=%s h/wk, auto=%s, crew=%s (auto_frac=%s) | humanoid=%s (legacy std=%s), fab_bay=%s h/wk" % [
+		lines.append("  • Allocator %s (stationary-first): demand=%s h/wk, auto=%s, crew=%s (auto_frac=%s) | humanoid=%s (legacy std=%s), fab_bay=%s h/wk" % [
+			str(alloc_v4.get("allocator_version", "v4")),
 			str(ab.get("total_demand_hours", "")),
 			str(ab.get("automated_hours", "")),
 			str(ab.get("crew_hours", "")),
@@ -748,6 +758,18 @@ func _populate_overlay_panel() -> void:
 				str(bus.get("dark_period_hours", "")),
 				str(bus.get("dark_period_li_ion_pack_mass_kg", "")),
 				str(bus.get("primary_generation_architecture", "")),
+			])
+		var tb_site_var: Variant = active_ov.get("transient_bus_storage", null)
+		if typeof(tb_site_var) == TYPE_DICTIONARY:
+			var tbs: Dictionary = tb_site_var
+			var hyb_rng: Array = tbs.get("hybrid_20_to_30kwe_li_ion_mass_range_kg", [])
+			var hyb_str := "%s..%s kg" % [str(hyb_rng[0]), str(hyb_rng[1])] if hyb_rng.size() >= 2 else "n/a"
+			lines.append("  • Transient Bus Dispatch (%sh cycle): pure PV=%s kg (+%s%% vs s006 static) | hybrid 20-30 kWe=%s | 43 kWe fission 48h failover=%s kg" % [
+				str(tbs.get("cycle_hours", "")),
+				str(tbs.get("transient_pure_pv_li_ion_pack_mass_kg", "")),
+				str(tbs.get("transient_pure_pv_penalty_vs_s6_static_pct", "")),
+				hyb_str,
+				str(tbs.get("fission_43kwe_48h_failover_li_ion_kg", "")),
 			])
 
 	lines.append("\n[color=#7dd3fc][b]1. 6-HABITAT SHARED ELECTRICAL BUS CLOSURE (+8% Thermal Coupling)[/b][/color]")
@@ -799,7 +821,10 @@ func _populate_overlay_panel() -> void:
 
 	var inv: Dictionary = alloc_v4.get("stationary_first_invariants", {})
 	var lon: Dictionary = alloc_v4.get("longevity_summary", {})
-	lines.append("\n[color=#7dd3fc][b]3. LEAST-DISPLACEMENT ALLOCATOR v4 (%s)[/b][/color]" % str(alloc_v4.get("primary_tie_break_mode", "")))
+	lines.append("\n[color=#7dd3fc][b]3. LEAST-DISPLACEMENT ALLOCATOR %s (%s)[/b][/color]" % [
+		str(alloc_v4.get("allocator_version", "v4")),
+		str(alloc_v4.get("primary_tie_break_mode", "")),
+	])
 	lines.append("  • %d active repos, %d sites, %d units, 0 unallocated | zero fab->hum displacement=%s | fab_bay invariant=%s h/wk | humanoid targeted/full=%s h/wk" % [
 		int(alloc_v4.get("active_repo_count", 14)),
 		int(alloc_v4.get("site_count", 9)),
@@ -830,6 +855,98 @@ func _populate_overlay_panel() -> void:
 		int(lon.get("thin_hallmark_count", 5)),
 		int(lon.get("e4_claimed_hallmark_count", 0)),
 	])
+
+	if is_v2:
+		var pb: Dictionary = _data_loader.get_overlay_pyrolysis_bosch_trade()
+		if not pb.is_empty():
+			lines.append("\n[color=#7dd3fc][b]4. DEEP-SPACE >50%% O2 PYROLYSIS / PPA / BOSCH TRADE (settlement-007, physical_flight_ready=%s)[/b][/color]" % [
+				str(pb.get("physical_flight_ready", false)),
+			])
+			lines.append("  • Water-matched %s%% O2: partial PPA (f_PPA=%s%%) achieves 0 kg solid C at %s kg dry mass @50K (vs %s kg tank-only; beats_tank=%s); Mode A deposits %s kg/180d C." % [
+				str(pb.get("water_matched_o2_recovery_pct", "")),
+				str(pb.get("water_matched_partial_ppa_ch4_split_pct", "")),
+				str(pb.get("water_matched_partial_ppa_50k_dry_mass_258d_kg", "")),
+				str(pb.get("s6_tank_only_50pct_extra_dry_mass_258d_kg", "")),
+				str(pb.get("water_matched_partial_ppa_beats_tank_only_258d_50k", true)),
+				str(pb.get("water_matched_mode_a_solid_c_180d_kg", "")),
+			])
+			lines.append("  • Full PPA caps at %s%% O2; %s%% CO2 ceiling (PPA feasible=%s) forces solid C: Mode A %s kg/180d or Bosch %s kg/180d (%d regimes, %d feasible / %d infeasible)." % [
+				str(pb.get("ppa_max_o2_recovery_pct", "")),
+				str(pb.get("co2_stoichiometric_ceiling_pct", "")),
+				str(pb.get("co2_ceiling_ppa_feasible", false)),
+				str(pb.get("co2_ceiling_mode_a_solid_c_180d_kg", "")),
+				str(pb.get("co2_ceiling_mode_b_solid_c_180d_kg", "")),
+				int(pb.get("regime_count", 6)),
+				int(pb.get("feasible_case_count", 14)),
+				int(pb.get("infeasible_case_count", 2)),
+			])
+			for reg_var in pb.get("regimes", []):
+				if typeof(reg_var) == TYPE_DICTIONARY:
+					var reg: Dictionary = reg_var
+					lines.append("    - %s (%s%% O2): alpha=%s%%, f_PPA=%s%%, PPA_feasible=%s, endurance=%s d" % [
+						str(reg.get("regime_id", "")),
+						str(reg.get("o2_recovery_pct", "")),
+						str(reg.get("required_ch4_h2_recovery_pct_alpha", "")),
+						str(reg.get("required_ppa_ch4_split_pct", "")),
+						str(reg.get("ppa_stoichiometrically_feasible", false)),
+						str(reg.get("coupled_transit_endurance_days", "")),
+					])
+
+		var tb: Dictionary = _data_loader.get_overlay_transient_bus_trade()
+		if not tb.is_empty():
+			lines.append("\n[color=#7dd3fc][b]5. MOON (708h) & MARS (720h) TRANSIENT FISSION-VS-HYBRID BUS STORAGE (habitability_assessed=%s)[/b][/color]" % [
+				str(tb.get("habitability_assessed", false)),
+			])
+			lines.append("  • Hourly shared_bus.dispatch() across %d sites (%d cases, %d shortfall stress cases; %d womb interface scenarios)." % [
+				int(tb.get("site_count", 2)),
+				int(tb.get("total_dispatch_case_count", 26)),
+				int(tb.get("nonzero_shortfall_case_count", 8)),
+				int(tb.get("womb_interface_scenario_count", 28)),
+			])
+			for ts_var in tb.get("sites", []):
+				if typeof(ts_var) == TYPE_DICTIONARY:
+					var ts: Dictionary = ts_var
+					var hr: Array = ts.get("hybrid_20_to_30kwe_li_ion_mass_range_kg", [])
+					var hr_str := "%s..%s kg" % [str(hr[0]), str(hr[1])] if hr.size() >= 2 else "n/a"
+					lines.append("    - [b]%s[/b] (%sh): s006 static %s kg -> transient PV %s kg (+%s%%) | hybrid 20-30 kWe %s | 43 kWe fission 48h failover %s kg (N+1 %s kg)" % [
+						str(ts.get("site_id", "")),
+						str(ts.get("cycle_hours", "")),
+						str(ts.get("s6_static_li_ion_pack_mass_kg", "")),
+						str(ts.get("transient_pure_pv_li_ion_pack_mass_kg", "")),
+						str(ts.get("transient_pure_pv_penalty_vs_s6_static_pct", "")),
+						hr_str,
+						str(ts.get("fission_43kwe_48h_failover_li_ion_kg", "")),
+						str(ts.get("fission_43kwe_n_plus_1_li_ion_kg", "")),
+					])
+
+		var vc: Dictionary = _data_loader.get_overlay_virtual_cell_readiness()
+		if not vc.is_empty():
+			var doms: Dictionary = vc.get("domain_coverage", {})
+			var d_reg: Dictionary = doms.get("regenerative_anti_aging", {})
+			var d_bio: Dictionary = doms.get("bioprinting", {})
+			var d_cos: Dictionary = doms.get("cosmetic_hair_iris_mouth", {})
+			lines.append("\n[color=#7dd3fc][b]6. VIRTUAL-CELL ADAPTER READINESS (CAP=%s)[/b][/color]" % [
+				str(vc.get("evidence_depth_cap", "in_silico_or_synthetic_only")),
+			])
+			lines.append("  • %d dry-run hooks across %d repos & %d/9 canonical adapters (all_9=%s) | wet_lab_required=%s | clinical_authorized=%s | empirical_links_added=%d" % [
+				int(vc.get("total_hook_count", 35)),
+				int(vc.get("populated_repo_count", 6)),
+				int(vc.get("canonical_adapter_covered_count", 9)),
+				str(vc.get("all_9_canonical_adapters_covered", true)),
+				str(vc.get("all_wet_lab_validation_required", true)),
+				str(vc.get("clinical_or_therapeutic_authorized", false)),
+				int(vc.get("counted_toward_empirical_longevity_links", 0)),
+			])
+			lines.append("  • Domains: regenerative/anti-aging (%d repos, %d hooks), bioprinting (%d repo, %d hooks), cosmetic hair/iris/mouth (%d repos, %d hooks) | epigenetic_alterations locked at [code]%s[/code]." % [
+				int(d_reg.get("repo_count", 3)),
+				int(d_reg.get("hook_count_non_disjoint", 17)),
+				int(d_bio.get("repo_count", 1)),
+				int(d_bio.get("hook_count_non_disjoint", 4)),
+				int(d_cos.get("repo_count", 3)),
+				int(d_cos.get("hook_count_non_disjoint", 23)),
+				str(vc.get("epigenetic_alterations_locked_depth", "E1_in_vitro_or_correlative")),
+			])
+			lines.append("  • Adapters: %s" % _join_str_list(vc.get("canonical_adapters", [])))
 
 	lines.append("\n[b]Disclaimer:[/b] %s" % str(ov.get("disclaimer", "")))
 	_overlay_text.text = "\n".join(PackedStringArray(lines))
@@ -1060,6 +1177,8 @@ func _build_bridge_state() -> Dictionary:
 		"metadataOpen": _metadata_open,
 		"overlayAvailable": _data_loader.has_overlay,
 		"overlayOpen": _overlay_open,
+		"overlayVersion": _data_loader.overlay_version,
+		"overlaySchema": _data_loader.overlay_schema,
 		"siteCount": _site_ids.size(),
 		"zoneCount": _zone_ids.size(),
 		"deferredSites": deferred_ids,
