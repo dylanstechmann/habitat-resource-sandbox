@@ -1,0 +1,2329 @@
+{
+  "building_gates_status": "BG-001..015 UNRESOLVED",
+  "disclaimer": "AI-assisted personal hobby and learning transient Moon (708 h) and Mars (720 h) shared-bus storage dispatch study (settlement-007; agent-run analysis; owner review pending). Executes the repository's real shared_bus.dispatch() engine over deterministic hourly profiles built from frozen examples/settlement-006/habitat-bus-closure-study.json and examples/shared-bus-profiles.json without modifying any upstream artifact. All solar irradiance curves, dust-storm blackout ramps, reactor scram windows, Li-ion pack sizing parameters, LED shedding schedules, and dimensionless womb support-interface exports are synthetic and illustrative. BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, habitability_assessed remains false, and physical_flight_ready remains false. No construction, habitation, life-support, electrical, nuclear, agronomic, or clinical readiness is claimed.",
+  "dispatch_engine": {
+    "function": "shared_bus.dispatch",
+    "module": "shared_bus.py",
+    "parameter_status": "declared_assumption",
+    "priority": [
+      "air_scrubbing",
+      "water_treatment",
+      "thermal_rejection",
+      "base_autonomy",
+      "farm_lighting",
+      "collection",
+      "maintenance_lift"
+    ],
+    "step_hours": "1",
+    "storage_discharge_efficiency": "0.9",
+    "storage_pack_specific_energy_kwh_per_kg": "0.2",
+    "storage_usable_dod": "0.8",
+    "thermal_kwh_per_rejected_kwh": "0.08"
+  },
+  "generated_by": "python3 -B transient_bus_storage_study.py emit --out examples/settlement-007/transient-bus-storage-study.json --csv-out examples/settlement-007/transient-bus-storage-study.csv --womb-out examples/settlement-007/transient-bus-womb-input.json",
+  "habitability_assessed": false,
+  "owner_review_status": "pending",
+  "physical_flight_ready": false,
+  "scenario_id": "settlement-007",
+  "schema": "transient-bus-storage-study/1",
+  "sites": [
+    {
+      "cases": [
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_n_plus_1",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5416.2",
+              "served_kwh": "5416.2",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2238.20209",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Dual N+1 continuous 43 kWe gross surface fission with 24 h startup/peaking Li-ion buffer (0 scram hours).",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30444",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "30215.728212",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "1024.262073",
+            "initial_storage_kwh": "1024.262073",
+            "li_ion_mass_reduction_vs_s6_static_pct": "93.220338",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "93.848892",
+            "li_ion_pack_mass_kg": "7112.931062",
+            "min_storage_kwh": "1024.262073",
+            "nameplate_capacity_kwh": "1422.586212",
+            "overflow_curtailed_kwh": "228.271788",
+            "usable_capacity_kwh": "1024.262073"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_fission_43kwe_n_plus_1"
+        },
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_scram_24h_24h_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5416.2",
+              "served_kwh": "5416.2",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2238.20209",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Single 43 kWe fission reactor with 24 h scram (h=360..383) bridged cleanly by 24 h failover battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "29412",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "30215.728212",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 24,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "104.46346",
+            "initial_storage_kwh": "1024.262073",
+            "li_ion_mass_reduction_vs_s6_static_pct": "93.220338",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "93.848892",
+            "li_ion_pack_mass_kg": "7112.931062",
+            "min_storage_kwh": "0.0001",
+            "nameplate_capacity_kwh": "1422.586212",
+            "overflow_curtailed_kwh": "116.070401",
+            "usable_capacity_kwh": "1024.262073"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_fission_43kwe_scram_24h_24h_batt"
+        },
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_scram_48h_48h_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5416.2",
+              "served_kwh": "5416.2",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2238.20209",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Single 43 kWe fission reactor with 48 h scram (h=360..407) bridged cleanly by 48 h failover battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "28380",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "30215.728212",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 48,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "96.725433",
+            "initial_storage_kwh": "2048.524046",
+            "li_ion_mass_reduction_vs_s6_static_pct": "86.440677",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "87.697785",
+            "li_ion_pack_mass_kg": "14225.861431",
+            "min_storage_kwh": "0.000099",
+            "nameplate_capacity_kwh": "2845.172286",
+            "overflow_curtailed_kwh": "116.070401",
+            "usable_capacity_kwh": "2048.524046"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_fission_43kwe_scram_48h_48h_batt"
+        },
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_scram_48h_24h_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "1416",
+              "served_kwh": "1368.0001",
+              "unserved_kwh": "47.9999"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "18431.85935",
+              "unserved_kwh": "646.731907"
+            },
+            "collection": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "531.330105",
+              "served_kwh": "513.318915",
+              "unserved_kwh": "18.01119"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "5416.2",
+              "served_kwh": "5232.6",
+              "unserved_kwh": "183.6"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "473.40476",
+              "served_kwh": "457.357141",
+              "unserved_kwh": "16.047619"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2162.330832",
+              "unserved_kwh": "75.871257"
+            },
+            "water_treatment": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "1062",
+              "served_kwh": "1026",
+              "unserved_kwh": "36"
+            }
+          },
+          "description": "Single 43 kWe reactor experiencing 48 h scram (h=360..407) with only 24 h battery; depletes at h=384.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": 384,
+            "generation_kwh": "28380",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "29191.466338",
+            "service_fraction": "0.966102",
+            "shortfall_ratio": "0.033898",
+            "unserved_kwh": "1024.261874"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 48,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "96.725334",
+            "initial_storage_kwh": "1024.262073",
+            "li_ion_mass_reduction_vs_s6_static_pct": "93.220338",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "93.848892",
+            "li_ion_pack_mass_kg": "7112.931062",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "1422.586212",
+            "overflow_curtailed_kwh": "116.070401",
+            "usable_capacity_kwh": "1024.262073"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": true,
+            "maintenance_crossing": true,
+            "reserve_crossing": true,
+            "thermal_crossing": true
+          },
+          "womb_scenario": "moon-subsurface_fission_43kwe_scram_48h_24h_batt"
+        },
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_scram_48h_24h_batt_shed",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": 392,
+              "requested_kwh": "1416",
+              "served_kwh": "1384",
+              "unserved_kwh": "32"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": 391,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "18620.489489",
+              "unserved_kwh": "458.101767"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "495.307725",
+              "served_kwh": "495.307725",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5049",
+              "served_kwh": "5049",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "441.309522",
+              "served_kwh": "441.309522",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": 391,
+              "requested_kwh": "2203.37668",
+              "served_kwh": "2163.359602",
+              "unserved_kwh": "40.017079"
+            },
+            "water_treatment": {
+              "first_unserved_hour": 392,
+              "requested_kwh": "1062",
+              "served_kwh": "1038",
+              "unserved_kwh": "24"
+            }
+          },
+          "description": "Single 43 kWe reactor 48 h scram + 24 h battery + emergency shedding of farm LEDs/collection/maintenance during scram; delays shortfall by ~7 h.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": 391,
+            "generation_kwh": "28380",
+            "requested_kwh": "29745.585184",
+            "served_kwh": "29191.466338",
+            "service_fraction": "0.981371",
+            "shortfall_ratio": "0.018629",
+            "unserved_kwh": "554.118846"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 48,
+          "shedding_policy": "scram_window_shed_led_collection_maintenance",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "96.725334",
+            "initial_storage_kwh": "1024.262073",
+            "li_ion_mass_reduction_vs_s6_static_pct": "93.220338",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "93.848892",
+            "li_ion_pack_mass_kg": "7112.931062",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "1422.586212",
+            "overflow_curtailed_kwh": "116.070401",
+            "usable_capacity_kwh": "1024.262073"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": true,
+            "maintenance_crossing": false,
+            "reserve_crossing": true,
+            "thermal_crossing": true
+          },
+          "womb_scenario": "moon-subsurface_fission_43kwe_scram_48h_24h_batt_shed"
+        },
+        {
+          "architecture_group": "hybrid_fission_pv_battery",
+          "base_fission_kwe": "20",
+          "case_id": "hybrid_20kwe_fission_pv_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5416.2",
+              "served_kwh": "5416.2",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2238.20209",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Hybrid 20 kWe continuous base fission + cyclic daytime PV (peak 71.242791 kWe) + right-sized cyclic Li-ion peaking battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30215.728228",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "30215.728212",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "71.242791",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "410.165605",
+            "initial_storage_kwh": "410.165589",
+            "li_ion_mass_reduction_vs_s6_static_pct": "41.433182",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "46.863011",
+            "li_ion_pack_mass_kg": "61445.800691",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "12289.160138",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "8848.195299"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_hybrid_20kwe_fission_pv_batt"
+        },
+        {
+          "architecture_group": "hybrid_fission_pv_battery",
+          "base_fission_kwe": "25",
+          "case_id": "hybrid_25kwe_fission_pv_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5416.2",
+              "served_kwh": "5416.2",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2238.20209",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Hybrid 25 kWe continuous base fission + cyclic daytime PV (peak 55.535034 kWe) + right-sized cyclic Li-ion peaking battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30215.728224",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "30215.728212",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "55.535034",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "319.731448",
+            "initial_storage_kwh": "319.731436",
+            "li_ion_mass_reduction_vs_s6_static_pct": "54.346114",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "58.578764",
+            "li_ion_pack_mass_kg": "47898.104096",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "9579.620819",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "6897.32699"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_hybrid_25kwe_fission_pv_batt"
+        },
+        {
+          "architecture_group": "hybrid_fission_pv_battery",
+          "base_fission_kwe": "30",
+          "case_id": "hybrid_30kwe_fission_pv_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5416.2",
+              "served_kwh": "5416.2",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2238.20209",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Hybrid 30 kWe continuous base fission + cyclic daytime PV (peak 39.827276 kWe) + right-sized cyclic Li-ion peaking battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30215.728221",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "30215.728212",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "39.827276",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "229.297292",
+            "initial_storage_kwh": "229.297283",
+            "li_ion_mass_reduction_vs_s6_static_pct": "67.259047",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "70.294516",
+            "li_ion_pack_mass_kg": "34350.407501",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "6870.0815",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "4946.45868"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_hybrid_30kwe_fission_pv_batt"
+        },
+        {
+          "architecture_group": "hybrid_fission_pv_battery",
+          "base_fission_kwe": "25",
+          "case_id": "hybrid_25kwe_undersized_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "17554.892927",
+              "unserved_kwh": "1523.69833"
+            },
+            "collection": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "531.330105",
+              "served_kwh": "398.497579",
+              "unserved_kwh": "132.832526"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "5416.2",
+              "served_kwh": "4062.15",
+              "unserved_kwh": "1354.05"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "473.40476",
+              "served_kwh": "355.05357",
+              "unserved_kwh": "118.35119"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2238.20209",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Hybrid 25 kWe base fission + daytime PV with 50% undersized battery; hits mid-dark shortfall while 25 kWe base keeps air/water/thermal 100% served.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": 531,
+            "generation_kwh": "30215.728224",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "27086.796166",
+            "service_fraction": "0.896447",
+            "shortfall_ratio": "0.103553",
+            "unserved_kwh": "3128.932046"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "55.535034",
+          "scram_duration_hours": 0,
+          "shedding_policy": "priority_dispatch_auto_shed",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "0",
+            "initial_storage_kwh": "3448.663495",
+            "li_ion_mass_reduction_vs_s6_static_pct": "77.173057",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "79.289382",
+            "li_ion_pack_mass_kg": "23949.052048",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "4789.81041",
+            "overflow_curtailed_kwh": "6577.595554",
+            "usable_capacity_kwh": "3448.663495"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": true,
+            "reserve_crossing": true,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_hybrid_25kwe_undersized_batt"
+        },
+        {
+          "architecture_group": "pure_pv_li_ion",
+          "base_fission_kwe": "0",
+          "case_id": "pure_pv_li_ion_led_2p4_baseline",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5416.2",
+              "served_kwh": "5416.2",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "2238.20209",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Pure PV + right-sized cyclic Li-ion at baseline 2.4 umol/J LEDs (quantifying hourly twilight/ramp storage penalty vs settlement-006 static estimate).",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30215.728242",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "30215.728212",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "134.073819",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "771.902231",
+            "initial_storage_kwh": "771.902201",
+            "li_ion_mass_reduction_vs_s6_static_pct": "-10.218549",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "0",
+            "li_ion_pack_mass_kg": "115636.58707",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "23127.317414",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "16651.668538"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_pure_pv_li_ion_led_2p4_baseline"
+        },
+        {
+          "architecture_group": "pure_pv_li_ion",
+          "base_fission_kwe": "0",
+          "case_id": "pure_pv_li_ion_led_4p0_upgrade",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "3249.72",
+              "served_kwh": "3249.72",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2064.88369",
+              "served_kwh": "2064.88369",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Pure PV + cyclic Li-ion with 4.0 umol/J LED upgrade (-73.44 kWh/d direct, -79.3152 kWh/d thermal-coupled).",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "27875.92984",
+            "requested_kwh": "27875.929812",
+            "served_kwh": "27875.929812",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "4",
+          "peak_pv_kwe": "123.69162",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "712.128871",
+            "initial_storage_kwh": "712.128843",
+            "li_ion_mass_reduction_vs_s6_static_pct": "-1.683617",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "7.743644",
+            "li_ion_pack_mass_kg": "106682.101529",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "21336.420306",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "15362.22262"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_pure_pv_li_ion_led_4p0_upgrade"
+        },
+        {
+          "architecture_group": "pure_pv_li_ion",
+          "base_fission_kwe": "0",
+          "case_id": "pure_pv_li_ion_led_4p0_dark_shed",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1416",
+              "served_kwh": "1416",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "19078.591256",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "531.330105",
+              "served_kwh": "531.330105",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1624.86",
+              "served_kwh": "1624.86",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "473.40476",
+              "served_kwh": "473.40476",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1934.89489",
+              "served_kwh": "1934.89489",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1062",
+              "served_kwh": "1062",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Pure PV + cyclic Li-ion with 4.0 umol/J LEDs AND 100% dark-period farm_lighting shedding (imposes crop dark-stress agronomic boundary).",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "26121.081038",
+            "requested_kwh": "26121.081012",
+            "served_kwh": "26121.081012",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "4",
+          "peak_pv_kwe": "115.904971",
+          "scram_duration_hours": 0,
+          "shedding_policy": "dark_period_100pct_farm_led_shed",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "761.051963",
+            "initial_storage_kwh": "761.051937",
+            "li_ion_mass_reduction_vs_s6_static_pct": "9.284199",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "17.694614",
+            "li_ion_pack_mass_kg": "95175.138933",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "19035.027787",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "13705.220006"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "moon-subsurface_pure_pv_li_ion_led_4p0_dark_shed"
+        },
+        {
+          "architecture_group": "pure_pv_li_ion",
+          "base_fission_kwe": "0",
+          "case_id": "pure_pv_undersized_half_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "1416",
+              "served_kwh": "1062.000016",
+              "unserved_kwh": "353.999984"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "19078.591256",
+              "served_kwh": "14308.943442",
+              "unserved_kwh": "4769.647814"
+            },
+            "collection": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "531.330105",
+              "served_kwh": "398.497579",
+              "unserved_kwh": "132.832526"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "5416.2",
+              "served_kwh": "4062.15",
+              "unserved_kwh": "1354.05"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "473.40476",
+              "served_kwh": "355.05357",
+              "unserved_kwh": "118.35119"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "2238.20209",
+              "served_kwh": "1678.651567",
+              "unserved_kwh": "559.550522"
+            },
+            "water_treatment": {
+              "first_unserved_hour": 531,
+              "requested_kwh": "1062",
+              "served_kwh": "796.5",
+              "unserved_kwh": "265.5"
+            }
+          },
+          "description": "Pure PV (2.4 umol/J LEDs) with 50% undersized Li-ion bank; depletes mid-dark with full priority-cascade life-support crossings.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": 531,
+            "generation_kwh": "30215.728242",
+            "requested_kwh": "30215.728212",
+            "served_kwh": "22661.796174",
+            "service_fraction": "0.75",
+            "shortfall_ratio": "0.25",
+            "unserved_kwh": "7553.932037"
+          },
+          "horizon_hours": 708,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "134.073819",
+          "scram_duration_hours": 0,
+          "shedding_policy": "priority_dispatch_auto_shed",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "0",
+            "initial_storage_kwh": "8325.834269",
+            "li_ion_mass_reduction_vs_s6_static_pct": "44.890726",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "50",
+            "li_ion_pack_mass_kg": "57818.293535",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "11563.658707",
+            "overflow_curtailed_kwh": "15879.766337",
+            "usable_capacity_kwh": "8325.834269"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": true,
+            "maintenance_crossing": true,
+            "reserve_crossing": true,
+            "thermal_crossing": true
+          },
+          "womb_scenario": "moon-subsurface_pure_pv_undersized_half_batt"
+        }
+      ],
+      "cycle_hours": 708,
+      "habitat_archetype": "lunar-lava-tube",
+      "hybrid_20_to_30kwe_li_ion_mass_range_kg": [
+        "34350.407501",
+        "61445.800691"
+      ],
+      "hybrid_20_to_30kwe_reduction_vs_s6_static_pct_range": [
+        "41.433182",
+        "67.259047"
+      ],
+      "profile_label": "708h_lunar_synodic_cycle_354h_half_sine_sunlit_plus_354h_night",
+      "s6_steady_state_reference": {
+        "coupled_total_continuous_kwe": "42.677582",
+        "coupled_total_demand_kwh_per_day": "1024.261973",
+        "static_dark_period_li_ion_pack_mass_kg": "104915.722958",
+        "static_dark_period_usable_storage_kwh": "15107.864106"
+      },
+      "site_id": "moon-subsurface",
+      "transient_pure_pv_penalty_vs_s6_static_pct": "10.218549",
+      "womb_missing_channels_audit_scenario": "moon-subsurface_fission_43kwe_scram_48h_telemetry_dropout"
+    },
+    {
+      "cases": [
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_n_plus_1",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5508",
+              "served_kwh": "5508",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2275.722941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Dual N+1 continuous 43 kWe gross surface fission with 24 h startup/peaking Li-ion buffer (0 scram hours).",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30960",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "30722.259701",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "1024.075423",
+            "initial_storage_kwh": "1024.075423",
+            "li_ion_mass_reduction_vs_s6_static_pct": "87.499999",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "89.018331",
+            "li_ion_pack_mass_kg": "7111.634882",
+            "min_storage_kwh": "1024.075423",
+            "nameplate_capacity_kwh": "1422.326976",
+            "overflow_curtailed_kwh": "237.740299",
+            "usable_capacity_kwh": "1024.075423"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_fission_43kwe_n_plus_1"
+        },
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_scram_24h_24h_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5508",
+              "served_kwh": "5508",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2275.722941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Single 43 kWe fission reactor with 24 h scram (h=360..383) bridged cleanly by 24 h failover battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "29928",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "30722.259701",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 24,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "110.945573",
+            "initial_storage_kwh": "1024.075423",
+            "li_ion_mass_reduction_vs_s6_static_pct": "87.499999",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "89.018331",
+            "li_ion_pack_mass_kg": "7111.634882",
+            "min_storage_kwh": "0.0001",
+            "nameplate_capacity_kwh": "1422.326976",
+            "overflow_curtailed_kwh": "118.87015",
+            "usable_capacity_kwh": "1024.075423"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_fission_43kwe_scram_24h_24h_batt"
+        },
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_scram_48h_48h_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5508",
+              "served_kwh": "5508",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2275.722941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Single 43 kWe fission reactor with 48 h scram (h=360..407) bridged cleanly by 48 h failover battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "28896",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "30722.259701",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 48,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "103.020896",
+            "initial_storage_kwh": "2048.150746",
+            "li_ion_mass_reduction_vs_s6_static_pct": "74.999999",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "78.036662",
+            "li_ion_pack_mass_kg": "14223.269069",
+            "min_storage_kwh": "0.000099",
+            "nameplate_capacity_kwh": "2844.653814",
+            "overflow_curtailed_kwh": "118.87015",
+            "usable_capacity_kwh": "2048.150746"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_fission_43kwe_scram_48h_48h_batt"
+        },
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_scram_48h_24h_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "1440",
+              "served_kwh": "1392.0001",
+              "unserved_kwh": "47.9999"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "18753.244603",
+              "unserved_kwh": "646.663607"
+            },
+            "collection": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "494.05713",
+              "served_kwh": "477.588559",
+              "unserved_kwh": "16.468571"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "5508",
+              "served_kwh": "5324.4",
+              "unserved_kwh": "183.6"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "524.57142",
+              "served_kwh": "507.085706",
+              "unserved_kwh": "17.485714"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2199.865509",
+              "unserved_kwh": "75.857431"
+            },
+            "water_treatment": {
+              "first_unserved_hour": 384,
+              "requested_kwh": "1080",
+              "served_kwh": "1044",
+              "unserved_kwh": "36"
+            }
+          },
+          "description": "Single 43 kWe reactor experiencing 48 h scram (h=360..407) with only 24 h battery; depletes at h=384.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": 384,
+            "generation_kwh": "28896",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "29698.184477",
+            "service_fraction": "0.966667",
+            "shortfall_ratio": "0.033333",
+            "unserved_kwh": "1024.075224"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 48,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "103.020796",
+            "initial_storage_kwh": "1024.075423",
+            "li_ion_mass_reduction_vs_s6_static_pct": "87.499999",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "89.018331",
+            "li_ion_pack_mass_kg": "7111.634882",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "1422.326976",
+            "overflow_curtailed_kwh": "118.87015",
+            "usable_capacity_kwh": "1024.075423"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": true,
+            "maintenance_crossing": true,
+            "reserve_crossing": true,
+            "thermal_crossing": true
+          },
+          "womb_scenario": "mars-subsurface_fission_43kwe_scram_48h_24h_batt"
+        },
+        {
+          "architecture_group": "steady_fission",
+          "base_fission_kwe": "43",
+          "case_id": "fission_43kwe_scram_48h_24h_batt_shed",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": 392,
+              "requested_kwh": "1440",
+              "served_kwh": "1408",
+              "unserved_kwh": "32"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": 391,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "18941.854822",
+              "unserved_kwh": "458.053388"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "461.119988",
+              "served_kwh": "461.119988",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5140.8",
+              "served_kwh": "5140.8",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "489.599992",
+              "served_kwh": "489.599992",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": 391,
+              "requested_kwh": "2240.914255",
+              "served_kwh": "2200.809675",
+              "unserved_kwh": "40.10458"
+            },
+            "water_treatment": {
+              "first_unserved_hour": 392,
+              "requested_kwh": "1080",
+              "served_kwh": "1056",
+              "unserved_kwh": "24"
+            }
+          },
+          "description": "Single 43 kWe reactor 48 h scram + 24 h battery + emergency shedding of farm LEDs/collection/maintenance during scram; delays shortfall by ~7 h.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": 391,
+            "generation_kwh": "28896",
+            "requested_kwh": "30252.342445",
+            "served_kwh": "29698.184477",
+            "service_fraction": "0.981682",
+            "shortfall_ratio": "0.018318",
+            "unserved_kwh": "554.157968"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "0",
+          "scram_duration_hours": 48,
+          "shedding_policy": "scram_window_shed_led_collection_maintenance",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "103.020796",
+            "initial_storage_kwh": "1024.075423",
+            "li_ion_mass_reduction_vs_s6_static_pct": "87.499999",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "89.018331",
+            "li_ion_pack_mass_kg": "7111.634882",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "1422.326976",
+            "overflow_curtailed_kwh": "118.87015",
+            "usable_capacity_kwh": "1024.075423"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": true,
+            "maintenance_crossing": false,
+            "reserve_crossing": true,
+            "thermal_crossing": true
+          },
+          "womb_scenario": "mars-subsurface_fission_43kwe_scram_48h_24h_batt_shed"
+        },
+        {
+          "architecture_group": "hybrid_fission_pv_battery",
+          "base_fission_kwe": "20",
+          "case_id": "hybrid_20kwe_fission_pv_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5508",
+              "served_kwh": "5508",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2275.722941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Hybrid 20 kWe continuous base fission + cyclic daytime PV (peak 100.583611 kWe) + right-sized cyclic Li-ion peaking battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30722.259717",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "30722.259701",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "100.583611",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "3176.723365",
+            "initial_storage_kwh": "3176.723348",
+            "li_ion_mass_reduction_vs_s6_static_pct": "39.525983",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "46.871552",
+            "li_ion_pack_mass_kg": "34405.526921",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "6881.105384",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "4954.395877"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_hybrid_20kwe_fission_pv_batt"
+        },
+        {
+          "architecture_group": "hybrid_fission_pv_battery",
+          "base_fission_kwe": "25",
+          "case_id": "hybrid_25kwe_fission_pv_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5508",
+              "served_kwh": "5508",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2275.722941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Hybrid 25 kWe continuous base fission + cyclic daytime PV (peak 78.399122 kWe) + right-sized cyclic Li-ion peaking battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30722.259714",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "30722.259701",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "78.399122",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "2476.072577",
+            "initial_storage_kwh": "2476.072564",
+            "li_ion_mass_reduction_vs_s6_static_pct": "52.863993",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "58.58944",
+            "li_ion_pack_mass_kg": "26817.12316",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "5363.424632",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "3861.665735"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_hybrid_25kwe_fission_pv_batt"
+        },
+        {
+          "architecture_group": "hybrid_fission_pv_battery",
+          "base_fission_kwe": "30",
+          "case_id": "hybrid_30kwe_fission_pv_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5508",
+              "served_kwh": "5508",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2275.722941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Hybrid 30 kWe continuous base fission + cyclic daytime PV (peak 56.214632 kWe) + right-sized cyclic Li-ion peaking battery.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30722.25971",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "30722.259701",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "56.214632",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "1775.42179",
+            "initial_storage_kwh": "1775.421781",
+            "li_ion_mass_reduction_vs_s6_static_pct": "66.202003",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "70.307328",
+            "li_ion_pack_mass_kg": "19228.7194",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "3845.74388",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "2768.935594"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_hybrid_30kwe_fission_pv_batt"
+        },
+        {
+          "architecture_group": "hybrid_fission_pv_battery",
+          "base_fission_kwe": "25",
+          "case_id": "hybrid_25kwe_undersized_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "18473.31688",
+              "unserved_kwh": "926.59133"
+            },
+            "collection": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "494.05713",
+              "served_kwh": "417.889989",
+              "unserved_kwh": "76.167141"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "5508",
+              "served_kwh": "4661.417895",
+              "unserved_kwh": "846.582105"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "524.57142",
+              "served_kwh": "443.07913",
+              "unserved_kwh": "81.49229"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2275.722941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Hybrid 25 kWe base fission + daytime PV with 50% undersized battery; hits mid-dark shortfall while 25 kWe base keeps air/water/thermal 100% served.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": 288,
+            "generation_kwh": "30722.259714",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "28791.426834",
+            "service_fraction": "0.937152",
+            "shortfall_ratio": "0.062848",
+            "unserved_kwh": "1930.832867"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "78.399122",
+          "scram_duration_hours": 0,
+          "shedding_policy": "priority_dispatch_auto_shed",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "1817.465672",
+            "initial_storage_kwh": "1930.832868",
+            "li_ion_mass_reduction_vs_s6_static_pct": "76.431996",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "79.29472",
+            "li_ion_pack_mass_kg": "13408.56158",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "2681.712316",
+            "overflow_curtailed_kwh": "2044.200075",
+            "usable_capacity_kwh": "1930.832868"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": true,
+            "reserve_crossing": true,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_hybrid_25kwe_undersized_batt"
+        },
+        {
+          "architecture_group": "pure_pv_li_ion",
+          "base_fission_kwe": "0",
+          "case_id": "pure_pv_li_ion_led_2p4_baseline",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "5508",
+              "served_kwh": "5508",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "2275.722941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Pure PV + right-sized cyclic Li-ion at baseline 2.4 umol/J LEDs (quantifying hourly twilight/ramp storage penalty vs settlement-006 static estimate).",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "30722.259732",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "30722.259701",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "189.32157",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "5979.326514",
+            "initial_storage_kwh": "5979.326483",
+            "li_ion_mass_reduction_vs_s6_static_pct": "-13.826056",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "0",
+            "li_ion_pack_mass_kg": "64759.141961",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "12951.828392",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "9325.316442"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_pure_pv_li_ion_led_2p4_baseline"
+        },
+        {
+          "architecture_group": "pure_pv_li_ion",
+          "base_fission_kwe": "0",
+          "case_id": "pure_pv_li_ion_led_4p0_upgrade",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "3304.8",
+              "served_kwh": "3304.8",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2099.466941",
+              "served_kwh": "2099.466941",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Pure PV + cyclic Li-ion with 4.0 umol/J LED upgrade (-73.44 kWh/d direct, -79.3152 kWh/d thermal-coupled).",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "28342.803729",
+            "requested_kwh": "28342.803701",
+            "served_kwh": "28342.803701",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "4",
+          "peak_pv_kwe": "174.658509",
+          "scram_duration_hours": 0,
+          "shedding_policy": "none",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "5516.224369",
+            "initial_storage_kwh": "5516.224341",
+            "li_ion_mass_reduction_vs_s6_static_pct": "-5.010165",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "7.745055",
+            "li_ion_pack_mass_kg": "59743.510612",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "11948.702122",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "8603.065528"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_pure_pv_li_ion_led_4p0_upgrade"
+        },
+        {
+          "architecture_group": "pure_pv_li_ion",
+          "base_fission_kwe": "0",
+          "case_id": "pure_pv_li_ion_led_4p0_dark_shed",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1440",
+              "served_kwh": "1440",
+              "unserved_kwh": "0"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": null,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "19399.90821",
+              "unserved_kwh": "0"
+            },
+            "collection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "494.05713",
+              "served_kwh": "494.05713",
+              "unserved_kwh": "0"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2423.52",
+              "served_kwh": "2423.52",
+              "unserved_kwh": "0"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": null,
+              "requested_kwh": "524.57142",
+              "served_kwh": "524.57142",
+              "unserved_kwh": "0"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": null,
+              "requested_kwh": "2028.964541",
+              "served_kwh": "2028.964541",
+              "unserved_kwh": "0"
+            },
+            "water_treatment": {
+              "first_unserved_hour": null,
+              "requested_kwh": "1080",
+              "served_kwh": "1080",
+              "unserved_kwh": "0"
+            }
+          },
+          "description": "Pure PV + cyclic Li-ion with 4.0 umol/J LEDs AND 100% dark-period farm_lighting shedding (imposes crop dark-stress agronomic boundary).",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": null,
+            "generation_kwh": "27391.021328",
+            "requested_kwh": "27391.021301",
+            "served_kwh": "27391.021301",
+            "service_fraction": "1",
+            "shortfall_ratio": "0",
+            "unserved_kwh": "0"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "4",
+          "peak_pv_kwe": "168.793285",
+          "scram_duration_hours": 0,
+          "shedding_policy": "dark_period_100pct_farm_led_shed",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": true,
+            "final_storage_kwh": "4927.797912",
+            "initial_storage_kwh": "4927.797884",
+            "li_ion_mass_reduction_vs_s6_static_pct": "6.035349",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "17.448909",
+            "li_ion_pack_mass_kg": "53459.378072",
+            "min_storage_kwh": "0.000001",
+            "nameplate_capacity_kwh": "10691.875614",
+            "overflow_curtailed_kwh": "0",
+            "usable_capacity_kwh": "7698.150442"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": false,
+            "maintenance_crossing": false,
+            "reserve_crossing": false,
+            "thermal_crossing": false
+          },
+          "womb_scenario": "mars-subsurface_pure_pv_li_ion_led_4p0_dark_shed"
+        },
+        {
+          "architecture_group": "pure_pv_li_ion",
+          "base_fission_kwe": "0",
+          "case_id": "pure_pv_undersized_half_batt",
+          "categories": {
+            "air_scrubbing": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "1440",
+              "served_kwh": "1226.000001",
+              "unserved_kwh": "213.999999"
+            },
+            "base_autonomy": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "19399.90821",
+              "served_kwh": "16457.635558",
+              "unserved_kwh": "2942.272652"
+            },
+            "collection": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "494.05713",
+              "served_kwh": "417.203799",
+              "unserved_kwh": "76.853331"
+            },
+            "farm_lighting": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "5508",
+              "served_kwh": "4658.765476",
+              "unserved_kwh": "849.234524"
+            },
+            "maintenance_lift": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "524.57142",
+              "served_kwh": "442.971421",
+              "unserved_kwh": "81.599999"
+            },
+            "thermal_rejection": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "2275.722941",
+              "served_kwh": "1937.525226",
+              "unserved_kwh": "338.197715"
+            },
+            "water_treatment": {
+              "first_unserved_hour": 288,
+              "requested_kwh": "1080",
+              "served_kwh": "919.5",
+              "unserved_kwh": "160.5"
+            }
+          },
+          "description": "Pure PV (2.4 umol/J LEDs) with 50% undersized Li-ion bank; depletes mid-dark with full priority-cascade life-support crossings.",
+          "dispatch_totals": {
+            "energy_conservation_verified": true,
+            "first_shortfall_hour": 288,
+            "generation_kwh": "30722.259732",
+            "requested_kwh": "30722.259701",
+            "served_kwh": "26059.601481",
+            "service_fraction": "0.848232",
+            "shortfall_ratio": "0.151768",
+            "unserved_kwh": "4662.65822"
+          },
+          "horizon_hours": 720,
+          "led_efficacy_umol_per_j": "2.4",
+          "peak_pv_kwe": "189.32157",
+          "scram_duration_hours": 0,
+          "shedding_policy": "priority_dispatch_auto_shed",
+          "step_hours": "1",
+          "storage_sizing": {
+            "cyclic_soc_closed": false,
+            "final_storage_kwh": "4388.894243",
+            "initial_storage_kwh": "4662.658221",
+            "li_ion_mass_reduction_vs_s6_static_pct": "43.086972",
+            "li_ion_mass_reduction_vs_transient_pure_pv_pct": "50",
+            "li_ion_pack_mass_kg": "32379.570981",
+            "min_storage_kwh": "0",
+            "nameplate_capacity_kwh": "6475.914196",
+            "overflow_curtailed_kwh": "4936.422229",
+            "usable_capacity_kwh": "4662.658221"
+          },
+          "support_crossings": {
+            "atmosphere_crossing": true,
+            "maintenance_crossing": true,
+            "reserve_crossing": true,
+            "thermal_crossing": true
+          },
+          "womb_scenario": "mars-subsurface_pure_pv_undersized_half_batt"
+        }
+      ],
+      "cycle_hours": 720,
+      "habitat_archetype": "mars-regolith-bunker",
+      "hybrid_20_to_30kwe_li_ion_mass_range_kg": [
+        "19228.7194",
+        "34405.526921"
+      ],
+      "hybrid_20_to_30kwe_reduction_vs_s6_static_pct_range": [
+        "39.525983",
+        "66.202003"
+      ],
+      "profile_label": "720h_30d_mars_cycle_168h_clear_24h_decay_192h_blackout_24h_recovery_312h_clear",
+      "s6_steady_state_reference": {
+        "coupled_total_continuous_kwe": "42.669805",
+        "coupled_total_demand_kwh_per_day": "1024.075323",
+        "static_dark_period_li_ion_pack_mass_kg": "56893.07352",
+        "static_dark_period_usable_storage_kwh": "8192.602587"
+      },
+      "site_id": "mars-subsurface",
+      "transient_pure_pv_penalty_vs_s6_static_pct": "13.826056",
+      "womb_missing_channels_audit_scenario": "mars-subsurface_hybrid_25kwe_undersized_sensor_dropout"
+    }
+  ],
+  "source_pins": {
+    "examples/settlement-006/habitat-bus-closure-study.json": {
+      "bytes": 35029,
+      "modified": false,
+      "sha256": "56b808f8bb82fdecefa9cb1d95e271379a0da8b214777a9e7b1ae2253742a9a6"
+    },
+    "examples/shared-bus-profiles.json": {
+      "bytes": 1016,
+      "modified": false,
+      "sha256": "1055a9977f2f97fc65a2bd16ade558f7bd92821ab0239ba9f80cebbb785eeddc"
+    }
+  },
+  "summary_findings": {
+    "key_takeaway": "Executing real hourly shared_bus.dispatch() across the 708 h lunar synodic cycle and 720 h Martian dust-storm cycle shows that twilight/ramp transitions increase pure PV + Li-ion storage mass above the settlement-006 static benchmarks (Moon 115636.58707 kg vs 104915.722958 kg, +10.218549%; Mars 64759.141961 kg vs 56893.07352 kg, +13.826056%). Upgrading LEDs to 4.0 umol/J plus dark-period LED shedding lowers pure-PV Li-ion to 95175.138933 kg (Moon) and 53459.378072 kg (Mars) at the cost of crop dark-stress. Hybrid 20-30 kWe base fission + daytime PV cuts Li-ion pack mass to 34350.407501-61445.800691 kg on Moon (41.433182-67.259047% below 104.9 t) and 19228.7194-34405.526921 kg on Mars (39.525983-66.202003% below 56.9 t), and 25 kWe base fission keeps air_scrubbing, water_treatment, and thermal_rejection 100% served even under a 50% battery deficit. Continuous 43 kWe N+1 fission (or single-reactor + 48 h scram failover battery at ~14.2 t Li-ion) remains the lowest-mass closure architecture.",
+    "mars_fission_48h_failover_li_ion_kg": "14223.269069",
+    "mars_hybrid_20_to_30kwe_li_ion_range_kg": [
+      "19228.7194",
+      "34405.526921"
+    ],
+    "mars_transient_pure_pv_li_ion_kg": "64759.141961",
+    "moon_fission_48h_failover_li_ion_kg": "14225.861431",
+    "moon_hybrid_20_to_30kwe_li_ion_range_kg": [
+      "34350.407501",
+      "61445.800691"
+    ],
+    "moon_transient_pure_pv_li_ion_kg": "115636.58707"
+  },
+  "sustainability": "not_assessed",
+  "synthetic_illustrative_only": true,
+  "womb_interface_export": {
+    "bytes": 33115,
+    "channel_uncertainty_scenario_count": 26,
+    "missing_channels_scenario_count": 2,
+    "nonzero_shortfall_scenario_count": 10,
+    "path": "examples/settlement-007/transient-bus-womb-input.json",
+    "scenario_count": 28,
+    "schema": "synthetic-habitat-support-interface-input/1",
+    "sha256": "d96def36946ab360e9f4d91e2e9e3c64d39b2a0ef5257f050435f4c9f6529e3b",
+    "source_schema": "synthetic-habitat-site-comparison/1"
+  }
+}
