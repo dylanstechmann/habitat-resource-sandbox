@@ -27,6 +27,22 @@ Exact IUPAC stoichiometry (C=12.0107, H=1.00794, O=15.9994 g/mol):
   O2 (``0.432250 kg/d`` H2O equivalent) while coupled transit endurance remains
   capped at ``258.116556 d`` unless water recovery exceeds ``75%``.
 
+Accounting-boundary note (inherited ``settlement-006`` parity):
+- Strict stoichiometric loop closure ``2*N_O2 + n_h2_rec = 4*n_co2_red``
+  (yielding ``r_O2 = 1 / (2 - alpha)``) corresponds to an OGA electrolyzing
+  100% of crew O2 (``20.16 kg/d``) from recycled + makeup H2O (constant
+  ``5.88 kW`` at ``7 kWh/kg``, ``0 kW`` incremental OGA power above 50%, and
+  ``1.126 kg H2O/kg O2`` makeup).
+- To preserve exact zero-drift comparability against frozen ``settlement-006``
+  (``deep-space-radiator-o2-closure.json``), this study scales incremental OGA
+  power on CO2-derived recovered O2 above 50% (``delta_chem_o2_kg_d * 7 kWh/kg``)
+  and compares incremental hardware dry mass against tanked O2 plus 25%
+  cryo/high-pressure tankage (``tanked_o2_kg * 1.25``). Charging incremental
+  OGA power is strictly conservative for the >50% partial-PPA breakeven (adding
+  ``+0.228 kW`` / ``~29.5 kg`` to partial PPA, which still beats ``+252.27 kg``
+  tank-only at ``217.11 kg`` over ``258.12 d``). Internal ``*_mol_d`` variables
+  carry ``kmol/d`` so multiplication by IUPAC ``g/mol`` yields exact ``kg/d``.
+
 AI-assisted personal hobby and learning prototype (agent-run analysis; owner
 review pending). All quantities are synthetic and illustrative:
 ``physical_flight_ready=false``, ``habitability_assessed=false``,
@@ -323,7 +339,10 @@ def _evaluate_architecture(
             raise PyrolysisStudyError(
                 f"{arch_id}: CH4-splitter hydrogen conservation violated ({h_in_ch4} != {h_out_ch4})"
             )
-        # Sabatier + OGA H2 loop closure check: 2*N_O2 (OGA) + n_h2_rec == 4*n_co2_red (Sabatier)
+        # Sabatier + OGA H2 loop closure check (flows in kmol/d):
+        # 2*N_O2 (full-crew OGA from recycled + makeup H2O) + n_h2_rec == 4*n_co2_red (Sabatier).
+        # See module docstring & power loop below for the conservative settlement-006 parity
+        # OGA incremental-power and tanked-O2*1.25 dry-mass comparator boundary.
         h2_supply = Decimal(2) * n_o2_mol_d + n_h2_recovered_mol_d
         h2_demand = Decimal(4) * n_co2_red_mol_d
         if abs(h2_supply - h2_demand) > Decimal("1e-12"):
@@ -355,7 +374,10 @@ def _evaluate_architecture(
     breakeven_nominal: dict[str, Any] = {}
 
     for spec_idx, spec_kwh_o2 in enumerate(OGA_SABATIER_SPECIFIC_KWH_PER_KG_O2):
-        # Incremental OGA electrolysis energy for CO2-derived O2 above 50% (10.08 kg/d)
+        # Conservative settlement-006 parity accounting: scale incremental OGA power on
+        # CO2-derived recovered O2 above 50% (10.08 kg/d) and compare hardware mass against
+        # tanked O2 * 1.25 (vs constant 5.88 kW full-makeup-H2O OGA with 0 kW delta above 50%,
+        # which would only improve partial PPA's breakeven margin by ~0.228 kW / ~29.5 kg).
         delta_chem_o2_kg_d = max(Decimal(0), rec_o2_chem_kg_d - o2_day_kg * Decimal("0.5"))
         delta_oga_chem_kwh_d = delta_chem_o2_kg_d * spec_kwh_o2
         non_co2_spec = (

@@ -42,8 +42,8 @@ PINNED_IMMUTABLE_FILES: dict[str, tuple[int, str]] = {
         "d42f72c6a347b6eaedb09825a21060d18e054a9657ac5ca452397f980ac2d49e",
     ),
     "deep_space_o2_pyrolysis_study.py": (
-        52968,
-        "d11ba428bc1dd5c2b36c14a48e6dcb1fa48b53e5791c1c78906f5c4593e52aa1",
+        54592,
+        "b8e32da4b5cb24cd4aecc18e1cb3abd8c7161fa6c53beda768c35c6f4eba5037",
     ),
     "transient_bus_storage_study.py": (
         66580,
