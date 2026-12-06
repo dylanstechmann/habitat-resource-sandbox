@@ -708,3 +708,4 @@ The model borrows the interval-ledger approach from the Open Construction Equipm
 - Solar input disrupted by Martian dust. [NASA Opportunity mission](https://science.nasa.gov/mission/mer-opportunity/)
 - Surface-provided utilities for an underwater habitat. [FIU Aquarius](https://environment.fiu.edu/aquarius/about/)
 - Water constraints in arid regions. [USGS water availability](https://www.usgs.gov/special-topics/integrated-water-availability-assessments/news/when-surface-water-runs-low)
+- Link-only crop-genetics reference boundary (strictly separate from ECLSS mass, water, power, and O₂ conservation ledgers): [`base-editing-hub`](https://github.com/dylanstechmann/base-editing-hub) ([`applications/crops-and-habitats.md`](https://github.com/dylanstechmann/base-editing-hub/blob/main/applications/crops-and-habitats.md)).
