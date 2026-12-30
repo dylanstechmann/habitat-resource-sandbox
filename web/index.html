@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <script>
+    try {
+      const saved = localStorage.getItem("hrs-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Habitat Resource Sandbox · Live ECLSS, Settlement-007 &amp; 3D Walkthrough Explorer</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f4f1ea, #0a0f17);
+      --surface: light-dark(#fcfbf7, #111924);
+      --surface-2: light-dark(#eae5d9, #182334);
+      --surface-plot: light-dark(#0f172a, #090e16);
+      --border: light-dark(#d4cec0, #253348);
+      --border-strong: light-dark(#b0a896, #394d6b);
+      --text: light-dark(#151c26, #e7eef8);
+      --muted: light-dark(#4d596a, #94a5bd);
+      --accent: light-dark(#0b6675, #4fd1e8);
+      --accent-soft: light-dark(rgba(11, 102, 117, 0.10), rgba(79, 209, 232, 0.15));
+      --accent-ink: light-dark(#ffffff, #06141a);
+      --ok: light-dark(#0c6642, #34d399);
+      --ok-soft: light-dark(rgba(12, 102, 66, 0.11), rgba(52, 211, 153, 0.15));
+      --warn: light-dark(#924805, #fbbf24);
+      --warn-soft: light-dark(rgba(146, 72, 5, 0.12), rgba(251, 191, 36, 0.15));
+      --bad: light-dark(#b42318, #f87171);
+      --bad-soft: light-dark(rgba(180, 35, 24, 0.11), rgba(248, 113, 113, 0.16));
+      --violet: light-dark(#5b35a8, #c084fc);
+      --violet-soft: light-dark(rgba(91, 53, 168, 0.11), rgba(192, 132, 252, 0.15));
+      --shadow: light-dark(0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 10px rgba(0, 0, 0, 0.36));
+      --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      inset-block-start: -48px;
+      z-index: 100;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { inset-block-start: 12px; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 18px;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark {
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12.5px;
+      flex: none;
+    }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .topbar-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: nowrap;
+      max-inline-size: 100%;
+    }
+    .pill.warn { border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: var(--warn-soft); color: var(--warn); }
+    .pill.ok { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: var(--ok-soft); color: var(--ok); }
+    .pill.accent { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); color: var(--accent); }
+    .pill.bad { border-color: color-mix(in srgb, var(--bad) 45%, transparent); background: var(--bad-soft); color: var(--bad); }
+    .pill.violet { border-color: color-mix(in srgb, var(--violet) 45%, transparent); background: var(--violet-soft); color: var(--violet); }
+
+    .btn, .theme-btn, .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-block-size: 30px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .btn:hover, .theme-btn:hover, .link-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:focus-visible, .theme-btn:focus-visible, .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn.primary, .link-btn.primary, .btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn.primary:hover, .link-btn.primary:hover, .btn[aria-pressed="true"]:hover { opacity: 0.92; color: var(--accent-ink); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .theme-btn .for-light { display: none; }
+    .theme-btn .for-dark { display: inline; }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-btn .for-light { display: inline; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-btn .for-dark { display: none; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .for-light { display: inline; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .for-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .for-light { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .for-dark { display: inline; }
+
+    /* Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      min-height: calc(100dvh - 61px);
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100dvh - 61px);
+      position: sticky;
+      inset-block-start: 61px;
+    }
+
+    .sidebar-head {
+      padding: 13px;
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .site-list {
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .scard {
+      text-align: start;
+      inline-size: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-sans);
+    }
+    .scard:hover { border-color: var(--accent); }
+    .scard[aria-current="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .scard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .scard.deferred { opacity: 0.78; cursor: default; border-style: dashed; }
+    .scard-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .scard-title { font-weight: 700; font-size: 13px; line-height: 1.25; }
+    .scard-meta { display: flex; gap: 7px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+    /* Workspace */
+    .workspace { display: flex; flex-direction: column; min-width: 0; }
+    .workspace-header {
+      padding: 16px 22px 0;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-block-end: 12px;
+    }
+    .hero-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.22; }
+    .hero-tagline { margin: 4px 0 0; color: var(--muted); font-size: 13px; max-inline-size: 88ch; }
+    .hero-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 4px;
+      margin-inline: -4px;
+      padding-inline: 4px;
+    }
+    .tablist [role="tab"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border: 0;
+      border-block-end: 2.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tablist [role="tab"]:hover { color: var(--text); }
+    .tablist [role="tab"][aria-selected="true"] { color: var(--accent); border-block-end-color: var(--accent); }
+    .tablist [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    [aria-selected="true"] .tab-badge {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      color: var(--accent);
+    }
+
+    .panel-inner {
+      padding: 18px 22px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-inline-size: 1380px;
+    }
+
+    .notice-banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid color-mix(in srgb, var(--warn) 42%, transparent);
+      background: var(--warn-soft);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.48;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .notice-banner strong { color: var(--warn); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-block-end: 12px;
+    }
+    .card-title { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .card-sub { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { margin-block-start: 3px; font-family: var(--font-mono); font-size: 16px; font-weight: 700; line-height: 1.25; }
+    .kpi-sub { margin-block-start: 2px; font-size: 11px; color: var(--muted); }
+
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 4px 8.5px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Godot 3D Walkthrough Frame */
+    .godot-frame-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-plot);
+      overflow: hidden;
+      position: relative;
+    }
+    .godot-iframe {
+      inline-size: 100%;
+      block-size: clamp(380px, 56vh, 600px);
+      border: 0;
+      display: block;
+      background: #0b1018;
+    }
+    .godot-placeholder {
+      padding: 26px 20px;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 11px;
+    }
+    .godot-placeholder p { margin: 0; max-inline-size: 62ch; font-size: 13px; color: #cbd5e1; }
+    .godot-placeholder .pill.accent {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+    .godot-placeholder .pill.warn {
+      color: #fcd34d;
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(252, 211, 77, 0.45);
+    }
+    .godot-placeholder .link-btn {
+      color: #e2e8f0;
+      background: #1e293b;
+      border-color: #475569;
+    }
+    .godot-placeholder .link-btn:hover {
+      border-color: #7dd3fc;
+      color: #7dd3fc;
+    }
+    .godot-bridge-bar {
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Plots & Diagrams */
+    .plot-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-plot);
+      padding: 12px;
+      color: #e2e8f0;
+    }
+    .plot-box svg { inline-size: 100%; block-size: auto; display: block; }
+
+    .svg-zone-node { cursor: pointer; transition: opacity 0.12s ease; }
+    .svg-zone-node:hover { opacity: 0.9; }
+
+    /* Spec Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+    }
+    .spec-item {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .spec-item dt { font-size: 11px; color: var(--muted); margin: 0; }
+    .spec-item dd { margin: 2px 0 0; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; word-break: break-word; }
+
+    /* Tables */
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+    .data-table { inline-size: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .data-table th, .data-table td {
+      padding: 8px 10px;
+      text-align: start;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .data-table th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+    .data-table tr:last-child td { border-block-end: 0; }
+    .data-table .num { text-align: end; font-family: var(--font-mono); white-space: nowrap; }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .slider-input {
+      flex: 1 1 220px;
+      accent-color: var(--accent);
+    }
+    .select-input {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+    }
+
+    .footer-note {
+      padding: 14px 22px 24px;
+      font-size: 12px;
+      color: var(--muted);
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .sidebar {
+        position: static;
+        max-height: none;
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--border);
+      }
+      .site-list { max-height: 260px; }
+      .workspace-header { padding: 14px 15px 0; }
+      .panel-inner { padding: 15px; }
+    }
+
+    @media (max-width: 640px) {
+      .pill { white-space: normal; text-align: start; line-height: 1.3; }
+      .topbar { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#workspace-main">Skip to habitat explorer</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">HRS</div>
+      <div>
+        <h1>Habitat Resource Sandbox · Live Explorer &amp; 3D Walkthrough</h1>
+        <p>7 Modeled Sites · 10 Radial Zones · Deep-Space O₂ Pyrolysis/Bosch · Transient Moon/Mars Bus · Godot 4.7.2 ST-WASM</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill warn">SYNTHETIC BOOKKEEPING · SUSTAINABILITY NOT ASSESSED</span>
+      <span class="pill bad" id="hdr-gates-pill">BG-001..015: 0/15 UNRESOLVED</span>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+        <span class="for-dark">Dark Mode</span>
+        <span class="for-light">Light Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Modeled habitat sites">
+      <div class="sidebar-head">
+        <span class="mono" style="font-size:11px;color:var(--muted);font-weight:700;">SETTLEMENT-002 / 007 SITES (7 + 1 DEFERRED)</span>
+        <span style="font-size:12px;color:var(--muted);">Select a habitat environment to inspect radial zones, daily balances, and sync the 3D walkthrough.</span>
+      </div>
+      <div class="site-list" id="site-list" role="list"></div>
+    </aside>
+
+    <main class="workspace" id="workspace-main">
+      <div class="workspace-header">
+        <div class="hero-row">
+          <div style="min-width:0;">
+            <h2 class="hero-title" id="hero-title">Loading habitat data…</h2>
+            <p class="hero-tagline" id="hero-tagline"></p>
+          </div>
+          <div class="hero-badges" id="hero-badges"></div>
+        </div>
+
+        <div class="tablist" id="main-tablist" role="tablist" aria-label="Habitat explorer tabs">
+          <button type="button" role="tab" id="tab-3d" aria-selected="true" aria-controls="panel-3d">
+            3D Walkthrough &amp; Schematic
+            <span class="tab-badge">Godot ST</span>
+          </button>
+          <button type="button" role="tab" id="tab-sites" aria-selected="false" aria-controls="panel-sites">
+            7-Site Balance &amp; Allocation
+            <span class="tab-badge">S-007</span>
+          </button>
+          <button type="button" role="tab" id="tab-pyro" aria-selected="false" aria-controls="panel-pyro">
+            O₂ Pyrolysis &amp; Bosch Trade
+            <span class="tab-badge">6 Regimes</span>
+          </button>
+          <button type="button" role="tab" id="tab-bus" aria-selected="false" aria-controls="panel-bus">
+            Transient Moon/Mars Bus
+            <span class="tab-badge">26 Cases</span>
+          </button>
+          <button type="button" role="tab" id="tab-ledger" aria-selected="false" aria-controls="panel-ledger">
+            24 h Disruption Ledger
+            <span class="tab-badge">habitat.py</span>
+          </button>
+        </div>
+      </div>
+
+      <section role="tabpanel" id="panel-3d" aria-labelledby="tab-3d" tabindex="0">
+        <div class="panel-inner" id="content-3d"></div>
+      </section>
+
+      <section role="tabpanel" id="panel-sites" aria-labelledby="tab-sites" hidden tabindex="0">
+        <div class="panel-inner" id="content-sites"></div>
+      </section>
+
+      <section role="tabpanel" id="panel-pyro" aria-labelledby="tab-pyro" hidden tabindex="0">
+        <div class="panel-inner" id="content-pyro"></div>
+      </section>
+
+      <section role="tabpanel" id="panel-bus" aria-labelledby="tab-bus" hidden tabindex="0">
+        <div class="panel-inner" id="content-bus"></div>
+      </section>
+
+      <section role="tabpanel" id="panel-ledger" aria-labelledby="tab-ledger" hidden tabindex="0">
+        <div class="panel-inner" id="content-ledger"></div>
+      </section>
+
+      <footer class="footer-note">
+        <span>AI-assisted personal hobby &amp; learning prototype. All numbers generated deterministically from tracked Python models &amp; JSON ledgers. Zero external CDN dependencies.</span>
+        <span><code>sustainability: not_assessed</code> · <code>habitability_assessed: false</code> · <code>physical_operation_authorized: false</code> · <code>BG-001..015: UNRESOLVED</code></span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    "use strict";
+
+    // --- Theme Toggle ---
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+    function applyScheme(val) { metaScheme.content = (val === "light" || val === "dark") ? val : "light dark"; }
+    function renderedScheme() {
+      if (metaScheme.content === "light" || metaScheme.content === "dark") return metaScheme.content;
+      return mqDark.matches ? "dark" : "light";
+    }
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const next = renderedScheme() === "dark" ? "light" : "dark";
+      const sys = mqDark.matches ? "dark" : "light";
+      try {
+        if (next === sys) { localStorage.removeItem("hrs-color-scheme"); applyScheme("light dark"); }
+        else { localStorage.setItem("hrs-color-scheme", next); applyScheme(next); }
+      } catch (_) { applyScheme(next); }
+    });
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmt(v, d = 2) {
+      if (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) return "—";
+      return Number(v).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function humanize(s) { return String(s ?? "").replace(/_/g, " "); }
+
+    // --- Global State ---
+    const state = {
+      data: null,
+      activeTab: "tab-3d",
+      siteId: "earth-subsurface",
+      zoneId: "life-support",
+      godotAvailable: false,
+      godotMounted: false,
+      pyroRegimeId: "regime_b_water_matched_53p88pct",
+      pyroSink: "50K",
+      pyroHorizon: "258p12d_water_matched",
+      pyroSliderPct: 53.88,
+      busSiteId: "moon-subsurface",
+      busGroup: "all",
+      ledgerScenarioId: "desert-underground",
+      ledgerWindow: "6-18", // "none" | "0-6" | "6-12" | "6-18" | "12-18" | "12-24" | "0-24"
+      ledgerSupply: "both", // "both" | "power" | "water"
+    };
+
+    // --- Tab Accessibility ---
+    const tablist = document.getElementById("main-tablist");
+    const tabButtons = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const tabPanels = {
+      "tab-3d": document.getElementById("panel-3d"),
+      "tab-sites": document.getElementById("panel-sites"),
+      "tab-pyro": document.getElementById("panel-pyro"),
+      "tab-bus": document.getElementById("panel-bus"),
+      "tab-ledger": document.getElementById("panel-ledger"),
+    };
+
+    function activateTab(tabId, moveFocus = false) {
+      if (!tabPanels[tabId]) return;
+      state.activeTab = tabId;
+      for (const btn of tabButtons) {
+        const active = btn.id === tabId;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.tabIndex = active ? 0 : -1;
+        tabPanels[btn.id].hidden = !active;
+      }
+      if (moveFocus) document.getElementById(tabId)?.focus();
+      renderActiveTab();
+    }
+
+    tablist.addEventListener("click", (e) => {
+      const btn = e.target.closest('[role="tab"]');
+      if (btn) activateTab(btn.id, false);
+    });
+    tablist.addEventListener("keydown", (e) => {
+      const idx = tabButtons.indexOf(document.activeElement);
+      if (idx < 0) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); activateTab(tabButtons[(idx + 1) % tabButtons.length].id, true); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); activateTab(tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length].id, true); }
+      else if (e.key === "Home") { e.preventDefault(); activateTab(tabButtons[0].id, true); }
+      else if (e.key === "End") { e.preventDefault(); activateTab(tabButtons[tabButtons.length - 1].id, true); }
+    });
+
+    function getSite(id) {
+      return state.data.walkthrough.sites.find((s) => s.site_id === id) || state.data.walkthrough.sites[0];
+    }
+
+    function syncGodotBridge(action, arg) {
+      const iframe = document.getElementById("godot-walkthrough-iframe");
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        const bridge = iframe.contentWindow.__HABITAT_WALKTHROUGH__;
+        if (!bridge || !bridge.ready) return;
+        if (action === "site" && typeof bridge.selectSite === "function") bridge.selectSite(arg);
+        else if (action === "zone" && typeof bridge.selectZone === "function") bridge.selectZone(arg);
+        else if (action === "mode" && typeof bridge.setCameraMode === "function") bridge.setCameraMode(arg);
+        else if (action === "reset" && typeof bridge.resetView === "function") bridge.resetView();
+        else if (action === "meta" && typeof bridge.toggleMetadata === "function") bridge.toggleMetadata();
+      } catch (_) {}
+    }
+
+    // --- Sidebar Sites ---
+    function renderSidebar() {
+      const list = document.getElementById("site-list");
+      const sites = state.data.walkthrough.sites;
+      const deferred = state.data.walkthrough.deferred_sites || [];
+      const cards = sites.map((s, idx) => {
+        const active = s.site_id === state.siteId;
+        const defs = s.summary_counts?.deficit_count ?? 0;
+        const surs = s.summary_counts?.surplus_count ?? 0;
+        return `
+          <button type="button" class="scard" role="listitem" data-site="${esc(s.site_id)}" aria-current="${active ? "true" : "false"}">
+            <div class="scard-top">
+              <span class="scard-title">${idx + 1}. ${esc(s.title)}</span>
+              <span class="pill ${s.tier === "priority_integrated" ? "accent" : ""}">${s.tier === "priority_integrated" ? "Priority" : "Comparative"}</span>
+            </div>
+            <div class="scard-meta">
+              <span>${fmt(s.gravity_g, 2)} g</span>
+              <span>${esc(humanize(s.resupply_mode))}</span>
+              <span>${defs} deficit / ${surs} surplus</span>
+            </div>
+          </button>
+        `;
+      });
+
+      for (const d of deferred) {
+        cards.push(`
+          <div class="scard deferred" role="listitem" aria-disabled="true">
+            <div class="scard-top">
+              <span class="scard-title">${esc(d.site_id)}</span>
+              <span class="pill warn">DEFERRED</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);">Integrated deep-space transit remains deferred; inspect O₂ Pyrolysis &amp; Bosch partial trade in Tab 3.</div>
+          </div>
+        `);
+      }
+
+      list.innerHTML = cards.join("");
+    }
+
+    document.getElementById("site-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-site]");
+      if (!btn) return;
+      state.siteId = btn.dataset.site;
+      renderSidebar();
+      renderHero();
+      syncGodotBridge("site", state.siteId);
+      renderActiveTab();
+    });
+
+    function renderHero() {
+      const s = getSite(state.siteId);
+      document.getElementById("hero-title").textContent = s.title;
+      const residents = state.data.walkthrough.population?.residents ?? state.data.walkthrough.population;
+      document.getElementById("hero-tagline").textContent =
+        `Primary bottleneck: ${s.primary_bottleneck} · Atmosphere: ${humanize(s.atmosphere_mode)} · Resupply: ${humanize(s.resupply_mode)} · Horizon: ${state.data.walkthrough.horizon_days} days (${residents} synthetic residents).`;
+      document.getElementById("hero-badges").innerHTML = [
+        `<span class="pill accent">${fmt(s.gravity_g, 3)} g</span>`,
+        `<span class="pill ${s.tier === "priority_integrated" ? "ok" : ""}">${esc(humanize(s.tier))}</span>`,
+        `<span class="pill warn">sustainability: ${esc(state.data.sustainability)}</span>`,
+      ].join("");
+    }
+
+    function renderActiveTab() {
+      if (state.activeTab === "tab-3d") renderTab3D();
+      else if (state.activeTab === "tab-sites") renderTabSites();
+      else if (state.activeTab === "tab-pyro") renderTabPyro();
+      else if (state.activeTab === "tab-bus") renderTabBus();
+      else if (state.activeTab === "tab-ledger") renderTabLedger();
+    }
+
+    // --- TAB 1: 3D WALKTHROUGH & INTERACTIVE SVG RADIAL SCHEMATIC ---
+    function zoneStatusColor(vs) {
+      if (vs === "surplus") return { fill: "#0c6642", stroke: "#34d399", badge: "ok" };
+      if (vs === "deficit_or_limited") return { fill: "#7f1d1d", stroke: "#f87171", badge: "bad" };
+      if (vs === "evidence_only") return { fill: "#3b216b", stroke: "#c084fc", badge: "violet" };
+      return { fill: "#1e293b", stroke: "#64748b", badge: "" };
+    }
+
+    const ZONE_SHORT = {
+      "life-support": ["Life", "Support"],
+      "farm": ["Farm"],
+      "fabrication-yard": ["Fab", "Yard"],
+      "robotics-bay": ["Robotics", "Bay"],
+      "drone-ops": ["Drone", "Ops"],
+      "bio-lab": ["Bio-Lab"],
+      "gene-editing-evidence": ["Gene-Edit", "Evidence"],
+      "medical-research": ["Medical", "Research"],
+      "neonatal-support-research": ["Neonatal", "Research"],
+      "training-center": ["Training", "Center"],
+    };
+
+    function renderRadialSvg(site) {
+      const W = 540;
+      const H = 420;
+      const cx = 270;
+      const cy = 210;
+      const R = 148;
+      const zones = state.data.walkthrough.zones;
+
+      const spokes = [];
+      const nodes = [];
+      zones.forEach((z) => {
+        const rad = ((z.layout?.angle_deg ?? (z.index * 36)) * Math.PI) / 180;
+        const nx = cx + R * Math.cos(rad);
+        const ny = cy + R * Math.sin(rad);
+        const zInfo = site.zones[z.zone_id] || {};
+        const col = zoneStatusColor(zInfo.visual_status);
+        const selected = z.zone_id === state.zoneId;
+
+        spokes.push(`<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${selected ? "#4fd1e8" : "#334155"}" stroke-width="${selected ? 2.4 : 1.3}" stroke-dasharray="${zInfo.applicability === "not_applicable" ? "4 4" : ""}"/>`);
+        nodes.push(`
+          <g class="svg-zone-node" data-zone-pick="${esc(z.zone_id)}" tabindex="0" role="button" aria-label="Inspect zone ${esc(z.title)} (${esc(zInfo.visual_status || "unknown")})">
+            <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${selected ? 31 : 26}" fill="${col.fill}" stroke="${selected ? "#ffffff" : col.stroke}" stroke-width="${selected ? 3 : 2}"/>
+            ${(ZONE_SHORT[z.zone_id] || [z.zone_id]).map((line, li, arr) => `<text x="${nx.toFixed(1)}" y="${(ny + 3.5 + (li - (arr.length - 1) / 2) * 10.5).toFixed(1)}" fill="#f8fafc" font-size="9" font-weight="700" font-family="sans-serif" text-anchor="middle">${esc(line)}</text>`).join("")}
+            <title>${esc(z.title)} — ${esc(humanize(zInfo.applicability || ""))} / ${esc(humanize(zInfo.visual_status || ""))}</title>
+          </g>
+        `);
+      });
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="10-zone radial diorama schematic around BUNKER-01 for ${esc(site.title)}">
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5 5"/>
+          ${spokes.join("")}
+          <rect x="${cx - 46}" y="${cy - 36}" width="92" height="72" rx="8" fill="#172538" stroke="#4fd1e8" stroke-width="2"/>
+          <text x="${cx}" y="${cy - 14}" fill="#4fd1e8" font-size="10.5" font-weight="700" font-family="monospace" text-anchor="middle">BUNKER-01</text>
+          <text x="${cx}" y="${cy + 1}" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">3-Level Cutaway</text>
+          <text x="${cx}" y="${cy + 15}" fill="#fbbf24" font-size="9" font-family="monospace" text-anchor="middle">BG: 0/15 OPEN</text>
+          <text x="${cx}" y="${cy + 27}" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="middle">Non-Habitable</text>
+          ${nodes.join("")}
+          <g font-size="10" font-family="monospace" fill="#cbd5e1">
+            <circle cx="24" cy="${H - 16}" r="5" fill="#0c6642" stroke="#34d399"/><text x="34" y="${H - 12}">surplus</text>
+            <circle cx="106" cy="${H - 16}" r="5" fill="#7f1d1d" stroke="#f87171"/><text x="116" y="${H - 12}">deficit/limited</text>
+            <circle cx="236" cy="${H - 16}" r="5" fill="#3b216b" stroke="#c084fc"/><text x="246" y="${H - 12}">evidence_only</text>
+            <circle cx="356" cy="${H - 16}" r="5" fill="#1e293b" stroke="#64748b"/><text x="366" y="${H - 12}">not_applicable</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderTab3D() {
+      const box = document.getElementById("content-3d");
+      const site = getSite(state.siteId);
+      const zoneDef = state.data.walkthrough.zones.find((z) => z.zone_id === state.zoneId) || state.data.walkthrough.zones[0];
+      const zoneData = site.zones[zoneDef.zone_id] || {};
+      const bunker = state.data.walkthrough.bunker_core;
+
+      let godotArea = "";
+      if (state.godotMounted) {
+        godotArea = `
+          <div class="godot-frame-wrap">
+            <iframe id="godot-walkthrough-iframe" class="godot-iframe" src="walkthrough/index.html" title="Godot 4.7.2 Habitat Resource Sandbox 3D Walkthrough"></iframe>
+            <div class="godot-bridge-bar">
+              <div class="filter-chips">
+                <button type="button" class="btn" id="btn-gd-orbit">Orbit Mode</button>
+                <button type="button" class="btn" id="btn-gd-walk">Walk Mode</button>
+                <button type="button" class="btn" id="btn-gd-reset">Reset View (R)</button>
+                <button type="button" class="btn" id="btn-gd-meta">Bunker Gates (M)</button>
+              </div>
+              <div class="filter-chips">
+                <a class="link-btn" href="walkthrough/index.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+                <button type="button" class="btn" id="btn-gd-unmount">Unload 3D Canvas</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        godotArea = `
+          <div class="godot-frame-wrap">
+            <div class="godot-placeholder">
+              <span class="pill accent">GODOT 4.7.2 SINGLE-THREADED WEBASSEMBLY · ZERO COOP/COEP REQUIRED</span>
+              <strong style="font-size:15px;">Interactive 3D Cutaway Bunker &amp; 10-Zone Radial Diorama</strong>
+              <p>On-demand launch avoids downloading the ~40 MB WebAssembly bundle until you want interactive WebGL 2.0 exploration—keeping the companion trade explorer instant on mobile and low-bandwidth devices.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                ${state.godotAvailable
+                  ? `<button type="button" class="btn primary" id="btn-gd-mount">Launch Embedded 3D Walkthrough (~40 MB)</button>
+                     <a class="link-btn" href="walkthrough/index.html" target="_blank" rel="noopener">Open 3D Walkthrough in New Tab ↗</a>`
+                  : `<span class="pill warn">LOCAL GODOT WASM NOT STAGED IN THIS DIRECTORY</span>
+                     <span style="font-size:12px;color:#94a3b8;">Run <code>bash tools/export_web.sh &amp;&amp; python3 -B tools/build_web_explorer.py --stage-site builds/pages-site --require-godot</code> to preview the live 3D walkthrough locally. On GitHub Pages it deploys automatically at <code>walkthrough/</code>.</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Persistent slots: the Godot iframe must never be re-created on site/zone changes
+      // (re-creating it would re-download and re-boot the ~40 MB WebAssembly bundle).
+      if (!box.querySelector("#gd-slot")) {
+        box.innerHTML = `
+          <div class="notice-banner" role="note">
+            <strong>Honest Modeling Boundary:</strong>
+            <span>${esc(state.data.walkthrough.honesty_notice)}</span>
+          </div>
+          <div id="gd-slot"></div>
+          <div id="gd-dyn"></div>
+        `;
+        state.gdSlotKey = null;
+      }
+      const slot = box.querySelector("#gd-slot");
+      const dyn = box.querySelector("#gd-dyn");
+      const slotKey = `${state.godotMounted}|${state.godotAvailable}`;
+      if (state.gdSlotKey !== slotKey) {
+        state.gdSlotKey = slotKey;
+        slot.innerHTML = `
+        <article class="card" style="padding:0;overflow:hidden;">
+          <div style="padding:14px 16px;border-block-end:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h3 class="card-title">Godot 4.7.2 3D Diorama Walkthrough (WebGL 2.0 · Plain HTTP)</h3>
+              <p class="card-sub">Controls inside 3D canvas: <code>1</code>–<code>7</code> sites · <code>Left-Drag</code> orbit · <code>Tab</code> Walk/Orbit (<code>WASD</code>) · <code>R</code> reset · <code>M</code> BUNKER-01 gate popover.</p>
+            </div>
+            <span class="pill ${state.godotAvailable ? "ok" : "warn"}">${state.godotAvailable ? "WASM BUNDLE READY" : "COMPANION DATA MODE"}</span>
+          </div>
+          ${godotArea}
+        </article>
+        `;
+        const mountBtn = slot.querySelector("#btn-gd-mount");
+        if (mountBtn) mountBtn.addEventListener("click", () => { state.godotMounted = true; renderTab3D(); watchGodotReady(); });
+        const unmountBtn = slot.querySelector("#btn-gd-unmount");
+        if (unmountBtn) unmountBtn.addEventListener("click", () => { state.godotMounted = false; renderTab3D(); });
+        slot.querySelector("#btn-gd-orbit")?.addEventListener("click", () => syncGodotBridge("mode", "orbit"));
+        slot.querySelector("#btn-gd-walk")?.addEventListener("click", () => syncGodotBridge("mode", "walk"));
+        slot.querySelector("#btn-gd-reset")?.addEventListener("click", () => syncGodotBridge("reset"));
+        slot.querySelector("#btn-gd-meta")?.addEventListener("click", () => syncGodotBridge("meta"));
+      }
+
+      dyn.innerHTML = `
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Instant 2D Radial Diorama Schematic (${esc(site.title)})</h3>
+                <p class="card-sub">Works with zero WebGL/WASM. Click any radial bay to inspect its repos, resources, and services.</p>
+              </div>
+            </div>
+            <div class="plot-box">${renderRadialSvg(site)}</div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Zone Inspector: ${esc(zoneDef.title)}</h3>
+                <p class="card-sub"><code>${esc(zoneDef.zone_id)}</code> · Class: <code>${esc(zoneDef.participation_class)}</code></p>
+              </div>
+              <span class="pill ${zoneStatusColor(zoneData.visual_status).badge}">${esc(humanize(zoneData.visual_status || "unknown"))}</span>
+            </div>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">${esc(zoneData.visual_status_reason || "")}</p>
+            <dl class="spec-grid" style="margin-block-end:12px;">
+              <div class="spec-item"><dt>Site Applicability</dt><dd>${esc(humanize(zoneData.applicability))}</dd></div>
+              <div class="spec-item"><dt>Linked Repos</dt><dd>${esc((zoneDef.repos || []).join(", "))}</dd></div>
+              <div class="spec-item"><dt>Services Provided</dt><dd>${esc((zoneDef.services_provided || []).map(humanize).join(", ") || "—")}</dd></div>
+              <div class="spec-item"><dt>Services Needed</dt><dd>${esc((zoneDef.services_needed || []).map(humanize).join(", ") || "—")}</dd></div>
+            </dl>
+            <div class="mono" style="font-size:11px;color:var(--muted);font-weight:700;margin-block-end:6px;">BUNKER-01 MINIATURE FIXTURE (${esc(bunker.bookkeeping_levels.length)} ILLUSTRATIVE TIERS · NON-HABITABLE)</div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead><tr><th>Level</th><th>Bookkeeping Label</th><th class="num">Concrete (m³)</th><th>Explicit Scope Boundary</th></tr></thead>
+                <tbody>
+                  ${bunker.bookkeeping_levels.map((lv) => `
+                    <tr>
+                      <td class="mono">L${lv.level_index}</td>
+                      <td><strong>${esc(lv.label)}</strong></td>
+                      <td class="num">${fmt(lv.quantities?.levelConcreteVolume_m3, 3)}</td>
+                      <td style="font-size:12px;color:var(--muted);">${esc(lv.what_label_is_not)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      `;
+
+      dyn.querySelectorAll("[data-zone-pick]").forEach((el) => {
+        const pick = () => {
+          state.zoneId = el.getAttribute("data-zone-pick");
+          syncGodotBridge("zone", state.zoneId);
+          renderTab3D();
+        };
+        el.addEventListener("click", pick);
+        el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      });
+    }
+
+    // Once the embedded Godot walkthrough reports ready, sync it to the currently selected site/zone.
+    function watchGodotReady() {
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries += 1;
+        const iframe = document.getElementById("godot-walkthrough-iframe");
+        if (!iframe || tries > 240) { clearInterval(timer); return; }
+        try {
+          const bridge = iframe.contentWindow && iframe.contentWindow.__HABITAT_WALKTHROUGH__;
+          if (bridge && bridge.ready) {
+            clearInterval(timer);
+            syncGodotBridge("site", state.siteId);
+            syncGodotBridge("zone", state.zoneId);
+          }
+        } catch (_) {}
+      }, 500);
+    }
+
+    // --- TAB 2: 7-SITE BALANCE & SETTLEMENT-007 ALLOCATION ---
+    function renderTabSites() {
+      const box = document.getElementById("content-sites");
+      const site = getSite(state.siteId);
+      const order = state.data.walkthrough.resource_order || Object.keys(site.resources);
+      const s7 = state.data.settlement_007;
+
+      box.innerHTML = `
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">9-Resource Daily Settlement Balance — ${esc(site.title)}</h3>
+              <p class="card-sub">From frozen <code>settlement-002</code> (<code>walkthrough-scene.json</code>). Unmodeled entries stay explicitly <code>not_assessed</code> and are never imputed.</p>
+            </div>
+            <span class="pill warn">Unassessed gaps preserved</span>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="9-resource daily settlement balance">
+            <table class="data-table">
+              <thead><tr><th>Resource</th><th class="num">Supply / day</th><th class="num">Demand / day</th><th class="num">Net / day</th><th class="num">Not Assessed</th><th>Status</th></tr></thead>
+              <tbody>
+                ${order.map((rk) => {
+                  const r = site.resources[rk] || {};
+                  const cls = r.status === "surplus_or_balanced" ? "ok" : r.status === "deficit" ? "bad" : "warn";
+                  return `
+                    <tr>
+                      <td class="mono">${esc(rk)}</td>
+                      <td class="num">${fmt(r.supply_total, 3)}</td>
+                      <td class="num">${fmt(r.demand_total, 3)}</td>
+                      <td class="num">${fmt(r.net, 3)}</td>
+                      <td class="num">${r.not_assessed_count ?? 0}</td>
+                      <td><span class="pill ${cls}">${esc(humanize(r.status || "not_assessed"))}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Settlement-007 Weekly Labor Allocation Across 9 Sites (14 Active Repos)</h3>
+              <p class="card-sub">Directly from <code>examples/settlement-007/allocation/site-summary.csv</code> (allocator v5).</p>
+            </div>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Settlement-007 9-site weekly labor allocation">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Site</th>
+                  <th>Tier</th>
+                  <th class="num">Tasks</th>
+                  <th class="num">Demand (h/wk)</th>
+                  <th class="num">Automated</th>
+                  <th class="num">Crew</th>
+                  <th class="num">Unallocated</th>
+                  <th class="num">Auto %</th>
+                  <th>S-002 Adjusted Check</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${s7.site_allocation_summary.map((row) => `
+                  <tr>
+                    <td><strong>${esc(row.site_id)}</strong></td>
+                    <td>${esc(humanize(row.tier))}</td>
+                    <td class="num">${esc(row.task_unit_count)}</td>
+                    <td class="num">${fmt(row.total_demand_hours, 1)}</td>
+                    <td class="num">${fmt(row.automated_hours, 1)}</td>
+                    <td class="num">${fmt(row.crew_hours, 1)}</td>
+                    <td class="num">${fmt(row.unallocated_hours, 1)}</td>
+                    <td class="num">${fmt(Number(row.automation_fraction) * 100, 1)}%</td>
+                    <td class="mono" style="font-size:11.5px;">${esc(row.settlement_002_adjusted_14_repo_status)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">12-Hallmark Longevity Evidence-Depth Ledger</h3>
+                <p class="card-sub">Strictly non-overclaiming: <code>0</code> E4 claims, owner review pending across all empirical links.</p>
+              </div>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="12 hallmarks longevity coverage">
+              <table class="data-table">
+                <thead><tr><th>Hallmark</th><th>Highest Depth</th><th class="num">E3/E2/E1</th><th class="num">E4</th><th>Thin Flag</th></tr></thead>
+                <tbody>
+                  ${s7.longevity_coverage.map((row) => `
+                    <tr>
+                      <td><strong>${esc(humanize(row.hallmark))}</strong><div style="font-size:11px;color:var(--muted);">${row.repo_count} repos · ${row.owner_review_pending_link_count} pending review</div></td>
+                      <td class="mono" style="font-size:11.5px;">${esc(row.highest_research_evidence_depth)}</td>
+                      <td class="num">${row.depth_count_E3}/${row.depth_count_E2}/${row.depth_count_E1}</td>
+                      <td class="num">${row.depth_count_E4}</td>
+                      <td><span class="pill ${row.thin_evidence_flag ? "warn" : "ok"}">${row.thin_evidence_flag ? "Thin" : "Multi-link"}</span></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Human Authority Gates (BG-001..015: 0/15 Resolved)</h3>
+                <p class="card-sub">Standing boundaries from <code>settlement-007-overlay.json</code> &amp; <code>walkthrough-scene.json</code>.</p>
+              </div>
+            </div>
+            <div class="filter-chips" style="margin-block-end:12px;">
+              ${state.data.walkthrough.bunker_gates.map((g) => `<span class="pill bad">${esc(g.gate_id)}: ${esc(g.status)}</span>`).join("")}
+            </div>
+            <ul style="margin:0;padding-inline-start:18px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:5px;">
+              ${(state.data.standing_boundaries || []).map((b) => `<li>${esc(b)}</li>`).join("")}
+            </ul>
+          </article>
+        </div>
+      `;
+    }
+
+    // --- TAB 3: DEEP-SPACE O2 PYROLYSIS / BOSCH / PPA TRADE ---
+    const PYRO_SHORT_LABELS = {
+      oga_sabatier_baseline: "OGA + Sabatier (50% base)",
+      sabatier_plus_ppa: "Sabatier + PPA (0 kg C)",
+      sabatier_plus_ch4_pyrolysis_mode_a: "Mode A: Sabatier + CH₄ Pyro",
+      standalone_bosch_mode_b: "Mode B: Standalone Bosch",
+    };
+
+    function renderPyroChart(regime, sinkKey, horizonKey) {
+      const W = 760;
+      const H = 225;
+      const padL = 220;
+      const padR = 96;
+      const padT = 20;
+      const padB = 26;
+      const plotW = W - padL - padR;
+
+      const rows = regime.architectures.map((a) => {
+        const sk = a.by_radiator_sink?.[sinkKey];
+        const hz = sk?.horizons?.[horizonKey];
+        return {
+          label: PYRO_SHORT_LABELS[a.architecture_id] || a.label,
+          feasible: a.feasible,
+          incMass: hz ? Number(hz.total_incremental_dry_mass_kg) : 0,
+          carbon: hz ? Number(hz.cumulative_solid_carbon_kg) : 0,
+          beats: Boolean(hz?.beats_50pct_tanked_o2_over_horizon),
+        };
+      });
+
+      const maxVal = Math.max(300, ...rows.map((r) => Math.max(r.incMass, r.carbon)));
+      const rowH = (H - padT - padB) / Math.max(1, rows.length);
+
+      const bars = rows.map((r, i) => {
+        const y = padT + i * rowH;
+        const wMass = r.feasible ? (r.incMass / maxVal) * plotW : 0;
+        const wCarb = r.feasible ? (r.carbon / maxVal) * plotW : 0;
+        return `
+          <text x="${padL - 8}" y="${(y + 15).toFixed(1)}" fill="#e2e8f0" font-size="11" font-family="sans-serif" text-anchor="end">${esc(r.label.slice(0, 30))}</text>
+          ${r.feasible ? `
+            <rect x="${padL}" y="${(y + 3).toFixed(1)}" width="${Math.max(2, wMass).toFixed(1)}" height="12" rx="3" fill="${r.beats ? "#34d399" : "#38bdf8"}"/>
+            <text x="${(padL + Math.max(2, wMass) + 6).toFixed(1)}" y="${(y + 13).toFixed(1)}" fill="#e2e8f0" font-size="10.5" font-family="monospace">${fmt(r.incMass, 1)} kg</text>
+            <rect x="${padL}" y="${(y + 18).toFixed(1)}" width="${Math.max(r.carbon > 0 ? 2 : 0, wCarb).toFixed(1)}" height="9" rx="2" fill="#f59e0b"/>
+            <text x="${(padL + Math.max(r.carbon > 0 ? 2 : 0, wCarb) + 6).toFixed(1)}" y="${(y + 26).toFixed(1)}" fill="#fbbf24" font-size="9.5" font-family="monospace">${fmt(r.carbon, 1)} kg C(s)</text>
+          ` : `
+            <text x="${padL + 6}" y="${(y + 17).toFixed(1)}" fill="#f87171" font-size="11" font-family="monospace" font-weight="700">STOICHIOMETRICALLY INFEASIBLE</text>
+          `}
+        `;
+      }).join("");
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Deep-space O2 incremental dry mass and solid carbon comparison chart">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#334155" stroke-width="1.5"/>
+          ${bars}
+          <g font-size="10" font-family="monospace" fill="#cbd5e1">
+            <rect x="${padL}" y="${H - 14}" width="10" height="8" fill="#34d399"/><text x="${padL + 14}" y="${H - 7}">Beats 50% tanked O₂</text>
+            <rect x="${padL + 158}" y="${H - 14}" width="10" height="8" fill="#38bdf8"/><text x="${padL + 172}" y="${H - 7}">Incremental dry mass (kg)</text>
+            <rect x="${padL + 356}" y="${H - 14}" width="10" height="8" fill="#f59e0b"/><text x="${padL + 370}" y="${H - 7}">Solid Carbon C(s) (kg)</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderTabPyro() {
+      const box = document.getElementById("content-pyro");
+      const pyro = state.data.pyrolysis_bosch_trade;
+      const regime = pyro.regimes.find((r) => r.regime_id === state.pyroRegimeId) || pyro.regimes[1];
+      const bi = pyro.baseline_inputs;
+
+      // Continuous IUPAC equation evaluation: r_O2 = 1 / (2 - alpha) => alpha = 2 - 1 / r_O2, f_PPA = alpha / 0.75
+      const rO2 = state.pyroSliderPct / 100;
+      const alpha = Math.max(0, 2 - 1 / rO2);
+      const fPpa = alpha / 0.75;
+      const ppaOk = alpha <= 0.75 + 1e-9;
+      const o2RecKgD = Number(bi.crew_o2_demand_kg_per_day) * rO2;
+      const o2DrawKgD = Number(bi.crew_o2_demand_kg_per_day) - o2RecKgD;
+      const o2Days = o2DrawKgD > 1e-9 ? Number(bi.tanked_o2_kg) / o2DrawKgD : Infinity;
+
+      box.innerHTML = `
+        <div class="notice-banner" role="note">
+          <strong>Exact IUPAC Stoichiometry Boundary:</strong>
+          <span>${esc(pyro.summary_findings.key_takeaway)}</span>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Interactive IUPAC O₂ Closure Equation Explorer (<code>deep_space_o2_pyrolysis_study.py</code>)</h3>
+              <p class="card-sub"><code>${esc(pyro.stoichiometric_laws.oga_sabatier_pyrolysis_formula)}</code> · <code>${esc(pyro.stoichiometric_laws.ppa_split_formula)}</code> · Pure CO₂ ceiling: <code>${esc(bi.pure_chemical_co2_stoichiometric_ceiling_pct)}%</code> (molar RQ = <code>${esc(bi.molar_rq_8dp)}</code>).</p>
+            </div>
+            <span class="pill ${ppaOk ? "ok" : "bad"}">${ppaOk ? "PPA ZERO-CARBON FEASIBLE (<= 80.0%)" : "ABOVE 80.0% PPA CEILING — SOLID C REQUIRED"}</span>
+          </div>
+          <div class="slider-row" style="margin-block-end:12px;">
+            <label for="pyro-slider" class="mono" style="font-size:12px;font-weight:700;">TARGET O₂ CLOSURE: ${fmt(state.pyroSliderPct, 2)}%</label>
+            <input id="pyro-slider" class="slider-input" type="range" min="50" max="83.09" step="0.01" value="${state.pyroSliderPct}">
+          </div>
+          <dl class="spec-grid">
+            <div class="spec-item"><dt>Required CH₄ H₂ Recovery (α)</dt><dd>${fmt(alpha * 100, 2)}%</dd></div>
+            <div class="spec-item"><dt>Required PPA Split (f_PPA = α/0.75)</dt><dd>${ppaOk ? `${fmt(fPpa * 100, 2)}% (0 kg solid C)` : `INFEASIBLE (${fmt(fPpa * 100, 1)}% > 100%)`}</dd></div>
+            <div class="spec-item"><dt>Recovered O₂ (24 Crew)</dt><dd>${fmt(o2RecKgD, 3)} / ${fmt(bi.crew_o2_demand_kg_per_day, 2)} kg/d</dd></div>
+            <div class="spec-item"><dt>Net Tanked O₂ Endurance</dt><dd>${fmt(o2Days, 1)} d (H₂O 75%: ${fmt(bi.water_75pct_reserve_days, 1)} d)</dd></div>
+          </dl>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Pinned 6-Regime Dry-Mass Break-Even &amp; Solid Carbon Trade</h3>
+              <p class="card-sub">${esc(regime.summary_note)}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="pyro-sink-sel" class="select-input" aria-label="Radiator sink temperature">
+                <option value="50K" ${state.pyroSink === "50K" ? "selected" : ""}>Sink: 50 K Deep Space</option>
+                <option value="200K" ${state.pyroSink === "200K" ? "selected" : ""}>Sink: 200 K Warm Orbit</option>
+                <option value="240K" ${state.pyroSink === "240K" ? "selected" : ""}>Sink: 240 K Near-Body</option>
+              </select>
+              <select id="pyro-hor-sel" class="select-input" aria-label="Mission horizon">
+                <option value="180d" ${state.pyroHorizon === "180d" ? "selected" : ""}>Horizon: 180 d</option>
+                <option value="258p12d_water_matched" ${state.pyroHorizon === "258p12d_water_matched" ? "selected" : ""}>Horizon: 258.12 d (H₂O Matched)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-chips" style="margin-block-end:12px;" role="group" aria-label="Select O2 closure regime">
+            ${pyro.regimes.map((r) => `<button type="button" class="chip pyro-reg-btn" data-rid="${esc(r.regime_id)}" aria-pressed="${r.regime_id === regime.regime_id ? "true" : "false"}">${fmt(r.o2_recovery_pct, 2)}% O₂</button>`).join("")}
+          </div>
+
+          <div class="plot-box" style="margin-block-end:12px;">
+            ${renderPyroChart(regime, state.pyroSink, state.pyroHorizon)}
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="O2 pyrolysis architecture trade table">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Architecture</th>
+                  <th>Feasible</th>
+                  <th class="num">Break-Even (d)</th>
+                  <th class="num">Inc. Dry Mass (kg)</th>
+                  <th class="num">Avoided O₂+Tank (kg)</th>
+                  <th class="num">Net vs 50% Tank (kg)</th>
+                  <th class="num">Solid C (kg)</th>
+                  <th class="num">C₂H₂ Vented (kg/d)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${regime.architectures.map((a) => {
+                  const sk = a.by_radiator_sink?.[state.pyroSink] || {};
+                  const hz = sk.horizons?.[state.pyroHorizon] || {};
+                  return `
+                    <tr>
+                      <td><strong>${esc(a.label)}</strong>${!a.feasible && a.infeasibility_reason ? `<div style="font-size:11px;color:var(--bad);">${esc(a.infeasibility_reason)}</div>` : ""}</td>
+                      <td><span class="pill ${a.feasible ? "ok" : "bad"}">${a.feasible ? "YES" : "NO"}</span></td>
+                      <td class="num">${a.feasible ? fmt(sk.breakeven_days_vs_50pct_tanked_o2, 1) : "—"}</td>
+                      <td class="num">${a.feasible ? fmt(hz.total_incremental_dry_mass_kg, 1) : "—"}</td>
+                      <td class="num">${a.feasible ? fmt(hz.avoided_o2_plus_25pct_tankage_kg, 1) : "—"}</td>
+                      <td class="num">${a.feasible ? fmt(hz.net_dry_mass_vs_50pct_tanked_o2_kg, 1) : "—"}</td>
+                      <td class="num">${a.feasible ? fmt(hz.cumulative_solid_carbon_kg, 1) : "—"}</td>
+                      <td class="num">${a.feasible ? fmt(a.stoichiometry?.c2h2_vented_kg_per_day, 3) : "—"}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      box.querySelector("#pyro-slider")?.addEventListener("input", (e) => {
+        state.pyroSliderPct = Number(e.target.value);
+        renderTabPyro();
+        box.querySelector("#pyro-slider")?.focus();
+      });
+      box.querySelectorAll(".pyro-reg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pyroRegimeId = btn.dataset.rid;
+          const r = pyro.regimes.find((x) => x.regime_id === state.pyroRegimeId);
+          if (r) state.pyroSliderPct = Math.min(83.09, Math.max(50, Number(r.o2_recovery_pct)));
+          renderTabPyro();
+        });
+      });
+      box.querySelector("#pyro-sink-sel")?.addEventListener("change", (e) => { state.pyroSink = e.target.value; renderTabPyro(); });
+      box.querySelector("#pyro-hor-sel")?.addEventListener("change", (e) => { state.pyroHorizon = e.target.value; renderTabPyro(); });
+    }
+
+    // --- TAB 4: TRANSIENT MOON/MARS BUS & STORAGE TRADE ---
+    function renderBusChart(siteObj, cases) {
+      const W = 760;
+      const rowH = 26;
+      const padL = 250;
+      const padR = 92;
+      const padT = 26;
+      const padB = 26;
+      const H = padT + padB + cases.length * rowH;
+      const plotW = W - padL - padR;
+
+      const s6RefT = Number(siteObj.s6_steady_state_reference.static_dark_period_li_ion_pack_mass_kg) / 1000;
+      const maxT = Math.max(s6RefT * 1.15, ...cases.map((c) => Number(c.li_ion_pack_mass_kg) / 1000));
+      const xPx = (t) => padL + (t / maxT) * plotW;
+
+      const refX = xPx(s6RefT);
+      const bars = cases.map((c, i) => {
+        const y = padT + i * rowH;
+        const massT = Number(c.li_ion_pack_mass_kg) / 1000;
+        const w = Math.max(2, (massT / maxT) * plotW);
+        const col = c.architecture_group === "steady_fission" ? "#34d399"
+          : c.architecture_group.startsWith("hybrid_") ? "#4fd1e8"
+          : "#f59e0b";
+        const unmet = Number(c.unserved_kwh) > 0;
+        return `
+          <text x="${padL - 8}" y="${(y + 16).toFixed(1)}" fill="#e2e8f0" font-size="10.5" font-family="monospace" text-anchor="end">${esc(c.case_id.slice(0, 34))}</text>
+          <rect x="${padL}" y="${(y + 5).toFixed(1)}" width="${w.toFixed(1)}" height="14" rx="3" fill="${col}" opacity="${unmet ? "0.65" : "1"}"/>
+          <text x="${(padL + w + 6).toFixed(1)}" y="${(y + 16).toFixed(1)}" fill="${unmet ? "#fca5a5" : "#e2e8f0"}" font-size="10.5" font-family="monospace">${fmt(massT, 1)} t${unmet ? " *" : ""}</text>
+        `;
+      }).join("");
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Transient power bus Li-ion pack mass chart for ${esc(siteObj.site_id)}">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#334155" stroke-width="1.5"/>
+          <line x1="${refX.toFixed(1)}" y1="${padT - 6}" x2="${refX.toFixed(1)}" y2="${H - padB}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="${Math.min(refX, W - 120).toFixed(1)}" y="14" fill="#fca5a5" font-size="10.5" font-family="monospace" text-anchor="middle">S-006 Static Ref: ${fmt(s6RefT, 1)} t</text>
+          ${bars}
+          <text x="16" y="${H - 7}" fill="#94a3b8" font-size="10" font-family="monospace">Green: Steady Fission · Cyan: Hybrid Fission+PV · Amber: Pure PV+Li-ion · * Unserved &gt; 0 kWh</text>
+        </svg>
+      `;
+    }
+
+    function renderTabBus() {
+      const box = document.getElementById("content-bus");
+      const study = state.data.transient_bus_study;
+      const siteObj = study.sites.find((s) => s.site_id === state.busSiteId) || study.sites[0];
+      const groups = ["all", ...Array.from(new Set(siteObj.cases.map((c) => c.architecture_group)))];
+      const visible = siteObj.cases.filter((c) => state.busGroup === "all" || c.architecture_group === state.busGroup);
+
+      box.innerHTML = `
+        <div class="notice-banner" role="note">
+          <strong>Hourly Transient Shared-Bus Findings:</strong>
+          <span>${esc(study.summary_findings.key_takeaway)}</span>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">${esc(siteObj.profile_label)} (${siteObj.cycle_hours} h Cycle)</h3>
+              <p class="card-sub">S-006 static benchmark: <code>${fmt(Number(siteObj.s6_steady_state_reference.static_dark_period_li_ion_pack_mass_kg) / 1000, 2)} t</code> Li-ion · Coupled continuous demand: <code>${fmt(siteObj.s6_steady_state_reference.coupled_total_continuous_kwe, 2)} kWe</code> · Transient pure-PV penalty: <code>+${fmt(siteObj.transient_pure_pv_penalty_vs_s6_static_pct, 2)}%</code>.</p>
+            </div>
+            <div class="filter-chips" role="group" aria-label="Select transient bus site">
+              ${study.sites.map((s) => `<button type="button" class="chip bus-site-btn" data-bs="${esc(s.site_id)}" aria-pressed="${s.site_id === siteObj.site_id ? "true" : "false"}">${s.site_id === "moon-subsurface" ? "Moon (708 h)" : "Mars (720 h)"}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="filter-chips" style="margin-block-end:12px;" role="group" aria-label="Filter bus architecture group">
+            ${groups.map((g) => `<button type="button" class="chip bus-grp-btn" data-bg="${esc(g)}" aria-pressed="${state.busGroup === g ? "true" : "false"}">${g === "all" ? `All (${siteObj.cases.length})` : esc(humanize(g))}</button>`).join("")}
+          </div>
+
+          <div class="plot-box" style="margin-block-end:14px;">
+            ${renderBusChart(siteObj, visible)}
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Transient bus hourly dispatch cases">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Case ID &amp; Description</th>
+                  <th class="num">Fission (kWe)</th>
+                  <th class="num">Peak PV (kWe)</th>
+                  <th class="num">Li-Ion Mass (t)</th>
+                  <th class="num">vs S-006 Static</th>
+                  <th class="num">Served %</th>
+                  <th class="num">Unserved (kWh)</th>
+                  <th>Critical Support</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${visible.map((c) => {
+                  const critUnmet = Object.values(c.critical_unserved_kwh || {}).reduce((acc, v) => acc + Number(v || 0), 0);
+                  return `
+                    <tr>
+                      <td><strong class="mono">${esc(c.case_id)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(c.description)}</div></td>
+                      <td class="num">${fmt(c.base_fission_kwe, 0)}</td>
+                      <td class="num">${fmt(c.peak_pv_kwe, 0)}</td>
+                      <td class="num">${fmt(Number(c.li_ion_pack_mass_kg) / 1000, 2)}</td>
+                      <td class="num">${fmt(c.li_ion_mass_reduction_vs_s6_static_pct, 1)}%</td>
+                      <td class="num">${fmt(Number(c.service_fraction) * 100, 2)}%</td>
+                      <td class="num">${fmt(c.unserved_kwh, 1)}</td>
+                      <td><span class="pill ${critUnmet === 0 ? "ok" : "bad"}">${critUnmet === 0 ? "100% Served" : `${fmt(critUnmet, 1)} kWh unmet`}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      box.querySelectorAll(".bus-site-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { state.busSiteId = btn.dataset.bs; renderTabBus(); });
+      });
+      box.querySelectorAll(".bus-grp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { state.busGroup = btn.dataset.bg; renderTabBus(); });
+      });
+    }
+
+    // --- TAB 5: EXACT CLIENT-SIDE PORT OF habitat.py (24 h DISRUPTION LEDGER) ---
+    function habitatLedger(stored, supply, demand, capacity) {
+      const available = stored + supply;
+      const delivered = Math.min(available, demand);
+      const remaining = available - delivered;
+      const end = Math.min(remaining, capacity);
+      const unmet = Math.abs(demand - delivered) <= 1e-12 * Math.max(Math.abs(demand), Math.abs(delivered)) ? 0 : demand - delivered;
+      return { start: stored, supply, demand, delivered, unmet, end, overflow: remaining - end };
+    }
+
+    function habitatReserveStock(deficits, initial, capacity) {
+      let required = 0;
+      let minCap = 0;
+      for (let i = deficits.length - 1; i >= 0; i--) {
+        required = Math.max(0, required + deficits[i]);
+        minCap = Math.max(minCap, required);
+      }
+      return {
+        initial_stock: initial,
+        capacity,
+        minimum_initial_stock: required,
+        minimum_capacity: minCap,
+        additional_initial_stock: Math.max(0, required - initial),
+        additional_capacity: Math.max(0, minCap - capacity),
+      };
+    }
+
+    function simulateHabitat24h(scenario, windowKey, supplyMode) {
+      const duration = Number(scenario.step_hours);
+      const recFrac = Number(scenario.recovery_fraction);
+      let startIdx = -1;
+      let stopIdx = -1;
+      if (windowKey !== "none") {
+        const [a, b] = windowKey.split("-").map(Number);
+        startIdx = Math.round(a / duration);
+        stopIdx = Math.round(b / duration);
+      }
+
+      let battery = Number(scenario.initial_energy_kwh);
+      const bCap = Number(scenario.energy_capacity_kwh);
+      let water = Number(scenario.initial_water_l);
+      const wCap = Number(scenario.water_capacity_l);
+      let recoveryL = 0;
+      const intervals = [];
+
+      scenario.steps.forEach((rawStep, idx) => {
+        const interrupted = idx >= startIdx && idx < stopIdx;
+        const supplyKw = interrupted && (supplyMode === "both" || supplyMode === "power") ? 0 : Number(rawStep.supply_kw);
+        const importLph = interrupted && (supplyMode === "both" || supplyMode === "water") ? 0 : Number(rawStep.import_l_per_hour);
+        const loadKw = Number(rawStep.load_kw);
+        const demandLph = Number(rawStep.demand_l_per_hour);
+
+        const power = habitatLedger(battery, supplyKw * duration, loadKw * duration, bCap);
+        const importL = importLph * duration;
+        const waterUse = habitatLedger(water, importL + recoveryL, demandLph * duration, wCap);
+        const nextRec = power.unmet === 0 ? waterUse.delivered * recFrac : 0;
+
+        intervals.push({
+          start_hour: idx * duration,
+          end_hour: (idx + 1) * duration,
+          event: rawStep.event,
+          interrupted,
+          energy_kwh: power,
+          water_l: waterUse,
+          import_l: importL,
+          recovered_from_previous_l: recoveryL,
+          recovered_for_next_l: nextRec,
+        });
+        battery = power.end;
+        water = waterUse.end;
+        recoveryL = nextRec;
+      });
+
+      const energyDeficits = [];
+      const waterDeficits = [];
+      let fullRec = 0;
+      intervals.forEach((row) => {
+        energyDeficits.push(row.energy_kwh.demand - row.energy_kwh.supply);
+        waterDeficits.push(row.water_l.demand - (row.import_l + fullRec));
+        fullRec = row.water_l.demand * recFrac;
+      });
+
+      return {
+        unmet_energy_kwh: intervals.reduce((a, r) => a + r.energy_kwh.unmet, 0),
+        unmet_water_l: intervals.reduce((a, r) => a + r.water_l.unmet, 0),
+        final_energy_kwh: battery,
+        final_water_l: water,
+        water_pending_recovery_l: recoveryL,
+        intervals,
+        reserve: {
+          energy_kwh: habitatReserveStock(energyDeficits, Number(scenario.initial_energy_kwh), bCap),
+          water_l: habitatReserveStock(waterDeficits, Number(scenario.initial_water_l), wCap),
+        },
+      };
+    }
+
+    function renderLedgerChart(scenario, sim) {
+      const W = 740;
+      const H = 220;
+      const padL = 52;
+      const padR = 54;
+      const padT = 22;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const ptsE = [{ h: 0, v: Number(scenario.initial_energy_kwh) }];
+      const ptsW = [{ h: 0, v: Number(scenario.initial_water_l) }];
+      sim.intervals.forEach((r) => {
+        ptsE.push({ h: r.end_hour, v: r.energy_kwh.end });
+        ptsW.push({ h: r.end_hour, v: r.water_l.end });
+      });
+
+      const maxH = ptsE[ptsE.length - 1].h || 24;
+      const maxE = Math.max(Number(scenario.energy_capacity_kwh), 1);
+      const maxW = Math.max(Number(scenario.water_capacity_l), 1);
+
+      const xPx = (h) => padL + (h / maxH) * plotW;
+      const yE = (v) => padT + plotH - (v / maxE) * plotH;
+      const yW = (v) => padT + plotH - (v / maxW) * plotH;
+
+      const intrBands = sim.intervals
+        .filter((r) => r.interrupted)
+        .map((r) => `<rect x="${xPx(r.start_hour).toFixed(1)}" y="${padT}" width="${(xPx(r.end_hour) - xPx(r.start_hour)).toFixed(1)}" height="${plotH}" fill="#ef4444" opacity="0.16"/>`)
+        .join("");
+
+      const grid = [0, 6, 12, 18, 24].map((h) => `
+        <line x1="${xPx(h).toFixed(1)}" y1="${padT}" x2="${xPx(h).toFixed(1)}" y2="${H - padB}" stroke="#1f2c3f" stroke-width="1"/>
+        <text x="${xPx(h).toFixed(1)}" y="${H - 12}" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">${h} h</text>
+      `).join("");
+
+      const polyE = ptsE.map((p) => `${xPx(p.h).toFixed(1)},${yE(p.v).toFixed(1)}`).join(" ");
+      const polyW = ptsW.map((p) => `${xPx(p.h).toFixed(1)},${yW(p.v).toFixed(1)}`).join(" ");
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="24-hour energy and water storage trajectory">
+          ${grid}
+          ${intrBands}
+          <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" points="${polyE}"/>
+          <polyline fill="none" stroke="#4fd1e8" stroke-width="2.5" points="${polyW}"/>
+          ${ptsE.map((p) => `<circle cx="${xPx(p.h).toFixed(1)}" cy="${yE(p.v).toFixed(1)}" r="3.8" fill="#fbbf24"/>`).join("")}
+          ${ptsW.map((p) => `<circle cx="${xPx(p.h).toFixed(1)}" cy="${yW(p.v).toFixed(1)}" r="3.8" fill="#4fd1e8"/>`).join("")}
+          <text x="${padL - 6}" y="${padT + 9}" fill="#fbbf24" font-size="10.5" font-family="monospace" text-anchor="end">${fmt(maxE, 0)} kWh</text>
+          <text x="${padL - 6}" y="${H - padB}" fill="#fbbf24" font-size="10.5" font-family="monospace" text-anchor="end">0 kWh</text>
+          <text x="${W - padR + 6}" y="${padT + 9}" fill="#4fd1e8" font-size="10.5" font-family="monospace" text-anchor="start">${fmt(maxW, 0)} L</text>
+          <text x="${W - padR + 6}" y="${H - padB}" fill="#4fd1e8" font-size="10.5" font-family="monospace" text-anchor="start">0 L</text>
+          <text x="${padL + 4}" y="14" fill="#cbd5e1" font-size="10.5" font-family="monospace">Amber = Stored Energy (kWh) · Cyan = Stored Water (L) · Red Band = Injected Outage</text>
+        </svg>
+      `;
+    }
+
+    function renderTabLedger() {
+      const box = document.getElementById("content-ledger");
+      const h24 = state.data.habitat_24h;
+      const sc = h24.scenarios.find((x) => x.id === state.ledgerScenarioId) || h24.scenarios[0];
+      const sim = simulateHabitat24h(sc, state.ledgerWindow, state.ledgerSupply);
+      const ref = h24.python_reference_vectors[sc.id];
+
+      // Parity check against Python habitat.py for 6-18h both-supply outage
+      const check618 = simulateHabitat24h(sc, "6-18", "both");
+      const parityErr = Math.max(
+        Math.abs(check618.unmet_energy_kwh - ref.interrupt_6_18_unmet_energy_kwh),
+        Math.abs(check618.unmet_water_l - ref.interrupt_6_18_unmet_water_l),
+        Math.abs(check618.reserve.energy_kwh.minimum_initial_stock - ref.interrupt_6_18_min_energy_start_kwh),
+        Math.abs(check618.reserve.water_l.minimum_initial_stock - ref.interrupt_6_18_min_water_start_l)
+      );
+
+      box.innerHTML = `
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Interactive 24-Hour Power &amp; Water Disruption Ledger (<code>habitat.py</code> / <code>scenarios.json</code>)</h3>
+              <p class="card-sub">Exact client-side implementation of <code>habitat.py</code> interval storage, delayed water recovery, and backward-pass minimum reserves.</p>
+            </div>
+            <span class="pill ${parityErr < 1e-6 ? "ok" : "bad"}">Python Parity Δ = ${parityErr.toExponential(1)}</span>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-block-end:12px;">
+            <div class="filter-chips" role="group" aria-label="Select 24h scenario">
+              ${h24.scenarios.map((s) => `<button type="button" class="chip led-sc-btn" data-sid="${esc(s.id)}" aria-pressed="${s.id === sc.id ? "true" : "false"}">${esc(s.id)}</button>`).join("")}
+            </div>
+            <select id="led-win-sel" class="select-input" aria-label="Outage window">
+              <option value="none" ${state.ledgerWindow === "none" ? "selected" : ""}>Outage: None (Baseline)</option>
+              <option value="0-6" ${state.ledgerWindow === "0-6" ? "selected" : ""}>Outage: Hours 0–6</option>
+              <option value="6-12" ${state.ledgerWindow === "6-12" ? "selected" : ""}>Outage: Hours 6–12</option>
+              <option value="6-18" ${state.ledgerWindow === "6-18" ? "selected" : ""}>Outage: Hours 6–18 (README ref)</option>
+              <option value="12-18" ${state.ledgerWindow === "12-18" ? "selected" : ""}>Outage: Hours 12–18</option>
+              <option value="12-24" ${state.ledgerWindow === "12-24" ? "selected" : ""}>Outage: Hours 12–24</option>
+              <option value="0-24" ${state.ledgerWindow === "0-24" ? "selected" : ""}>Outage: Hours 0–24 (Full Day)</option>
+            </select>
+            <select id="led-sup-sel" class="select-input" aria-label="Interrupted supply">
+              <option value="both" ${state.ledgerSupply === "both" ? "selected" : ""}>Cut: Power + Water Import</option>
+              <option value="power" ${state.ledgerSupply === "power" ? "selected" : ""}>Cut: Power Only</option>
+              <option value="water" ${state.ledgerSupply === "water" ? "selected" : ""}>Cut: Water Import Only</option>
+            </select>
+          </div>
+
+          <div class="kpi-grid" style="margin-block-end:12px;">
+            <div class="kpi"><div class="kpi-label">Unmet Energy</div><div class="kpi-val">${fmt(sim.unmet_energy_kwh, 2)} kWh</div><div class="kpi-sub">Final: ${fmt(sim.final_energy_kwh, 1)} / ${sc.energy_capacity_kwh} kWh</div></div>
+            <div class="kpi"><div class="kpi-label">Unmet Water</div><div class="kpi-val">${fmt(sim.unmet_water_l, 2)} L</div><div class="kpi-sub">Final: ${fmt(sim.final_water_l, 1)} / ${sc.water_capacity_l} L</div></div>
+            <div class="kpi"><div class="kpi-label">Min Reserve Energy</div><div class="kpi-val">${fmt(sim.reserve.energy_kwh.minimum_initial_stock, 1)} kWh</div><div class="kpi-sub">Min Cap: ${fmt(sim.reserve.energy_kwh.minimum_capacity, 1)} kWh</div></div>
+            <div class="kpi"><div class="kpi-label">Min Reserve Water</div><div class="kpi-val">${fmt(sim.reserve.water_l.minimum_initial_stock, 2)} L</div><div class="kpi-sub">Min Cap: ${fmt(sim.reserve.water_l.minimum_capacity, 2)} L</div></div>
+            <div class="kpi"><div class="kpi-label">Recovery Fraction</div><div class="kpi-val">${fmt(sc.recovery_fraction * 100, 0)}%</div><div class="kpi-sub">Pending next step: ${fmt(sim.water_pending_recovery_l, 1)} L</div></div>
+          </div>
+
+          <div class="plot-box" style="margin-block-end:14px;">
+            ${renderLedgerChart(sc, sim)}
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="24-hour interval breakdown">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hours</th>
+                  <th>Event</th>
+                  <th class="num">E Supply</th>
+                  <th class="num">E Demand</th>
+                  <th class="num">E Unmet</th>
+                  <th class="num">E End</th>
+                  <th class="num">W In + Rec</th>
+                  <th class="num">W Demand</th>
+                  <th class="num">W Unmet</th>
+                  <th class="num">W End</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sim.intervals.map((r) => `
+                  <tr>
+                    <td class="mono">${r.start_hour}–${r.end_hour} h</td>
+                    <td>${esc(r.event)}${r.interrupted ? ` <span class="pill bad" style="font-size:10px;padding:1px 5px;">OUTAGE</span>` : ""}</td>
+                    <td class="num">${fmt(r.energy_kwh.supply, 1)}</td>
+                    <td class="num">${fmt(r.energy_kwh.demand, 1)}</td>
+                    <td class="num">${fmt(r.energy_kwh.unmet, 2)}</td>
+                    <td class="num">${fmt(r.energy_kwh.end, 1)}</td>
+                    <td class="num">${fmt(r.import_l + r.recovered_from_previous_l, 1)}</td>
+                    <td class="num">${fmt(r.water_l.demand, 1)}</td>
+                    <td class="num">${fmt(r.water_l.unmet, 2)}</td>
+                    <td class="num">${fmt(r.water_l.end, 1)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      box.querySelectorAll(".led-sc-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { state.ledgerScenarioId = btn.dataset.sid; renderTabLedger(); });
+      });
+      box.querySelector("#led-win-sel")?.addEventListener("change", (e) => { state.ledgerWindow = e.target.value; renderTabLedger(); });
+      box.querySelector("#led-sup-sel")?.addEventListener("change", (e) => { state.ledgerSupply = e.target.value; renderTabLedger(); });
+    }
+
+    // --- Boot ---
+    async function boot() {
+      try {
+        const resp = await fetch("explorer-data.json", { cache: "no-cache" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} loading explorer-data.json`);
+        state.data = await resp.json();
+
+        document.getElementById("hdr-gates-pill").textContent =
+          `BG-001..015: ${state.data.bunker_gates_resolved}/${state.data.bunker_gates_unresolved} UNRESOLVED`;
+
+        // Lightweight HEAD probe for staged Godot WASM walkthrough (never downloads 40 MB wasm upfront)
+        try {
+          const wtResp = await fetch("walkthrough/index.html", { method: "HEAD", cache: "no-cache" });
+          state.godotAvailable = wtResp.ok;
+        } catch (_) {
+          state.godotAvailable = false;
+        }
+
+        renderSidebar();
+        renderHero();
+        renderActiveTab();
+      } catch (err) {
+        document.getElementById("hero-title").textContent = "Failed to load explorer-data.json";
+        document.getElementById("hero-tagline").textContent = String(err);
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
