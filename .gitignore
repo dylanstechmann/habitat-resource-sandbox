@@ -2,4 +2,5 @@ __pycache__/
 *.py[cod]
 .venv/
 builds/godot-web/
+builds/pages-site/
 godot/.godot/

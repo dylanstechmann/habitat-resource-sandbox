@@ -1,0 +1,106 @@
+name: Build & Deploy Live Web Explorer + Godot 3D Walkthrough (GitHub Pages)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'godot/**'
+      - 'godot_export.py'
+      - 'godot_overlay_v2_export.py'
+      - 'scenarios.json'
+      - 'habitat.py'
+      - 'examples/settlement-007/**'
+      - 'tools/install_godot.sh'
+      - 'tools/export_web.sh'
+      - 'tools/build_web_explorer.py'
+      - 'tools/verify_web_bundle.py'
+      - 'test_web_explorer.py'
+      - 'web/**'
+      - '.github/workflows/pages-web-explorer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'godot/**'
+      - 'godot_export.py'
+      - 'godot_overlay_v2_export.py'
+      - 'scenarios.json'
+      - 'habitat.py'
+      - 'examples/settlement-007/**'
+      - 'tools/install_godot.sh'
+      - 'tools/export_web.sh'
+      - 'tools/build_web_explorer.py'
+      - 'tools/verify_web_bundle.py'
+      - 'test_web_explorer.py'
+      - 'web/**'
+      - '.github/workflows/pages-web-explorer.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Companion Explorer & Single-Threaded Godot 4.7.2 WebAssembly Bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify walkthrough JSON, settlement-007 overlay, and explorer data determinism
+        run: |
+          python3 -B godot_export.py --check
+          python3 -B godot_overlay_v2_export.py --check
+          python3 -B tools/build_web_explorer.py --check
+          python3 -B -m unittest test_godot_walkthrough.py test_godot_settlement_007_overlay.py test_web_explorer.py -v
+
+      - name: Cache Godot 4.7.2-stable and web_nothreads templates
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cache/godot/4.7.2-stable
+            ~/.local/share/godot/export_templates/4.7.2.stable
+          key: godot-4.7.2-${{ hashFiles('godot/tools.lock.json') }}
+
+      - name: Install pinned Godot 4.7.2-stable (SHA-256 verified)
+        run: bash tools/install_godot.sh
+
+      - name: Export single-threaded WebAssembly 3D walkthrough (zero COOP/COEP required)
+        run: bash tools/export_web.sh
+
+      - name: Stage combined GitHub Pages static bundle (companion explorer + /walkthrough/ WASM)
+        run: python3 -B tools/build_web_explorer.py --check --stage-site builds/pages-site --require-godot
+
+      - name: Verify offline static bundle & single-threaded WASM integrity
+        run: python3 -B tools/verify_web_bundle.py --site-dir builds/pages-site --strict-assets
+
+      - name: Configure GitHub Pages
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload GitHub Pages artifact
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: builds/pages-site
+
+  deploy:
+    name: Deploy Live Web Explorer + 3D Walkthrough to GitHub Pages
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
